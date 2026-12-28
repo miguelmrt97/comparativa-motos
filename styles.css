@@ -1,0 +1,1239 @@
+/* =========================================================
+   ErgoMoto A2 — Modern CSS with Fold 8 Wide Dual-Screen Adaptation
+   - Cover Screen (Passport ~10:16, <700px): Bottom Dock + Compact Header
+   - Main Screen (Panoramic ~4:3, >=700px) & Desktop: Left Rail + Master-Detail
+   ========================================================= */
+
+:root {
+  /* Light & Dark Palette Tokens (raw values + fallback + light-dark()) */
+  --bg-light: #f4f6f9;
+  --bg-dark: #0c0f14;
+  --surface-light: #ffffff;
+  --surface-dark: #151a22;
+  --surface-2-light: #eef2f6;
+  --surface-2-dark: #1d2430;
+  --border-light: #d9e1ec;
+  --border-dark: #2a3342;
+  --text-light: #111827;
+  --text-dark: #f1f5f9;
+  --muted-light: #526075;
+  --muted-dark: #94a3b8;
+  --accent-light: #dc2626;
+  --accent-dark: #f87171;
+  --accent-bg-light: #fee2e2;
+  --accent-bg-dark: rgba(248, 113, 113, 0.16);
+  --good-light: #15803d;
+  --good-dark: #4ade80;
+  --warn-light: #b45309;
+  --warn-dark: #fbbf24;
+  --bad-light: #b91c1c;
+  --bad-dark: #f87171;
+  --canvas-bg-light: #f8fafc;
+  --canvas-bg-dark: #0f131a;
+  --grid-line-light: rgba(15, 23, 42, 0.08);
+  --grid-line-dark: rgba(248, 250, 252, 0.07);
+  --scrollbar-track-light: #e5e9f0;
+  --scrollbar-track-dark: #151a22;
+  --scrollbar-thumb-light: #7c8aa0;
+  --scrollbar-thumb-dark: #546277;
+
+  /* Default (Light) fallback for browsers without light-dark() */
+  --bg: var(--bg-light);
+  --surface: var(--surface-light);
+  --surface-2: var(--surface-2-light);
+  --border: var(--border-light);
+  --text: var(--text-light);
+  --muted: var(--muted-light);
+  --accent: var(--accent-light);
+  --accent-bg: var(--accent-bg-light);
+  --good: var(--good-light);
+  --warn: var(--warn-light);
+  --bad: var(--bad-light);
+  --canvas-bg: var(--canvas-bg-light);
+  --grid-line: var(--grid-line-light);
+  --scrollbar-track: var(--scrollbar-track-light);
+  --scrollbar-thumb: var(--scrollbar-thumb-light);
+
+  @media (prefers-color-scheme: dark) {
+    --bg: var(--bg-dark);
+    --surface: var(--surface-dark);
+    --surface-2: var(--surface-2-dark);
+    --border: var(--border-dark);
+    --text: var(--text-dark);
+    --muted: var(--muted-dark);
+    --accent: var(--accent-dark);
+    --accent-bg: var(--accent-bg-dark);
+    --good: var(--good-dark);
+    --warn: var(--warn-dark);
+    --bad: var(--bad-dark);
+    --canvas-bg: var(--canvas-bg-dark);
+    --grid-line: var(--grid-line-dark);
+    --scrollbar-track: var(--scrollbar-track-dark);
+    --scrollbar-thumb: var(--scrollbar-thumb-dark);
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --bg: light-dark(var(--bg-light), var(--bg-dark));
+    --surface: light-dark(var(--surface-light), var(--surface-dark));
+    --surface-2: light-dark(var(--surface-2-light), var(--surface-2-dark));
+    --border: light-dark(var(--border-light), var(--border-dark));
+    --text: light-dark(var(--text-light), var(--text-dark));
+    --muted: light-dark(var(--muted-light), var(--muted-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --accent-bg: light-dark(var(--accent-bg-light), var(--accent-bg-dark));
+    --good: light-dark(var(--good-light), var(--good-dark));
+    --warn: light-dark(var(--warn-light), var(--warn-dark));
+    --bad: light-dark(var(--bad-light), var(--bad-dark));
+    --canvas-bg: light-dark(var(--canvas-bg-light), var(--canvas-bg-dark));
+    --grid-line: light-dark(var(--grid-line-light), var(--grid-line-dark));
+    --scrollbar-track: light-dark(var(--scrollbar-track-light), var(--scrollbar-track-dark));
+    --scrollbar-thumb: light-dark(var(--scrollbar-thumb-light), var(--scrollbar-thumb-dark));
+  }
+
+  color-scheme: light dark;
+  accent-color: var(--accent);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --dock-height: 62px;
+  --rail-width: 82px;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+@supports not (scrollbar-color: auto) {
+  * { scrollbar-width: auto; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 6px; }
+  ::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+button, select, input {
+  font: inherit;
+  color: inherit;
+}
+
+/* =========================================================
+   App Shell: Bottom Dock (Fold Cover) -> Left Rail (Unfolded/Desktop)
+   ========================================================= */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-bottom: calc(var(--dock-height) + env(safe-area-inset-bottom, 0px) + 12px);
+}
+
+/* Bottom Dock by default (Cover Screen Passport < 700px) */
+.app-nav {
+  position: fixed;
+  inset-block-end: 0;
+  inset-inline: 0;
+  z-index: 40;
+  height: calc(var(--dock-height) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.nav-brand, .nav-footer {
+  display: none;
+}
+
+.nav-items {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  justify-content: space-around;
+  align-items: stretch;
+}
+
+.nav-btn {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 6px 4px;
+  transition: color 0.15s ease;
+}
+
+.nav-btn svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav-btn[aria-selected="true"] {
+  color: var(--accent);
+}
+
+/* WCAG 1.4.1 non-color indicator via pseudo-element border */
+.nav-btn[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 18%;
+  inset-block-start: 0;
+  border-block-start: 3px solid var(--accent);
+}
+
+.nav-btn:focus-visible,
+.icon-btn:focus-visible,
+.chip-btn:focus-visible,
+.pill-btn:focus-visible,
+.bike-chip:focus-visible,
+.swap-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Top Bar — kept compact to protect vertical height on Fold 8 passport screen */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.top-title-group {
+  min-width: 0;
+}
+
+.top-bar h1 {
+  font-size: clamp(1rem, 0.92rem + 0.6vw, 1.3rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.profile-pill {
+  font-size: 0.76rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.chip-btn .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.chip-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+.chip-btn[aria-pressed="true"] .dot {
+  background: var(--accent);
+}
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.icon-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+:root[data-theme="dark"] .icon-moon { display: none; }
+:root[data-theme="light"] .icon-sun { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .icon-moon { display: none; }
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .icon-sun { display: none; }
+}
+
+/* =========================================================
+   Views & Containers (NO padding/border/bg on [hidden=until-found] panel)
+   ========================================================= */
+.views-container {
+  flex: 1;
+  min-width: 0;
+}
+
+.view-inner {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 1320px;
+  margin-inline: auto;
+  width: 100%;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  container-type: inline-size;
+}
+
+.compact-card {
+  padding: 12px 14px;
+}
+
+.card-header-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.card h2 {
+  font-size: clamp(0.95rem, 0.9rem + 0.35vw, 1.12rem);
+  font-weight: 750;
+  letter-spacing: -0.01em;
+}
+
+.hint-text, .muted-copy {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.muted-copy {
+  margin-top: 2px;
+  margin-bottom: 10px;
+}
+
+.text-btn {
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+/* Bike Selector Grid (2 columns on passport screen, 1 column in narrow sidebar) */
+.bike-selector-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@container (width < 320px) {
+  .bike-selector-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bike-chip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.1s ease;
+}
+
+.bike-chip:active {
+  transform: scale(0.985);
+}
+
+.bike-chip[aria-checked="true"] {
+  border-color: var(--bike-color, var(--accent));
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--bike-color, var(--accent));
+}
+
+.bike-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--bike-color, var(--accent));
+  flex-shrink: 0;
+}
+
+.bike-thumb {
+  width: 52px;
+  height: 32px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.rank-thumb {
+  width: 78px;
+  height: 46px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.table-bike-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.table-thumb {
+  width: 54px;
+  height: 32px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.bike-chip-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.bike-chip-name {
+  display: block;
+  font-size: 0.83rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bike-chip-meta {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+/* Sliders */
+.slider-group {
+  margin-bottom: 10px;
+}
+
+.slider-group label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  margin-bottom: 4px;
+}
+
+.slider-group input[type="range"] {
+  width: 100%;
+  cursor: pointer;
+}
+
+.overlay-control {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.overlay-control label {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+select {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 0.84rem;
+}
+
+/* Stage Header & Score Ring */
+.stage-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.bike-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.badge.r-style {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+
+.stage-title {
+  font-size: clamp(1.1rem, 1rem + 0.6vw, 1.45rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.stage-sub {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.comfort-score-ring {
+  flex-shrink: 0;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 3px solid var(--ring-color, var(--good));
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.score-num {
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.score-lbl {
+  font-size: 0.62rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Biomechanical SVG Canvas */
+.ergo-canvas-wrap {
+  background: var(--canvas-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.ergo-canvas-wrap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 620 / 350;
+}
+
+.canvas-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--border);
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-line {
+  width: 16px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+/* Metrics Grid (2x2 on Passport, 4x1 on wide container) */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+@container (width >= 540px) {
+  .metrics-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.metric-tile {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+}
+
+.metric-label {
+  font-size: 0.72rem;
+  color: var(--muted);
+  display: block;
+}
+
+.metric-value {
+  font-size: 1.18rem;
+  font-weight: 800;
+  display: block;
+  margin: 2px 0;
+}
+
+.metric-note {
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.tone-good { color: var(--good); }
+.tone-warn { color: var(--warn); }
+.tone-bad { color: var(--bad); }
+
+/* Analysis Box */
+.analysis-box {
+  background: var(--surface-2);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: 0.85rem;
+}
+
+.analysis-box p + p {
+  margin-top: 6px;
+}
+
+/* Compare View */
+.compare-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 10px;
+}
+
+.compare-picker label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.swatch-a { background: #ef4444; }
+.swatch-b { background: #3b82f6; }
+
+.swap-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.compare-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.compare-delta-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px;
+}
+
+.delta-chip {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  font-size: 0.78rem;
+}
+
+.delta-chip strong {
+  display: block;
+  font-size: 0.95rem;
+  margin-top: 2px;
+}
+
+.compare-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.cmp-row-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  margin-bottom: 4px;
+}
+
+.dual-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bar-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.compare-verdict {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 0.85rem;
+}
+
+/* Ranking / Use Case View */
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.pill-btn {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pill-btn.active {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+.ranking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rank-card {
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease;
+}
+
+@container (width < 460px) {
+  .rank-thumb {
+    width: 56px;
+    height: 34px;
+  }
+}
+
+.rank-card:hover {
+  border-color: var(--accent);
+}
+
+.rank-pos {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.86rem;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+}
+
+.rank-pos.top1 {
+  border-color: var(--good);
+  color: var(--good);
+}
+
+.rank-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.rank-name {
+  font-weight: 750;
+  font-size: 0.92rem;
+}
+
+.rank-desc {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.rank-bars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.mini-tag {
+  font-size: 0.69rem;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.rank-score {
+  font-size: 1.15rem;
+  font-weight: 850;
+  text-align: right;
+}
+
+.rank-score span {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* =========================================================
+   Responsive Data Table (modern-web-guidance: sticky + @container stacked cards)
+   ========================================================= */
+.table-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(560px, 72dvh);
+  container-type: inline-size;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+@media (max-width: 699px) {
+  .table-wrapper {
+    max-block-size: none;
+    overflow: visible;
+    border: 0;
+  }
+}
+
+#bikes-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.82rem;
+  --label-2: "Inclinación torso";
+  --label-3: "Extensión cuello";
+  --label-4: "Carga muñecas";
+  --label-5: "Altura asiento";
+  --label-6: "Manillar";
+  --label-7: "A2 / Motor";
+  --label-8: "Depósito";
+  --label-9: "Precio est.";
+}
+
+#bikes-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+}
+
+#bikes-table th,
+#bikes-table td {
+  padding: 10px 11px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+#bikes-table thead th {
+  background: var(--surface-2);
+  font-weight: 700;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+#bikes-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: var(--surface);
+  font-weight: 750;
+}
+
+#bikes-table tbody tr:hover td,
+#bikes-table tbody tr:hover th {
+  background: var(--surface-2);
+}
+
+.sort-btn {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  font-weight: 700;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sort-btn::after {
+  content: "↕";
+  font-size: 0.72rem;
+  opacity: 0.55;
+}
+
+.sort-btn.sorted-asc::after { content: "↑"; opacity: 1; color: var(--accent); }
+.sort-btn.sorted-desc::after { content: "↓"; opacity: 1; color: var(--accent); }
+
+/* Container query stacked card layout on narrow viewports (e.g. Fold 8 Cover Screen) */
+@container (width < 640px) {
+  #bikes-table,
+  #bikes-table thead,
+  #bikes-table tbody,
+  #bikes-table tr,
+  #bikes-table th,
+  #bikes-table td {
+    display: block;
+    white-space: normal;
+  }
+
+  #bikes-table thead {
+    display: none;
+  }
+
+  #bikes-table tbody tr {
+    margin: 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--surface);
+  }
+
+  #bikes-table tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+  }
+
+  #bikes-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 7px 11px;
+    font-size: 0.8rem;
+  }
+
+  #bikes-table tbody td::before {
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  #bikes-table tbody td:nth-child(2)::before { content: var(--label-2); }
+  #bikes-table tbody td:nth-child(3)::before { content: var(--label-3); }
+  #bikes-table tbody td:nth-child(4)::before { content: var(--label-4); }
+  #bikes-table tbody td:nth-child(5)::before { content: var(--label-5); }
+  #bikes-table tbody td:nth-child(6)::before { content: var(--label-6); }
+  #bikes-table tbody td:nth-child(7)::before { content: var(--label-7); }
+  #bikes-table tbody td:nth-child(8)::before { content: var(--label-8); }
+  #bikes-table tbody td:nth-child(9)::before { content: var(--label-9); }
+}
+
+/* Takeaway Cards */
+.takeaway-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.takeaway-item {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  font-size: 0.83rem;
+}
+
+.takeaway-item h3 {
+  font-size: 0.88rem;
+  margin-bottom: 6px;
+}
+
+/* =========================================================
+   Compact height protection (Fold 8 Cover Screen ~650px tall)
+   ========================================================= */
+@media (max-height: 740px) and (max-width: 699px) {
+  .top-bar { padding: 7px 12px; }
+  .view-inner { padding: 10px 12px; gap: 10px; }
+  .card { padding: 11px 12px; }
+  :root { --dock-height: 56px; }
+}
+
+/* =========================================================
+   FOLD 8 WIDE UNFOLDED (~700-960px, 4:3) & DESKTOP
+   Dock moves automatically from Bottom to Left Navigation Rail!
+   ========================================================= */
+@media (min-width: 700px) {
+  .mobile-only {
+    display: none;
+  }
+
+  .app-shell {
+    flex-direction: row;
+  }
+
+  .app-nav {
+    position: sticky;
+    top: 0;
+    inset-block-end: auto;
+    inset-inline: auto;
+    width: var(--rail-width);
+    height: 100dvh;
+    flex-direction: column;
+    justify-content: space-between;
+    border-top: 0;
+    border-right: 1px solid var(--border);
+    padding: 14px 8px;
+    flex-shrink: 0;
+  }
+
+  .nav-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .brand-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 900;
+    font-size: 0.95rem;
+    display: grid;
+    place-items: center;
+  }
+
+  .brand-text {
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+  }
+
+  .nav-items {
+    flex-direction: column;
+    height: auto;
+    gap: 8px;
+    margin-block: auto;
+  }
+
+  .nav-btn {
+    flex: 0 0 auto;
+    width: 100%;
+    padding: 10px 4px;
+    border-radius: 12px;
+  }
+
+  .nav-btn[aria-selected="true"] {
+    background: var(--accent-bg);
+  }
+
+  .nav-btn[aria-selected="true"]::after {
+    inset-inline: auto;
+    inset-inline-start: 0;
+    inset-block: 20%;
+    border-block-start: 0;
+    border-inline-start: 3px solid var(--accent);
+  }
+
+  .nav-footer {
+    display: flex;
+    justify-content: center;
+  }
+
+  .app-main {
+    padding-bottom: 20px;
+  }
+
+  .top-bar {
+    padding: 12px 20px;
+  }
+
+  .view-inner {
+    padding: 16px 20px;
+    gap: 16px;
+  }
+
+  /* Master-Detail 2-pane adaptive layout on Fold Unfolded 4:3 & Desktop */
+  .master-detail {
+    display: grid;
+    grid-template-columns: minmax(250px, 310px) minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+  }
+
+  .pane-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: sticky;
+    top: 72px;
+  }
+
+  .bike-selector-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .compare-layout {
+    grid-template-columns: 1.25fr 1fr;
+    align-items: start;
+  }
+}
+
+@media (min-width: 1120px) {
+  .master-detail {
+    grid-template-columns: 330px minmax(0, 1fr);
+  }
+}

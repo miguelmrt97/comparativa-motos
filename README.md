@@ -1,0 +1,23 @@
+# Comparativa Motos A2 (ErgoMoto)
+
+Web comparativa dinámica e interactiva de **postura de conducción y ergonomía** para motos aptas para el **carnet A2** (nativas y limitables a 35 kW), calibrada para un piloto de **1,80 m y 82 kg**.
+
+## Motos incluidas (11 candidatas)
+- **Estética R (6):** Zontes 703RR Roja, Honda CBR500R, Kawasaki Ninja 650, Suzuki GSX-8R, Honda CBR500R Four, Yamaha YZF-R7.
+- **Naked (5):** Zontes 703R Roja, Yamaha MT-07, KTM 790 Duke (2024), Suzuki GSX-8S (2023+), Kawasaki Z400.
+
+## Funcionalidades
+- **Simulador biomecánico SVG sobre fotos laterales reales:** calcula en tiempo real la inclinación del torso (°), extensión cervical/cuello (°), carga en muñecas (%), ángulo de rodilla (°) y apoyo en suelo según estatura y entrepierna, con superposición de moto de referencia y modo autovía `120 km/h`.
+- **Comparador cara a cara:** superposición directa a la misma escala de dos motos reales y sus posturas.
+- **Evaluador por uso real:** sliders de prioridad para recalcular el ranking en vivo.
+- **Tabla técnica ordenable y filtrable:** adaptable a tarjetas apiladas en pantallas estrechas.
+- **Diseño dual-screen (Galaxy Z Fold 8 Wide):** dock inferior en pantalla exterior pasaporte (`< 700px`) que pasa automáticamente a rail lateral izquierdo con layout *Master-Detail* en pantalla interior panorámica (`>= 700px`) y escritorio.
+
+## Uso local
+No requiere compilación ni dependencias externas. Puedes:
+1. Abrir `index.html` directamente en cualquier navegador, o
+2. Servirlo localmente con Python:
+   ```powershell
+   python -m http.server 8765
+   ```
+   y visitar `http://localhost:8765`.

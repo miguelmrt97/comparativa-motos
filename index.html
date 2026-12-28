@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Comparativa Postura A2 — 1,80 m · 82 kg | Azuqueca · Fontanar · Zaragoza</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Adaptive Navigation: Bottom Dock on Cover/Portrait (<700px), Left Rail on Fold Unfolded/Desktop (>=700px) -->
+    <nav class="app-nav" aria-label="Secciones principales">
+      <div class="nav-brand" aria-hidden="true">
+        <span class="brand-badge">A2</span>
+        <span class="brand-text">ErgoMoto</span>
+      </div>
+      <div class="nav-items" role="tablist" aria-label="Vistas de la comparativa">
+        <button type="button" class="nav-btn" role="tab" id="tab-simulador" aria-selected="true" data-view="simulador">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="15" cy="5" r="2.2"/><path d="M12.5 9.5 16 12.5l3.5-1M8 17.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm10 0a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM12.5 9.5 9 13l3 2.5"/></svg>
+          <span>Postura</span>
+        </button>
+        <button type="button" class="nav-btn" role="tab" id="tab-comparar" aria-selected="false" data-view="comparar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4m6-16h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M12 2v20"/></svg>
+          <span>Cara a cara</span>
+        </button>
+        <button type="button" class="nav-btn" role="tab" id="tab-uso" aria-selected="false" data-view="uso">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19 9 5l6 10 5-8M3 20h18"/></svg>
+          <span>Tu uso</span>
+        </button>
+        <button type="button" class="nav-btn" role="tab" id="tab-ficha" aria-selected="false" data-view="ficha">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>
+          <span>Tabla</span>
+        </button>
+      </div>
+      <div class="nav-footer">
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Workspace -->
+    <div class="app-main">
+      <!-- Compact Top Context Bar (protects vertical space on Fold 8 passport screen) -->
+      <header class="top-bar">
+        <div class="top-title-group">
+          <h1>Comparativa Postura A2</h1>
+          <p class="profile-pill" id="profile-summary">1,80 m · 82 kg · CM-1008 + Azuqueca + Alcalá + Zaragoza</p>
+        </div>
+        <div class="top-actions">
+          <button type="button" class="chip-btn" id="btn-speed-mode" aria-pressed="false" title="Simular apoyo del viento en autovía A-2 a 120 km/h">
+            <span class="dot"></span>
+            <span id="speed-mode-label">Ciudad / 50 km/h</span>
+          </button>
+          <button type="button" id="theme-toggle-mobile" class="icon-btn mobile-only" aria-label="Cambiar tema claro u oscuro">
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="views-container">
+        <!-- VIEW 1: SIMULADOR DE POSTURA -->
+        <section id="view-simulador" class="view-panel" role="tabpanel" aria-labelledby="tab-simulador">
+          <div class="view-inner master-detail">
+            <!-- Left Pane: Selector + Rider Sliders -->
+            <div class="pane-controls">
+              <div class="card compact-card">
+                <div class="card-header-row">
+                  <h2>Elige tu moto</h2>
+                  <span class="hint-text">11 candidatas A2</span>
+                </div>
+                <div class="bike-selector-grid" id="sim-bike-list" role="radiogroup" aria-label="Seleccionar motocicleta"></div>
+              </div>
+
+              <div class="card compact-card">
+                <div class="card-header-row">
+                  <h2>Tu fisonomía</h2>
+                  <button type="button" class="text-btn" id="reset-rider">Restaurar 1,80 m</button>
+                </div>
+                <div class="slider-group">
+                  <label for="rider-height">
+                    <span>Estatura</span>
+                    <strong id="height-val">180 cm</strong>
+                  </label>
+                  <input type="range" id="rider-height" min="165" max="195" value="180" step="1">
+                </div>
+                <div class="slider-group">
+                  <label for="rider-inseam">
+                    <span>Entrepierna estimada</span>
+                    <strong id="inseam-val">83 cm</strong>
+                  </label>
+                  <input type="range" id="rider-inseam" min="74" max="92" value="83" step="1">
+                </div>
+                <div class="overlay-control">
+                  <label for="ghost-select">Superponer silueta de referencia:</label>
+                  <select id="ghost-select">
+                    <option value="none">Sin superposición</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Pane: Live Biomechanical SVG + Gauges + Verdict -->
+            <div class="pane-stage">
+              <div class="card stage-card">
+                <div class="stage-header">
+                  <div>
+                    <div class="bike-badges" id="sim-badges"></div>
+                    <h2 id="sim-bike-name" class="stage-title">Zontes 703RR Roja</h2>
+                    <p id="sim-bike-sub" class="stage-sub"></p>
+                  </div>
+                  <div class="comfort-score-ring" id="sim-score-ring" aria-label="Puntuación de confort postural">
+                    <span class="score-num" id="sim-comfort-num">7.6</span>
+                    <span class="score-lbl">Confort</span>
+                  </div>
+                </div>
+
+                <!-- Interactive Biomechanical SVG Diagram -->
+                <div class="ergo-canvas-wrap">
+                  <svg id="ergo-svg" viewBox="0 0 620 350" role="img" aria-label="Simulación lateral de postura de conducción"></svg>
+                  <div class="canvas-legend" id="canvas-legend"></div>
+                </div>
+
+                <!-- 4 Key Biomechanical Metrics -->
+                <div class="metrics-grid" id="sim-metrics"></div>
+
+                <!-- Ergonomic Analysis for User's Concerns -->
+                <div class="analysis-box" id="sim-analysis"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: COMPARADOR CARA A CARA -->
+        <section id="view-comparar" class="view-panel" role="tabpanel" aria-labelledby="tab-comparar" hidden="until-found">
+          <div class="view-inner">
+            <div class="card compare-bar">
+              <div class="compare-picker">
+                <label for="compare-a"><span class="swatch swatch-a"></span> Moto A</label>
+                <select id="compare-a"></select>
+              </div>
+              <button type="button" class="swap-btn" id="swap-compare" aria-label="Intercambiar motos" title="Intercambiar">⇄</button>
+              <div class="compare-picker">
+                <label for="compare-b"><span class="swatch swatch-b"></span> Moto B</label>
+                <select id="compare-b"></select>
+              </div>
+            </div>
+
+            <div class="compare-layout">
+              <div class="card">
+                <div class="card-header-row">
+                  <h2>Superposición postural directa (<span id="cmp-height-lbl">180 cm</span>)</h2>
+                  <span class="hint-text">Misma escala y eje de ruedas</span>
+                </div>
+                <div class="ergo-canvas-wrap">
+                  <svg id="compare-svg" viewBox="0 0 620 350" role="img" aria-label="Comparación superpuesta de dos posturas de conducción"></svg>
+                </div>
+                <div class="compare-delta-strip" id="compare-deltas"></div>
+              </div>
+
+              <div class="card">
+                <h2>¿Qué cambia al subirte de una a otra?</h2>
+                <div class="compare-bars" id="compare-bars"></div>
+                <div class="compare-verdict" id="compare-verdict"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: EVALUADOR SEGÚN TU USO REAL -->
+        <section id="view-uso" class="view-panel" role="tabpanel" aria-labelledby="tab-uso" hidden="until-found">
+          <div class="view-inner master-detail">
+            <div class="pane-controls">
+              <div class="card compact-card">
+                <h2>Prioriza tus escenarios</h2>
+                <p class="muted-copy">Ajusta cuánto te importa cada aspecto y el ranking se recalcula al instante para tu perfil (1,80 m · 82 kg · A2).</p>
+
+                <div class="slider-group">
+                  <label for="w-estetica"><span>Estética R (carenado deportivo)</span><strong id="wv-estetica">85%</strong></label>
+                  <input type="range" id="w-estetica" min="0" max="100" value="85" step="5">
+                </div>
+                <div class="slider-group">
+                  <label for="w-cuello"><span>Cero dolor de cuello / muñecas</span><strong id="wv-cuello">90%</strong></label>
+                  <input type="range" id="w-cuello" min="0" max="100" value="90" step="5">
+                </div>
+                <div class="slider-group">
+                  <label for="w-cm1008"><span>CM-1008 Azuqueca ↔ Fontanar</span><strong id="wv-cm1008">75%</strong></label>
+                  <input type="range" id="w-cm1008" min="0" max="100" value="75" step="5">
+                </div>
+                <div class="slider-group">
+                  <label for="w-ciudad"><span>Gym Azuqueca + Ocio Alcalá/Guada</span><strong id="wv-ciudad">70%</strong></label>
+                  <input type="range" id="w-ciudad" min="0" max="100" value="70" step="5">
+                </div>
+                <div class="slider-group">
+                  <label for="w-zaragoza"><span>2 viajes/año A-2 a Zaragoza (260 km)</span><strong id="wv-zaragoza">65%</strong></label>
+                  <input type="range" id="w-zaragoza" min="0" max="100" value="65" step="5">
+                </div>
+
+                <div class="preset-row">
+                  <button type="button" class="pill-btn" data-preset="equilibrado">Mi perfil real</button>
+                  <button type="button" class="pill-btn" data-preset="estetica">Prioridad Estética R</button>
+                  <button type="button" class="pill-btn" data-preset="confort">Máxima comodidad</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="pane-stage">
+              <div class="card">
+                <div class="card-header-row">
+                  <h2>Ranking personalizado para ti</h2>
+                  <span class="hint-text">Pulsa una moto para ver su postura</span>
+                </div>
+                <div class="ranking-list" id="ranking-list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: TABLA COMPARATIVA COMPLETA -->
+        <section id="view-ficha" class="view-panel" role="tabpanel" aria-labelledby="tab-ficha" hidden="until-found">
+          <div class="view-inner">
+            <div class="card">
+              <div class="table-toolbar">
+                <div>
+                  <h2 id="bikes-table-caption">Comparativa técnica y ergonómica (2026)</h2>
+                  <p class="muted-copy">Filtra por tipo o pulsa una columna para ordenar.</p>
+                </div>
+                <div class="filter-pills" role="group" aria-label="Filtrar motocicletas">
+                  <button type="button" class="pill-btn active" data-filter="all">Todas (11)</button>
+                  <button type="button" class="pill-btn" data-filter="r">Estética R (6)</button>
+                  <button type="button" class="pill-btn" data-filter="naked">Naked (5)</button>
+                  <button type="button" class="pill-btn" data-filter="civil">Postura amable (&le;27°)</button>
+                </div>
+              </div>
+
+              <div tabindex="0" role="region" aria-labelledby="bikes-table-caption" class="table-wrapper">
+                <table id="bikes-table">
+                  <thead>
+                    <tr>
+                      <th>Modelo</th>
+                      <th><button type="button" class="sort-btn" data-sort="lean">Inclinación</button></th>
+                      <th><button type="button" class="sort-btn" data-sort="neck">Cuello</button></th>
+                      <th><button type="button" class="sort-btn" data-sort="wrists">Muñecas</button></th>
+                      <th><button type="button" class="sort-btn" data-sort="seat">Asiento</button></th>
+                      <th>Manillar</th>
+                      <th>A2 / Motor</th>
+                      <th><button type="button" class="sort-btn" data-sort="tank">Depósito</button></th>
+                      <th><button type="button" class="sort-btn" data-sort="price">Precio est.</button></th>
+                    </tr>
+                  </thead>
+                  <tbody id="bikes-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card takeaway-card">
+              <h2>Resumen clave para tu dilema «Estética R vs Espalda/Cuello»</h2>
+              <div class="takeaway-grid">
+                <article class="takeaway-item">
+                  <h3>🥇 La trampa de la estética R resuelta</h3>
+                  <p>No todas las R te obligan a ir encorvado. <strong>Honda CBR500R</strong> (20°) y <strong>Kawasaki Ninja 650</strong> (19°) llevan semimanillares altos sobre la tija: parecen deportivas puras, pero vas casi tan cómodo como en una naked y en la CM-1008 o camino a Zaragoza el carenado te quita el aire.</p>
+                </article>
+                <article class="takeaway-item">
+                  <h3>🔥 El punto dulce pasional: Zontes 703RR roja</h3>
+                  <p>Si buscas estética superbike roja y motor tricilíndrico de 95 CV (limitable A2) por 7.688 €, la <strong>703RR</strong> (27°) es sorprendentemente «civilizada» gracias a sus semimanillares elevados y puños calefactables. Más cargada que CBR500R/Ninja 650, pero mucho más llevadera que una R7.</p>
+                </article>
+                <article class="takeaway-item">
+                  <h3>⚠️ Donde sí sufrirás cuello y muñecas</h3>
+                  <p>La <strong>Yamaha R7</strong> (40° de torso, 835 mm de asiento) y en menor medida la <strong>CBR500R Four</strong> (32°, semimanillares bajo tija) son R de verdad. Con 1,80 m en el día a día a Fontanar, el gym de Azuqueca o los 260 km a Zaragoza, acabarás cargando cervicales y antebrazos.</p>
+                </article>
+                <article class="takeaway-item">
+                  <h3>💨 Si eliges Naked (MT-07 / Zontes 703R roja)</h3>
+                  <p>Son las reinas en postura relajada (13°–16°) para Azuqueca, Alcalá y Guadalajara. Su único peaje son los tramos abiertos de la CM-1008 con viento y los 2 viajes anuales a Zaragoza por la A-2, donde una cúpula pequeña aftermarket ayuda mucho.</p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
