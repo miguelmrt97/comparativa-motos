@@ -232,7 +232,12 @@
             <div class="pane-controls">
               <div class="card compact-card">
                 <h2>Calculadora 2 años (A2)</h2>
-                <p class="muted-copy">Ajusta tus kilómetros anuales y el precio de la gasolina para calcular consumo real, depreciación y coste total en 2 años.</p>
+                <p class="muted-copy">Alterna entre compra nueva o de segunda mano y ajusta tus km anuales para estimar depreciación y coste real en 2 años.</p>
+
+                <div class="segmented-toggle" role="group" aria-label="Modalidad de compra">
+                  <button type="button" class="seg-btn active" data-buy="new">Nueva</button>
+                  <button type="button" class="seg-btn" data-buy="used">2.ª mano (1–3 años)</button>
+                </div>
 
                 <div class="slider-group">
                   <label for="km-road"><span>Km/año carretera y autovía</span><strong id="km-road-val">3.500 km</strong></label>

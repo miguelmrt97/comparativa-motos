@@ -25,7 +25,8 @@
     kmRoad: 3500,
     kmCity: 2500,
     fuelPrice: 1.60,
-    costSort: "tco"
+    costSort: "tco",
+    buyMode: "new" // "new" | "used"
   };
 
   const getBike = (id) => BIKES.find((b) => b.id === id) || BIKES[0];
@@ -304,7 +305,7 @@
       </div>
       <div class="cruise-pill">
         <span>Depreciación 2 años</span>
-        <strong>-${bike.depreciation2yPct}% (-${depEur.toLocaleString("es-ES")} €)</strong>
+        <strong>-${bike.depreciation2yPct}% nueva · -${bike.usedDep2yPct}% 2.ª mano</strong>
       </div>
     `;
 
@@ -447,7 +448,7 @@
   /* -------------------------------------------------------
      Render View 4: Costes, RPM 120, Consumo y Depreciación 2 años
      ------------------------------------------------------- */
-  function computeEconomics(bike) {
+  function computeEconomics(bike, mode = state.buyMode) {
     const totalKmYear = state.kmRoad + state.kmCity;
     const roadRatio = totalKmYear > 0 ? state.kmRoad / totalKmYear : 0.6;
     const cityRatio = 1 - roadRatio;
@@ -457,20 +458,32 @@
     const fuelYear = Math.round((totalKmYear / 100) * adjConsumption * state.fuelPrice);
     const fuel2y = fuelYear * 2;
     const fixed2y = (bike.insuranceYear + bike.maintYear) * 2;
-    const depEur = Math.round(bike.price * (bike.depreciation2yPct / 100));
-    const resale2y = bike.price - depEur;
-    const tco2y = depEur + fuel2y + fixed2y + bike.a2KitCost;
+
+    const isUsed = mode === "used";
+    const buyPrice = isUsed ? bike.usedPrice : bike.price;
+    const depPct = isUsed ? bike.usedDep2yPct : bike.depreciation2yPct;
+    // Used A2 bikes are typically already limited; include ~250 EUR transfer/ITP fee
+    const extraFee = isUsed ? 250 : bike.a2KitCost;
+    const depEur = Math.round(buyPrice * (depPct / 100));
+    const resale2y = buyPrice - depEur;
+    const tco2y = depEur + fuel2y + fixed2y + extraFee;
     const perMonth = Math.round(tco2y / 24);
     const rpmPct = Math.round((bike.rpm120 / bike.redline) * 100);
-    return { adjConsumption, rangeKm, fuelYear, fuel2y, fixed2y, depEur, resale2y, tco2y, perMonth, rpmPct };
+    return { isUsed, buyPrice, depPct, extraFee, adjConsumption, rangeKm, fuelYear, fuel2y, fixed2y, depEur, resale2y, tco2y, perMonth, rpmPct };
   }
 
   function renderCosts() {
     const totalKmYear = state.kmRoad + state.kmCity;
+    const modeLabel = state.buyMode === "used" ? "2.ª mano" : "Nueva";
     document.getElementById("cost-km-total").textContent =
-      `${totalKmYear.toLocaleString("es-ES")} km/año · ${(totalKmYear * 2).toLocaleString("es-ES")} km en 2 años`;
+      `${modeLabel} · ${totalKmYear.toLocaleString("es-ES")} km/año (${(totalKmYear * 2).toLocaleString("es-ES")} km en 2 años)`;
 
-    const items = BIKES.map((bike) => ({ bike, eco: computeEconomics(bike) }));
+    const items = BIKES.map((bike) => ({
+      bike,
+      eco: computeEconomics(bike, state.buyMode),
+      ecoNew: computeEconomics(bike, "new"),
+      ecoUsed: computeEconomics(bike, "used")
+    }));
     items.sort((a, b) => {
       if (state.costSort === "depreciation") return a.eco.depEur - b.eco.depEur;
       if (state.costSort === "consumption") return a.eco.adjConsumption - b.eco.adjConsumption;
@@ -478,9 +491,18 @@
       return a.eco.tco2y - b.eco.tco2y;
     });
 
-    document.getElementById("cost-cards-list").innerHTML = items.map(({ bike, eco }) => {
+    document.getElementById("cost-cards-list").innerHTML = items.map(({ bike, eco, ecoNew, ecoUsed }) => {
       const rpmColor = bike.rpm120 <= 5300 ? "var(--good)" : bike.rpm120 <= 6200 ? "var(--warn)" : "var(--bad)";
       const rpmLabel = bike.rpm120 <= 5300 ? "Muy desahogada" : bike.rpm120 <= 6200 ? "Régimen medio" : "Revolucionada";
+      const savingsUsed = ecoNew.tco2y - ecoUsed.tco2y;
+      const feeText = eco.isUsed
+        ? `${bike.usedNote} · Transf. ~${eco.extraFee} €`
+        : (bike.a2KitCost > 0 ? `Kit A2 +${bike.a2KitCost} €` : "Nativa A2 (0 € kit)");
+      const compareLine = eco.isUsed
+        ? `<span class="tone-good">Ahorras ~${savingsUsed.toLocaleString("es-ES")} € en 2 años vs nueva (${bike.price.toLocaleString("es-ES")} €)</span>`
+        : `En 2.ª mano (~${bike.usedPrice.toLocaleString("es-ES")} €): TCO ~${ecoUsed.tco2y.toLocaleString("es-ES")} € <span class="tone-good">(-${savingsUsed.toLocaleString("es-ES")} €)</span>`;
+      const depTone = eco.depPct <= 14 ? "tone-good" : eco.depPct <= 22 ? "tone-warn" : "tone-bad";
+
       return `
         <article class="cost-card">
           <div class="cost-card-head">
@@ -489,9 +511,10 @@
               <div class="rank-title-row">
                 <span class="bike-dot" style="--bike-color:${bike.color}"></span>
                 <span class="rank-name">${bike.name}</span>
-                <span class="badge">${bike.price.toLocaleString("es-ES")} €</span>
+                <span class="badge">${eco.isUsed ? "2.ª mano ~" : ""}${eco.buyPrice.toLocaleString("es-ES")} €</span>
               </div>
-              <p class="rank-desc">Valor reventa est. 2 años: <strong>${eco.resale2y.toLocaleString("es-ES")} €</strong> ${bike.a2KitCost > 0 ? `· Kit A2 +${bike.a2KitCost} €` : "· Nativa A2 (0 € kit)"}</p>
+              <p class="rank-desc">Reventa est. 2 años: <strong>${eco.resale2y.toLocaleString("es-ES")} €</strong> · ${feeText}</p>
+              <p class="rank-desc">${compareLine}</p>
             </div>
             <div class="cost-tco-box">
               <span class="cost-tco-val">${eco.tco2y.toLocaleString("es-ES")} €</span>
@@ -522,7 +545,7 @@
             </div>
             <div class="cost-cell">
               <span>Depreciación 2 años</span>
-              <strong class="${bike.depreciation2yPct <= 18 ? "tone-good" : bike.depreciation2yPct <= 24 ? "tone-warn" : "tone-bad"}">-${eco.depEur.toLocaleString("es-ES")} € (-${bike.depreciation2yPct}%)</strong>
+              <strong class="${depTone}">-${eco.depEur.toLocaleString("es-ES")} € (-${eco.depPct}%)</strong>
             </div>
           </div>
         </article>
@@ -750,6 +773,13 @@
     kmCityEl.addEventListener("input", syncCosts);
     fuelEl.addEventListener("input", syncCosts);
     costSortEl.addEventListener("change", syncCosts);
+    document.querySelectorAll("[data-buy]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.buyMode = btn.dataset.buy;
+        document.querySelectorAll("[data-buy]").forEach((b) => b.classList.toggle("active", b === btn));
+        renderCosts();
+      });
+    });
 
     // Table Filter & Sort
     document.querySelectorAll("[data-filter]").forEach((btn) => {
