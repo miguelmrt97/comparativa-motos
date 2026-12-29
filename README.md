@@ -2,8 +2,8 @@
 
 Web comparativa dinámica e interactiva de **postura de conducción y ergonomía** para motos aptas para el **carnet A2** (nativas y limitables a 35 kW), calibrada para un piloto de **1,80 m y 82 kg**.
 
-## Motos incluidas (11 candidatas)
-- **Estética R (6):** Zontes 703RR Roja, Honda CBR500R, Kawasaki Ninja 650, Suzuki GSX-8R, Honda CBR500R Four, Yamaha YZF-R7.
+## Motos incluidas (12 candidatas)
+- **Estética R (7):** Zontes 703RR Roja, Honda CBR500R, Kawasaki Ninja 650, Suzuki GSX-8R, KTM RC 390 (2023), Honda CBR500R Four, Yamaha YZF-R7.
 - **Naked (5):** Zontes 703R Roja, Yamaha MT-07, KTM 790 Duke (2024), Suzuki GSX-8S (2023+), Kawasaki Z400.
 
 ## Funcionalidades

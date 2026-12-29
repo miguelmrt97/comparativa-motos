@@ -168,6 +168,47 @@ window.BIKES = [
     neckNote: "Con 1,80 m y asiento de 810 mm llevas las rodillas más abiertas (77°) que en la CBR500R o la Ninja 650, con apenas 22° de torso y cuello relajado. Una de las mejores bazas si quieres estética R real + comodidad diaria y viajes a Zaragoza."
   },
   {
+    id: "ktm-rc390",
+    name: "KTM RC 390 (2023)",
+    shortName: "RC 390",
+    brand: "KTM",
+    category: "Supersport Ligera A2",
+    isRStyle: true,
+    color: "#ff6600",
+    colorName: "KTM Factory Orange",
+    image: "assets/bikes/ktm-rc390-cut.png",
+    imgW: 873,
+    imgH: 551,
+    a2Type: "Nativa A2 (44 CV de serie)",
+    engine: "373 cc · 1 cilindro (WP Apex)",
+    price: 7199,
+    weight: 164,
+    tank: 13.7,
+    seatHeight: 824,
+    handlebarType: "Semimanillares bajos (regulables ±10 mm)",
+    baseLean: 31,
+    baseNeck: 28,
+    baseKnee: 68,
+    wristLoad: 60,
+    windProtection: 7.8,
+    comfortScore: 6.4,
+    geo: {
+      seatX: 250, seatY: 161,
+      pegX: 261, pegY: 241,
+      barX: 378, barY: 137,
+      screenTopX: 418, screenTopY: 100
+    },
+    scores: {
+      estetica: 9.2,
+      cuello: 5.8,
+      cm1008: 7.6,
+      ciudad: 7.0,
+      zaragoza: 5.6
+    },
+    summary: "La deportiva A2 más ligera y ágil (164 kg llena), con estética MotoGP, suspensiones WP Apex, ABS en curva y semimanillares ajustables en 10 mm. Motor monocilíndrico de 44 CV muy vivo en curvas.",
+    neckNote: "Postura claramente deportiva (31° torso, 60% carga en muñecas), menos extrema que la R7 pero bastante más exigente que CBR500R, Ninja 650 o GSX-8R. Además, al ser monocilíndrica de 373 cc y 164 kg, los 260 km por la A-2 a Zaragoza resultan más cansados por vibraciones y viento lateral."
+  },
+  {
     id: "cbr500r-four",
     name: "Honda CBR500R Four",
     shortName: "CBR500R Four",
