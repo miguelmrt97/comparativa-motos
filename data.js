@@ -168,6 +168,47 @@ window.BIKES = [
     neckNote: "Con 1,80 m y asiento de 810 mm llevas las rodillas más abiertas (77°) que en la CBR500R o la Ninja 650, con apenas 22° de torso y cuello relajado. Una de las mejores bazas si quieres estética R real + comodidad diaria y viajes a Zaragoza."
   },
   {
+    id: "cfmoto-450sr",
+    name: "CFMoto 450SR",
+    shortName: "450SR",
+    brand: "CFMoto",
+    category: "Sport R Ligera A2",
+    isRStyle: true,
+    color: "#06b6d4",
+    colorName: "Nebula White / Cyan",
+    image: "assets/bikes/cfmoto-450sr-cut.png",
+    imgW: 885,
+    imgH: 550,
+    a2Type: "Nativa A2 (47 CV de serie)",
+    engine: "449 cc · 2 cilindros 270° (Brembo)",
+    price: 6499,
+    weight: 179,
+    tank: 14,
+    seatHeight: 795,
+    handlebarType: "Semimanillares deportivos (bajo tija)",
+    baseLean: 28,
+    baseNeck: 25,
+    baseKnee: 68,
+    wristLoad: 52,
+    windProtection: 8.0,
+    comfortScore: 7.1,
+    geo: {
+      seatX: 254, seatY: 169,
+      pegX: 265, pegY: 247,
+      barX: 378, barY: 134,
+      screenTopX: 416, screenTopY: 98
+    },
+    scores: {
+      estetica: 9.6,
+      cuello: 6.7,
+      cm1008: 8.4,
+      ciudad: 7.6,
+      zaragoza: 7.3
+    },
+    summary: "Estética superbike con alerones, pinza delantera Brembo, bicilíndrico a 270° con sonido muy bonito y nativa A2 de 47 CV con solo 179 kg llena por ~6.499 €. De las mejores en relación calidad-precio.",
+    neckNote: "Postura deportiva intermedia (28° torso, similar a la Zontes 703RR): más cargada que CBR500R, Ninja 650 o GSX-8R, pero bastante menos radical que la R7 o la CBR500R Four. Muy ágil en Azuqueca/Alcalá y digna en la CM-1008 y el viaje a Zaragoza."
+  },
+  {
     id: "ktm-rc390",
     name: "KTM RC 390 (2023)",
     shortName: "RC 390",
