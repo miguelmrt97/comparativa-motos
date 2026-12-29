@@ -21,7 +21,11 @@
       autovia: 65
     },
     tableFilter: "all",
-    tableSort: { key: "lean", dir: "asc" }
+    tableSort: { key: "lean", dir: "asc" },
+    kmRoad: 3500,
+    kmCity: 2500,
+    fuelPrice: 1.60,
+    costSort: "tco"
   };
 
   const getBike = (id) => BIKES.find((b) => b.id === id) || BIKES[0];
@@ -278,6 +282,30 @@
       </div>
     `;
 
+    // Cruise RPM & Economics compact strip
+    const rpmPct = Math.round((bike.rpm120 / bike.redline) * 100);
+    const rpmTone = bike.rpm120 <= 5300 ? "tone-good" : bike.rpm120 <= 6200 ? "tone-warn" : "tone-bad";
+    const rangeKm = Math.round((bike.tank / bike.consumption) * 100);
+    const depEur = Math.round(bike.price * (bike.depreciation2yPct / 100));
+    document.getElementById("sim-cruise").innerHTML = `
+      <div class="cruise-pill">
+        <span>Autovía 120 km/h (6.ª)</span>
+        <strong class="${rpmTone}">~${bike.rpm120.toLocaleString("es-ES")} rpm (${rpmPct}%)</strong>
+      </div>
+      <div class="cruise-pill">
+        <span>Consumo medio real</span>
+        <strong>${bike.consumption.toFixed(1).replace(".", ",")} L/100 km</strong>
+      </div>
+      <div class="cruise-pill">
+        <span>Autonomía estimada</span>
+        <strong>~${rangeKm} km (${bike.tank} L)</strong>
+      </div>
+      <div class="cruise-pill">
+        <span>Depreciación 2 años</span>
+        <strong>-${bike.depreciation2yPct}% (-${depEur.toLocaleString("es-ES")} €)</strong>
+      </div>
+    `;
+
     // Analysis box
     const analysis = document.getElementById("sim-analysis");
     analysis.style.borderLeftColor = bike.color;
@@ -413,7 +441,93 @@
   }
 
   /* -------------------------------------------------------
-     Render View 4: Responsive Sortable Table
+     Render View 4: Costes, RPM 120, Consumo y Depreciación 2 años
+     ------------------------------------------------------- */
+  function computeEconomics(bike) {
+    const totalKmYear = state.kmRoad + state.kmCity;
+    const roadRatio = totalKmYear > 0 ? state.kmRoad / totalKmYear : 0.6;
+    const cityRatio = 1 - roadRatio;
+    // City adds ~12% consumption, steady road/highway saves ~5%
+    const adjConsumption = +(bike.consumption * (roadRatio * 0.95 + cityRatio * 1.12)).toFixed(2);
+    const rangeKm = Math.round((bike.tank / adjConsumption) * 100);
+    const fuelYear = Math.round((totalKmYear / 100) * adjConsumption * state.fuelPrice);
+    const fuel2y = fuelYear * 2;
+    const fixed2y = (bike.insuranceYear + bike.maintYear) * 2;
+    const depEur = Math.round(bike.price * (bike.depreciation2yPct / 100));
+    const resale2y = bike.price - depEur;
+    const tco2y = depEur + fuel2y + fixed2y + bike.a2KitCost;
+    const perMonth = Math.round(tco2y / 24);
+    const rpmPct = Math.round((bike.rpm120 / bike.redline) * 100);
+    return { adjConsumption, rangeKm, fuelYear, fuel2y, fixed2y, depEur, resale2y, tco2y, perMonth, rpmPct };
+  }
+
+  function renderCosts() {
+    const totalKmYear = state.kmRoad + state.kmCity;
+    document.getElementById("cost-km-total").textContent =
+      `${totalKmYear.toLocaleString("es-ES")} km/año · ${(totalKmYear * 2).toLocaleString("es-ES")} km en 2 años`;
+
+    const items = BIKES.map((bike) => ({ bike, eco: computeEconomics(bike) }));
+    items.sort((a, b) => {
+      if (state.costSort === "depreciation") return a.eco.depEur - b.eco.depEur;
+      if (state.costSort === "consumption") return a.eco.adjConsumption - b.eco.adjConsumption;
+      if (state.costSort === "rpm120") return a.bike.rpm120 - b.bike.rpm120;
+      return a.eco.tco2y - b.eco.tco2y;
+    });
+
+    document.getElementById("cost-cards-list").innerHTML = items.map(({ bike, eco }) => {
+      const rpmColor = bike.rpm120 <= 5300 ? "var(--good)" : bike.rpm120 <= 6200 ? "var(--warn)" : "var(--bad)";
+      const rpmLabel = bike.rpm120 <= 5300 ? "Muy desahogada" : bike.rpm120 <= 6200 ? "Régimen medio" : "Revolucionada";
+      return `
+        <article class="cost-card">
+          <div class="cost-card-head">
+            <img class="rank-thumb" src="${bike.image}" alt="${bike.name}" loading="lazy">
+            <div>
+              <div class="rank-title-row">
+                <span class="bike-dot" style="--bike-color:${bike.color}"></span>
+                <span class="rank-name">${bike.name}</span>
+                <span class="badge">${bike.price.toLocaleString("es-ES")} €</span>
+              </div>
+              <p class="rank-desc">Valor reventa est. 2 años: <strong>${eco.resale2y.toLocaleString("es-ES")} €</strong> ${bike.a2KitCost > 0 ? `· Kit A2 +${bike.a2KitCost} €` : "· Nativa A2 (0 € kit)"}</p>
+            </div>
+            <div class="cost-tco-box">
+              <span class="cost-tco-val">${eco.tco2y.toLocaleString("es-ES")} €</span>
+              <span class="cost-tco-sub">TCO 2 años (~${eco.perMonth} €/mes)</span>
+            </div>
+          </div>
+
+          <div class="rpm-meter">
+            <div class="rpm-meter-head">
+              <span>120 km/h en 6.ª: <strong style="color:${rpmColor}">~${bike.rpm120.toLocaleString("es-ES")} rpm</strong> (${rpmLabel})</span>
+              <span class="hint-text">${eco.rpmPct}% de ${bike.redline.toLocaleString("es-ES")} rpm</span>
+            </div>
+            <div class="rpm-track"><div class="rpm-fill" style="width:${Math.min(100, eco.rpmPct)}%;background:${rpmColor}"></div></div>
+          </div>
+
+          <div class="cost-grid">
+            <div class="cost-cell">
+              <span>Consumo / Autonomía</span>
+              <strong>${eco.adjConsumption.toFixed(1).replace(".", ",")} L · ~${eco.rangeKm} km</strong>
+            </div>
+            <div class="cost-cell">
+              <span>Gasolina (2 años)</span>
+              <strong>${eco.fuel2y.toLocaleString("es-ES")} € (${eco.fuelYear} €/año)</strong>
+            </div>
+            <div class="cost-cell">
+              <span>Seguro + Mant. (2 años)</span>
+              <strong>${eco.fixed2y.toLocaleString("es-ES")} €</strong>
+            </div>
+            <div class="cost-cell">
+              <span>Depreciación 2 años</span>
+              <strong class="${bike.depreciation2yPct <= 18 ? "tone-good" : bike.depreciation2yPct <= 24 ? "tone-warn" : "tone-bad"}">-${eco.depEur.toLocaleString("es-ES")} € (-${bike.depreciation2yPct}%)</strong>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
+
+  /* -------------------------------------------------------
+     Render View 5: Responsive Sortable Table
      ------------------------------------------------------- */
   function renderTable() {
     let rows = BIKES.map((b) => ({ bike: b, ergo: computeErgo(b) }));
@@ -430,6 +544,8 @@
         if (key === "neck") return r.ergo.neck;
         if (key === "wrists") return r.ergo.wrists;
         if (key === "seat") return r.bike.seatHeight;
+        if (key === "rpm120") return r.bike.rpm120;
+        if (key === "consumption") return r.bike.consumption;
         if (key === "tank") return r.bike.tank;
         if (key === "price") return r.bike.price;
         return 0;
@@ -456,6 +572,8 @@
           <td>${ergo.neck}°</td>
           <td>${ergo.wrists}%</td>
           <td>${bike.seatHeight} mm</td>
+          <td>~${bike.rpm120.toLocaleString("es-ES")}</td>
+          <td>${bike.consumption.toFixed(1).replace(".", ",")} L</td>
           <td>${bike.handlebarType}</td>
           <td>${bike.a2Type}</td>
           <td>${bike.tank} L</td>
@@ -483,6 +601,7 @@
     });
     if (viewName === "comparar") renderCompare();
     if (viewName === "uso") renderRanking();
+    if (viewName === "costes") renderCosts();
     if (viewName === "ficha") renderTable();
   }
 
@@ -607,6 +726,26 @@
       btn.addEventListener("click", () => applyWeights(presets[btn.dataset.preset]));
     });
 
+    // Costes / TCO sliders & sort
+    const kmRoadEl = document.getElementById("km-road");
+    const kmCityEl = document.getElementById("km-city");
+    const fuelEl = document.getElementById("fuel-price");
+    const costSortEl = document.getElementById("cost-sort");
+    const syncCosts = () => {
+      state.kmRoad = Number(kmRoadEl.value);
+      state.kmCity = Number(kmCityEl.value);
+      state.fuelPrice = Number(fuelEl.value);
+      state.costSort = costSortEl.value;
+      document.getElementById("km-road-val").textContent = `${state.kmRoad.toLocaleString("es-ES")} km`;
+      document.getElementById("km-city-val").textContent = `${state.kmCity.toLocaleString("es-ES")} km`;
+      document.getElementById("fuel-price-val").textContent = `${state.fuelPrice.toFixed(2).replace(".", ",")} €/L`;
+      renderCosts();
+    };
+    kmRoadEl.addEventListener("input", syncCosts);
+    kmCityEl.addEventListener("input", syncCosts);
+    fuelEl.addEventListener("input", syncCosts);
+    costSortEl.addEventListener("change", syncCosts);
+
     // Table Filter & Sort
     document.querySelectorAll("[data-filter]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -640,6 +779,7 @@
     renderSimulator();
     renderCompare();
     renderRanking();
+    renderCosts();
     renderTable();
   }
 

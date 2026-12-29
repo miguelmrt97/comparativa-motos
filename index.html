@@ -28,6 +28,10 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19 9 5l6 10 5-8M3 20h18"/></svg>
           <span>Tu uso</span>
         </button>
+        <button type="button" class="nav-btn" role="tab" id="tab-costes" aria-selected="false" data-view="costes">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.5 9a3.5 3.5 0 1 0 0 6M8.5 11h5m-5 2h4"/></svg>
+          <span>Costes</span>
+        </button>
         <button type="button" class="nav-btn" role="tab" id="tab-ficha" aria-selected="false" data-view="ficha">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>
           <span>Tabla</span>
@@ -127,6 +131,9 @@
                 <!-- 4 Key Biomechanical Metrics -->
                 <div class="metrics-grid" id="sim-metrics"></div>
 
+                <!-- Cruise RPM & Running Costs Strip -->
+                <div class="cruise-strip" id="sim-cruise"></div>
+
                 <!-- Ergonomic Analysis for User's Concerns -->
                 <div class="analysis-box" id="sim-analysis"></div>
               </div>
@@ -219,7 +226,56 @@
           </div>
         </section>
 
-        <!-- VIEW 4: TABLA COMPARATIVA COMPLETA -->
+        <!-- VIEW 4: COSTES, CONSUMO, RPM 120 Y DEPRECIACIÓN A 2 AÑOS -->
+        <section id="view-costes" class="view-panel" role="tabpanel" aria-labelledby="tab-costes" hidden="until-found">
+          <div class="view-inner master-detail">
+            <div class="pane-controls">
+              <div class="card compact-card">
+                <h2>Calculadora 2 años (A2)</h2>
+                <p class="muted-copy">Ajusta tus kilómetros anuales y el precio de la gasolina para calcular consumo real, depreciación y coste total en 2 años.</p>
+
+                <div class="slider-group">
+                  <label for="km-road"><span>Km/año carretera y autovía</span><strong id="km-road-val">3.500 km</strong></label>
+                  <input type="range" id="km-road" min="500" max="12000" value="3500" step="250">
+                </div>
+                <div class="slider-group">
+                  <label for="km-city"><span>Km/año ciudad y diario</span><strong id="km-city-val">2.500 km</strong></label>
+                  <input type="range" id="km-city" min="500" max="8000" value="2500" step="250">
+                </div>
+                <div class="slider-group">
+                  <label for="fuel-price"><span>Gasolina 95 (€/L)</span><strong id="fuel-price-val">1,60 €/L</strong></label>
+                  <input type="range" id="fuel-price" min="1.30" max="2.10" value="1.60" step="0.05">
+                </div>
+
+                <div class="overlay-control">
+                  <label for="cost-sort">Ordenar por:</label>
+                  <select id="cost-sort">
+                    <option value="tco">Coste real total 2 años (menor primero)</option>
+                    <option value="depreciation">Depreciación a 2 años (€ perdidos)</option>
+                    <option value="consumption">Consumo estimado (L/100 km)</option>
+                    <option value="rpm120">RPM a 120 km/h (más desahogada)</option>
+                  </select>
+                </div>
+
+                <p class="muted-copy" style="margin-top:10px;margin-bottom:0">
+                  <strong>Fórmula TCO 2 años:</strong> depreciación estimada + gasolina (2 años) + seguro A2 y mantenimiento (2 años) + kit limitación A2 si aplica. Valores orientativos de mercado en España.
+                </p>
+              </div>
+            </div>
+
+            <div class="pane-stage">
+              <div class="card">
+                <div class="card-header-row">
+                  <h2>RPM en autovía (120 km/h), consumo y costes a 2 años</h2>
+                  <span class="hint-text" id="cost-km-total">6.000 km/año · 12.000 km en 2 años</span>
+                </div>
+                <div class="cost-cards-list" id="cost-cards-list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: TABLA COMPARATIVA COMPLETA -->
         <section id="view-ficha" class="view-panel" role="tabpanel" aria-labelledby="tab-ficha" hidden="until-found">
           <div class="view-inner">
             <div class="card">
@@ -245,6 +301,8 @@
                       <th><button type="button" class="sort-btn" data-sort="neck">Cuello</button></th>
                       <th><button type="button" class="sort-btn" data-sort="wrists">Muñecas</button></th>
                       <th><button type="button" class="sort-btn" data-sort="seat">Asiento</button></th>
+                      <th><button type="button" class="sort-btn" data-sort="rpm120">RPM 120</button></th>
+                      <th><button type="button" class="sort-btn" data-sort="consumption">Consumo</button></th>
                       <th>Manillar</th>
                       <th>A2 / Motor</th>
                       <th><button type="button" class="sort-btn" data-sort="tank">Depósito</button></th>

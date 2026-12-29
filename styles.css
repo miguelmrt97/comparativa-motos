@@ -680,6 +680,136 @@ select {
 .tone-warn { color: var(--warn); }
 .tone-bad { color: var(--bad); }
 
+/* Cruise RPM & Economics compact strip inside Simulator */
+.cruise-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+@container (width >= 540px) {
+  .cruise-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.cruise-pill {
+  background: var(--surface-2);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  font-size: 0.74rem;
+}
+
+.cruise-pill span {
+  display: block;
+  color: var(--muted);
+}
+
+.cruise-pill strong {
+  display: block;
+  font-size: 0.92rem;
+  margin-top: 2px;
+}
+
+/* Costes & RPM 120 Cards */
+.cost-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cost-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cost-card-head {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.cost-tco-box {
+  text-align: right;
+}
+
+.cost-tco-val {
+  display: block;
+  font-size: 1.12rem;
+  font-weight: 850;
+  line-height: 1.1;
+}
+
+.cost-tco-sub {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.rpm-meter {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rpm-meter-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.76rem;
+}
+
+.rpm-track {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.rpm-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.cost-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+@container (width >= 520px) {
+  .cost-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.cost-cell {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 9px;
+  font-size: 0.73rem;
+}
+
+.cost-cell span {
+  display: block;
+  color: var(--muted);
+}
+
+.cost-cell strong {
+  display: block;
+  font-size: 0.86rem;
+  margin-top: 1px;
+}
+
 /* Analysis Box */
 .analysis-box {
   background: var(--surface-2);
@@ -960,10 +1090,12 @@ select {
   --label-3: "Extensión cuello";
   --label-4: "Carga muñecas";
   --label-5: "Altura asiento";
-  --label-6: "Manillar";
-  --label-7: "A2 / Motor";
-  --label-8: "Depósito";
-  --label-9: "Precio est.";
+  --label-6: "RPM a 120 km/h";
+  --label-7: "Consumo real";
+  --label-8: "Manillar";
+  --label-9: "A2 / Motor";
+  --label-10: "Depósito";
+  --label-11: "Precio est.";
 }
 
 #bikes-table thead {
@@ -1075,6 +1207,8 @@ select {
   #bikes-table tbody td:nth-child(7)::before { content: var(--label-7); }
   #bikes-table tbody td:nth-child(8)::before { content: var(--label-8); }
   #bikes-table tbody td:nth-child(9)::before { content: var(--label-9); }
+  #bikes-table tbody td:nth-child(10)::before { content: var(--label-10); }
+  #bikes-table tbody td:nth-child(11)::before { content: var(--label-11); }
 }
 
 /* Takeaway Cards */
