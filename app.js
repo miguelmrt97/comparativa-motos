@@ -247,10 +247,12 @@
 
     // Legend
     const legend = document.getElementById("canvas-legend");
+    const seatDiff = ghost ? bike.seatHeight - ghost.seatHeight : 0;
+    const seatDiffTxt = ghost ? ` (${seatDiff >= 0 ? "+" : ""}${seatDiff} mm vs ${ghost.shortName})` : "";
     legend.innerHTML = `
-      <span class="legend-item"><span class="legend-line" style="background:${bike.color}"></span> ${bike.shortName} (${ergo.lean}° torso)</span>
-      ${ghost ? `<span class="legend-item"><span class="legend-line" style="background:#64748b;opacity:.6"></span> Referencia: ${ghost.shortName} (${computeErgo(ghost).lean}° torso)</span>` : ""}
-      <span class="legend-item">Apoyo 1,${String(state.height).slice(1)} m: <strong>${ergo.footing}</strong></span>
+      <span class="legend-item"><span class="legend-line" style="background:${bike.color}"></span> ${bike.shortName} (${ergo.lean}° · ${bike.seatHeight} mm)</span>
+      ${ghost ? `<span class="legend-item"><span class="legend-line" style="background:#64748b;opacity:.6"></span> Ref: ${ghost.shortName} (${computeErgo(ghost).lean}° · ${ghost.seatHeight} mm)</span>` : ""}
+      <span class="legend-item">Asiento: <strong>${bike.seatHeight} mm${seatDiffTxt}</strong> · ${ergo.footing}</span>
     `;
 
     // Metrics
@@ -359,6 +361,7 @@
 
     const metrics = [
       { label: "Comodidad postural (más es mejor)", va: a.comfortScore * 10, vb: b.comfortScore * 10, txta: `${a.comfortScore}/10`, txtb: `${b.comfortScore}/10` },
+      { label: "Altura del asiento (mm)", va: ((a.seatHeight - 740) / 110) * 100, vb: ((b.seatHeight - 740) / 110) * 100, txta: `${a.seatHeight} mm`, txtb: `${b.seatHeight} mm` },
       { label: "Protección viento (Carretera / Autovía)", va: a.windProtection * 10, vb: b.windProtection * 10, txta: `${a.windProtection}/10`, txtb: `${b.windProtection}/10` },
       { label: "Carga en muñecas (menos es mejor)", va: ea.wrists, vb: eb.wrists, txta: `${ea.wrists}%`, txtb: `${eb.wrists}%` },
       { label: "Autonomía / Depósito", va: (a.tank / 18) * 100, vb: (b.tank / 18) * 100, txta: `${a.tank} L`, txtb: `${b.tank} L` }
@@ -417,6 +420,7 @@
             </div>
             <p class="rank-desc">${bike.handlebarType} · ${bike.price.toLocaleString("es-ES")} €</p>
             <div class="rank-bars">
+              <span class="mini-tag">Asiento ${bike.seatHeight} mm</span>
               <span class="mini-tag">Torso ${ergo.lean}°</span>
               <span class="mini-tag">Cuello ${ergo.neck}°</span>
               <span class="mini-tag">Carretera: ${bike.scores.carretera}/10</span>
@@ -617,7 +621,7 @@
         <img class="bike-thumb" src="${b.image}" alt="${b.name}" loading="lazy">
         <span class="bike-chip-info">
           <span class="bike-chip-name">${b.name}</span>
-          <span class="bike-chip-meta">${b.isRStyle ? "Estética R" : "Naked"} · ${b.baseLean}° torso</span>
+          <span class="bike-chip-meta">${b.isRStyle ? "Estética R" : "Naked"} · ${b.baseLean}° · ${b.seatHeight} mm</span>
         </span>
       </button>
     `).join("");
