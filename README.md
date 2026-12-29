@@ -1,6 +1,6 @@
 # Comparativa Motos A2 (ErgoMoto)
 
-Web comparativa dinámica e interactiva de **postura de conducción y ergonomía** para motos aptas para el **carnet A2** (nativas y limitables a 35 kW), calibrada para un piloto de **1,80 m y 82 kg**.
+Web comparativa dinámica e interactiva de **postura de conducción y ergonomía** para motos aptas para el **carnet A2** (nativas y limitables a 35 kW), con estatura y entrepierna ajustables en tiempo real.
 
 ## Motos incluidas (13 candidatas)
 - **Estética R (8):** Zontes 703RR Roja, Honda CBR500R, Kawasaki Ninja 650, Suzuki GSX-8R, CFMoto 450SR, KTM RC 390 (2023), Honda CBR500R Four, Yamaha YZF-R7.
@@ -11,7 +11,7 @@ Web comparativa dinámica e interactiva de **postura de conducción y ergonomía
 - **Comparador cara a cara:** superposición directa a la misma escala de dos motos reales y sus posturas.
 - **Evaluador por uso real:** sliders de prioridad para recalcular el ranking en vivo.
 - **Tabla técnica ordenable y filtrable:** adaptable a tarjetas apiladas en pantallas estrechas.
-- **Diseño dual-screen (Galaxy Z Fold 8 Wide):** dock inferior en pantalla exterior pasaporte (`< 700px`) que pasa automáticamente a rail lateral izquierdo con layout *Master-Detail* en pantalla interior panorámica (`>= 700px`) y escritorio.
+- **Diseño responsivo adaptativo:** dock inferior en móvil vertical (`< 700px`) que pasa automáticamente a rail lateral izquierdo con layout *Master-Detail* en tablet/plegable panorámico (`>= 700px`) y escritorio.
 
 ## Uso local
 No requiere compilación ni dependencias externas. Puedes:

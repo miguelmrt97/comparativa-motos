@@ -17,5 +17,5 @@ Aplicación web estática (HTML + CSS + Vanilla JS, sin bundler ni dependencias)
 
 ## Reglas de desarrollo
 - Mantener la sincronización Git (`git pull --rebase` antes de modificar; `git add && git commit && git push` al terminar).
-- Respetar el diseño dual-screen del Samsung Galaxy Z Fold 8 Wide (dock inferior plegado → rail lateral izquierdo desplegado).
+- Respetar el diseño responsivo dual-screen (dock inferior en móvil `< 700px` → rail lateral izquierdo en panorámico/escritorio `>= 700px`).
 - No commitear archivos temporales, `.env` ni imágenes originales sin recortar.

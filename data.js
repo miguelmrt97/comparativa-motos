@@ -1,6 +1,6 @@
 /* Datos ergonómicos y técnicos reales (2026, mercado España)
-   Calibrados para piloto de referencia: 180 cm, 82 kg, 83 cm de entrepierna
-   Fotos laterales oficiales obtenidas de zontesmotos.es, honda.es, kawasaki.es y yamaha-motor.eu */
+   Calibrados para piloto de referencia: 180 cm, 83 cm de entrepierna (ajustable en la UI)
+   Fotos laterales oficiales obtenidas de los fabricantes */
 
 window.BIKES = [
   {
@@ -37,12 +37,12 @@ window.BIKES = [
     scores: {
       estetica: 9.8,
       cuello: 7.0,
-      cm1008: 8.6,
+      carretera: 8.6,
       ciudad: 7.2,
-      zaragoza: 7.8
+      autovia: 7.8
     },
     summary: "Estética 100% superbike roja con motor tricilíndrico y electrónica brutal (IMU 6 ejes, quickshifter bidireccional, puños calefactables), pero con semimanillares elevados sobre la tija.",
-    neckNote: "Inclinación deportiva real (27°), aunque lejos del castigo de una R7. En la CM-1008 a 90-100 km/h el aire descarga las muñecas; en semáforos de Alcalá/Azuqueca notarás algo de peso en brazos, pero muy asumible."
+    neckNote: "Inclinación deportiva real (27°), aunque lejos del castigo de una R7. En carretera abierta a 90-100 km/h el aire descarga las muñecas; en tráfico urbano y semáforos notarás algo de peso en brazos, pero muy asumible."
   },
   {
     id: "cbr500r",
@@ -78,12 +78,12 @@ window.BIKES = [
     scores: {
       estetica: 8.6,
       cuello: 9.0,
-      cm1008: 9.2,
+      carretera: 9.2,
       ciudad: 9.0,
-      zaragoza: 9.1
+      autovia: 9.1
     },
     summary: "La deportiva «engañosa» por excelencia: parece una Fireblade pero te sientas casi erguido. Depósito gigante de 17,1 L (~450 km) y opción de E-Clutch para olvidar el embrague en ciudad.",
-    neckNote: "Con 1,80 m vas con apenas 20° de inclinación. Cero dolor de cuello mirando al frente y casi sin peso en muñecas. Para Azuqueca–Fontanar, gym y los 260 km a Zaragoza es una apuesta segurísima."
+    neckNote: "Con 1,80 m vas con apenas 20° de inclinación. Cero dolor de cuello mirando al frente y casi sin peso en muñecas. Para trayectos interurbanos diarios, ciudad y viajes largos de autovía es una apuesta segurísima."
   },
   {
     id: "ninja-650",
@@ -119,12 +119,12 @@ window.BIKES = [
     scores: {
       estetica: 8.5,
       cuello: 9.2,
-      cm1008: 9.3,
+      carretera: 9.3,
       ciudad: 8.7,
-      zaragoza: 9.3
+      autovia: 9.3
     },
-    summary: "Estética Ninja carenada con la postura más relajada de todas las deportivas de tu lista. Buena cúpula para autovía y deslimitable a 68 CV cuando saques el carnet A.",
-    neckNote: "Solo 19° de inclinación del torso: espalda descansada, cuello neutro y rodillas cómodas para 1,80 m. Es la carenada más agradecida para los viajes a Zaragoza por la A-2."
+    summary: "Estética Ninja carenada con la postura más relajada de todas las deportivas de la lista. Buena cúpula para autovía y deslimitable a 68 CV con el carnet A.",
+    neckNote: "Solo 19° de inclinación del torso: espalda descansada, cuello neutro y rodillas cómodas para 1,80 m. Es la carenada más agradecida para viajes largos por autovía."
   },
   {
     id: "gsx-8r",
@@ -160,12 +160,12 @@ window.BIKES = [
     scores: {
       estetica: 9.0,
       cuello: 8.8,
-      cm1008: 9.3,
+      carretera: 9.3,
       ciudad: 8.5,
-      zaragoza: 9.2
+      autovia: 9.2
     },
     summary: "La deportiva «para disfrutar sin sufrir» de Suzuki: misma base 776 cc con quickshifter bidireccional de la 8S, pero con suspensiones Showa SFF-BP, carenado aerodinámico y semimanillares altos sobre la tija (tarifa ~9.999 €, en promo habitual ~7.999–8.999 €).",
-    neckNote: "Con 1,80 m y asiento de 810 mm llevas las rodillas más abiertas (77°) que en la CBR500R o la Ninja 650, con apenas 22° de torso y cuello relajado. Una de las mejores bazas si quieres estética R real + comodidad diaria y viajes a Zaragoza."
+    neckNote: "Con 1,80 m y asiento de 810 mm llevas las rodillas más abiertas (77°) que en la CBR500R o la Ninja 650, con apenas 22° de torso y cuello relajado. Una de las mejores bazas si buscas estética R real con comodidad diaria y rutera."
   },
   {
     id: "cfmoto-450sr",
@@ -201,12 +201,12 @@ window.BIKES = [
     scores: {
       estetica: 9.6,
       cuello: 6.7,
-      cm1008: 8.4,
+      carretera: 8.4,
       ciudad: 7.6,
-      zaragoza: 7.3
+      autovia: 7.3
     },
     summary: "Estética superbike con alerones, pinza delantera Brembo, bicilíndrico a 270° con sonido muy bonito y nativa A2 de 47 CV con solo 179 kg llena por ~6.499 €. De las mejores en relación calidad-precio.",
-    neckNote: "Postura deportiva intermedia (28° torso, similar a la Zontes 703RR): más cargada que CBR500R, Ninja 650 o GSX-8R, pero bastante menos radical que la R7 o la CBR500R Four. Muy ágil en Azuqueca/Alcalá y digna en la CM-1008 y el viaje a Zaragoza."
+    neckNote: "Postura deportiva intermedia (28° torso, similar a la Zontes 703RR): más cargada que CBR500R, Ninja 650 o GSX-8R, pero bastante menos radical que la R7 o la CBR500R Four. Muy ágil en ciudad y digna en carretera secundaria y autovía."
   },
   {
     id: "ktm-rc390",
@@ -242,12 +242,12 @@ window.BIKES = [
     scores: {
       estetica: 9.2,
       cuello: 5.8,
-      cm1008: 7.6,
+      carretera: 7.6,
       ciudad: 7.0,
-      zaragoza: 5.6
+      autovia: 5.6
     },
     summary: "La deportiva A2 más ligera y ágil (164 kg llena), con estética MotoGP, suspensiones WP Apex, ABS en curva y semimanillares ajustables en 10 mm. Motor monocilíndrico de 44 CV muy vivo en curvas.",
-    neckNote: "Postura claramente deportiva (31° torso, 60% carga en muñecas), menos extrema que la R7 pero bastante más exigente que CBR500R, Ninja 650 o GSX-8R. Además, al ser monocilíndrica de 373 cc y 164 kg, los 260 km por la A-2 a Zaragoza resultan más cansados por vibraciones y viento lateral."
+    neckNote: "Postura claramente deportiva (31° torso, 60% carga en muñecas), menos extrema que la R7 pero bastante más exigente que CBR500R, Ninja 650 o GSX-8R. Además, al ser monocilíndrica de 373 cc y 164 kg, los viajes largos por autovía resultan más cansados por vibraciones y viento lateral."
   },
   {
     id: "cbr500r-four",
@@ -283,12 +283,12 @@ window.BIKES = [
     scores: {
       estetica: 9.4,
       cuello: 5.5,
-      cm1008: 7.3,
+      carretera: 7.3,
       ciudad: 6.6,
-      zaragoza: 6.0
+      autovia: 6.0
     },
     summary: "Pasión pura de 4 cilindros a 12.500 rpm con E-Clutch de serie. Sin embargo, a diferencia de la CBR500R bicilíndrica, aquí los semimanillares van bajo la tija en actitud de ataque.",
-    neckNote: "Con 1,80 m y asiento bajo (780 mm), tus rodillas van más cerradas (66°) y el torso cae a 32°. Notarás cuello levantado en ciudad y más fatiga en los 260 km de autovía a Zaragoza."
+    neckNote: "Con 1,80 m y asiento bajo (780 mm), las rodillas van más cerradas (66°) y el torso cae a 32°. Notarás cuello levantado en ciudad y más fatiga en tiradas largas de autovía."
   },
   {
     id: "zontes-703r",
@@ -324,12 +324,12 @@ window.BIKES = [
     scores: {
       estetica: 5.8,
       cuello: 9.2,
-      cm1008: 7.6,
+      carretera: 7.6,
       ciudad: 9.3,
-      zaragoza: 6.4
+      autovia: 6.4
     },
     summary: "Mismo tricilíndrico de 95 CV y electrónica tope (control de crucero, quickshifter, IMU) que la 703RR pero por 1.200 € menos y manillar alto. Gran relación calidad-precio.",
-    neckNote: "Postura muy cómoda en Azuqueca, Alcalá y Guadalajara (16°). El único pero en cervicales no es ir encorvado, sino aguantar el viento en pecho/casco en la A-2 camino a Zaragoza."
+    neckNote: "Postura muy cómoda en ciudad y tramos interurbanos (16°). El único pero en cervicales no es ir encorvado, sino aguantar el viento en pecho y casco en viajes largos por autovía."
   },
   {
     id: "mt07",
@@ -365,12 +365,12 @@ window.BIKES = [
     scores: {
       estetica: 5.2,
       cuello: 9.6,
-      cm1008: 7.4,
+      carretera: 7.4,
       ciudad: 9.6,
-      zaragoza: 5.8
+      autovia: 5.8
     },
-    summary: "La referencia en agilidad, ligereza (183 kg) y postura natural. Divertidísima en ciudad y curvas de la Alcarria, con motor CP2 muy lleno en bajos y medios.",
-    neckNote: "La más erguida de todas (13°) y la mejor para piernas con 1,80 m (asiento 805 mm). Cero carga en muñecas, pero sin protección aerodinámica para el viento de la CM-1008 y los viajes a Zaragoza."
+    summary: "La referencia en agilidad, ligereza (183 kg) y postura natural. Divertidísima en ciudad y carreteras de curvas, con motor CP2 muy lleno en bajos y medios.",
+    neckNote: "La más erguida de todas (13°) y muy cómoda para piernas con 1,80 m (asiento 805 mm). Cero carga en muñecas, pero sin protección aerodinámica para carretera abierta con viento y viajes largos por autovía."
   },
   {
     id: "ktm-790-duke",
@@ -406,12 +406,12 @@ window.BIKES = [
     scores: {
       estetica: 5.9,
       cuello: 9.4,
-      cm1008: 7.7,
+      carretera: 7.7,
       ciudad: 9.5,
-      zaragoza: 6.1
+      autovia: 6.1
     },
     summary: "«The Scalpel»: bicilíndrica de 799 cc y 95 CV (limitable A2), ligerísima (188 kg llena) y con electrónica de serie (ABS en curva, control de tracción MTC y 3 modos). Asiento alto de 825 mm ideal para 1,80 m.",
-    neckNote: "Con 1,80 m y asiento de 825 mm es la más holgada para tus rodillas (80°) y lleva la espalda muy natural (15°). Agilísima en Azuqueca/Alcalá; como toda naked, en la CM-1008 con aire o camino a Zaragoza notarás el viento en el pecho."
+    neckNote: "Con 1,80 m y asiento de 825 mm es la más holgada para las rodillas (80°) y lleva la espalda muy natural (15°). Agilísima en ciudad y curvas; como toda naked, en autovía o carretera abierta con aire notarás el viento en el pecho."
   },
   {
     id: "gsx-8s",
@@ -447,12 +447,12 @@ window.BIKES = [
     scores: {
       estetica: 5.7,
       cuello: 9.5,
-      cm1008: 7.8,
+      carretera: 7.8,
       ciudad: 9.4,
-      zaragoza: 6.3
+      autovia: 6.3
     },
     summary: "Naked muy equilibrada y fiable con bicilíndrico de 776 cc (calado a 270°), cambio rápido bidireccional de serie, 3 modos de conducción y excelente relación calidad-precio (~7.999 €).",
-    neckNote: "Triángulo ergonómico súper neutro para 1,80 m: 15° de torso, 78° de rodilla gracias a su asiento de 810 mm y apenas 19% de peso en muñecas. Muy cómoda en diario y curvas; solo penaliza la falta de cúpula en los 260 km de A-2 a Zaragoza."
+    neckNote: "Triángulo ergonómico súper neutro para 1,80 m: 15° de torso, 78° de rodilla gracias a su asiento de 810 mm y apenas 19% de peso en muñecas. Muy cómoda en diario y curvas; solo penaliza la falta de cúpula en viajes largos de autovía."
   },
   {
     id: "z400",
@@ -488,12 +488,12 @@ window.BIKES = [
     scores: {
       estetica: 5.4,
       cuello: 9.4,
-      cm1008: 7.2,
+      carretera: 7.2,
       ciudad: 9.8,
-      zaragoza: 5.4
+      autovia: 5.4
     },
     summary: "La más ligera y ratonera de toda la lista (167 kg llena), nativa A2 con 45 CV, embrague asistido/antirrebote suavísimo y consumo de mechero (~3,9 L/100 km). Ideal para ciudad y bolsillo.",
-    neckNote: "Postura muy erguida (14°) y sin carga en muñecas (16%). Con 1,80 m y asiento bajo (785 mm) irás algo más recogido de rodillas que en una MT-07 o 790 Duke, y por peso/ausencia de cúpula es la que más nota el aire y los camiones en los 260 km de A-2 a Zaragoza."
+    neckNote: "Postura muy erguida (14°) y sin carga en muñecas (16%). Con 1,80 m y asiento bajo (785 mm) irás algo más recogido de rodillas que en una MT-07 o 790 Duke, y por peso/ausencia de cúpula es la que más nota el aire en viajes largos de autovía."
   },
   {
     id: "r7",
@@ -529,11 +529,11 @@ window.BIKES = [
     scores: {
       estetica: 10.0,
       cuello: 3.2,
-      cm1008: 6.2,
+      carretera: 6.2,
       ciudad: 4.3,
-      zaragoza: 4.5
+      autovia: 4.5
     },
-    summary: "Estética de competición pura (hermana pequeña de la R1) con chasis muy afinado. Es la más radical y cara de tu lista: postura de circuito sin concesiones.",
-    neckNote: "Exactamente lo que temes: 40° de inclinación, mucho peso en muñecas y cuello levantado todo el rato. Al gym en Azuqueca o callejeando por Alcalá resulta cansada, y 260 km a Zaragoza pasan factura."
+    summary: "Estética de competición pura (hermana pequeña de la R1) con chasis muy afinado. Es la más radical y cara de la lista: postura de circuito sin concesiones.",
+    neckNote: "Postura racing pura: 40° de inclinación, mucho peso en muñecas y cuello levantado constantemente. En ciudad y tráfico diario resulta cansada, y los viajes largos de autovía pasan factura."
   }
 ];

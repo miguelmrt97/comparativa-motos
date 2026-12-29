@@ -12,13 +12,13 @@
     compareB: "cbr500r",
     height: 180,
     inseam: 83,
-    highwayMode: false, // false = ciudad 50km/h, true = A-2 120km/h
+    highwayMode: false, // false = ciudad 50km/h, true = autovía 120km/h
     weights: {
       estetica: 85,
       cuello: 90,
-      cm1008: 75,
+      carretera: 75,
       ciudad: 70,
-      zaragoza: 65
+      autovia: 65
     },
     tableFilter: "all",
     tableSort: { key: "lean", dir: "asc" }
@@ -163,7 +163,7 @@
         <g stroke="#38bdf8" stroke-width="2" fill="none" opacity="0.75">
           <path d="M 590 135 Q 500 135 ${g.screenTopX} ${deflectY}" stroke-dasharray="8 6"/>
           <path d="M 590 165 Q 510 162 ${g.screenTopX + 6} ${deflectY + 24}" stroke-dasharray="8 6"/>
-          <text x="535" y="122" font-size="10" font-weight="700" fill="#38bdf8">120 km/h A-2</text>
+          <text x="535" y="122" font-size="10" font-weight="700" fill="#38bdf8">120 km/h</text>
         </g>
       `;
     }
@@ -282,7 +282,7 @@
     const analysis = document.getElementById("sim-analysis");
     analysis.style.borderLeftColor = bike.color;
     analysis.innerHTML = `
-      <p><strong>Sensación para 1,${String(state.height).slice(1)} m / 82 kg:</strong> ${bike.neckNote}</p>
+      <p><strong>Sensación para ${(state.height / 100).toFixed(2).replace(".", ",")} m:</strong> ${bike.neckNote}</p>
       <p class="muted-copy" style="margin:6px 0 0">${bike.summary}</p>
     `;
   }
@@ -331,7 +331,7 @@
 
     const metrics = [
       { label: "Comodidad postural (más es mejor)", va: a.comfortScore * 10, vb: b.comfortScore * 10, txta: `${a.comfortScore}/10`, txtb: `${b.comfortScore}/10` },
-      { label: "Protección viento (CM-1008 / Zaragoza)", va: a.windProtection * 10, vb: b.windProtection * 10, txta: `${a.windProtection}/10`, txtb: `${b.windProtection}/10` },
+      { label: "Protección viento (Carretera / Autovía)", va: a.windProtection * 10, vb: b.windProtection * 10, txta: `${a.windProtection}/10`, txtb: `${b.windProtection}/10` },
       { label: "Carga en muñecas (menos es mejor)", va: ea.wrists, vb: eb.wrists, txta: `${ea.wrists}%`, txtb: `${eb.wrists}%` },
       { label: "Autonomía / Depósito", va: (a.tank / 18) * 100, vb: (b.tank / 18) * 100, txta: `${a.tank} L`, txtb: `${b.tank} L` }
     ];
@@ -352,7 +352,7 @@
     const winner = a.comfortScore >= b.comfortScore ? a : b;
     const loser = winner.id === a.id ? b : a;
     document.getElementById("compare-verdict").innerHTML = `
-      <strong>Veredicto postura:</strong> Para ir a trabajar por la CM-1008, moverte por Azuqueca/Alcalá y viajar a Zaragoza, la <strong>${winner.name}</strong> exige menos a tu cuello y muñecas que la <strong>${loser.name}</strong> (${Math.abs(ea.lean - eb.lean)}° de diferencia en inclinación de espalda).
+      <strong>Veredicto postura:</strong> Para uso diario en carretera secundaria, ciudad y viajes por autovía, la <strong>${winner.name}</strong> exige menos a tu cuello y muñecas que la <strong>${loser.name}</strong> (${Math.abs(ea.lean - eb.lean)}° de diferencia en inclinación de espalda).
     `;
   }
 
@@ -361,15 +361,15 @@
      ------------------------------------------------------- */
   function renderRanking() {
     const w = state.weights;
-    const totalW = Math.max(1, w.estetica + w.cuello + w.cm1008 + w.ciudad + w.zaragoza);
+    const totalW = Math.max(1, w.estetica + w.cuello + w.carretera + w.ciudad + w.autovia);
 
     const ranked = BIKES.map((b) => {
       const score = (
         b.scores.estetica * w.estetica +
         b.scores.cuello * w.cuello +
-        b.scores.cm1008 * w.cm1008 +
+        b.scores.carretera * w.carretera +
         b.scores.ciudad * w.ciudad +
-        b.scores.zaragoza * w.zaragoza
+        b.scores.autovia * w.autovia
       ) / totalW;
       return { bike: b, score };
     }).sort((x, y) => y.score - x.score);
@@ -391,8 +391,8 @@
             <div class="rank-bars">
               <span class="mini-tag">Torso ${ergo.lean}°</span>
               <span class="mini-tag">Cuello ${ergo.neck}°</span>
-              <span class="mini-tag">CM-1008: ${bike.scores.cm1008}/10</span>
-              <span class="mini-tag">Zaragoza: ${bike.scores.zaragoza}/10</span>
+              <span class="mini-tag">Carretera: ${bike.scores.carretera}/10</span>
+              <span class="mini-tag">Autovía: ${bike.scores.autovia}/10</span>
             </div>
           </div>
           <div class="rank-score" style="color:${idx === 0 ? "var(--good)" : "var(--text)"}">
@@ -541,7 +541,7 @@
       document.getElementById("height-val").textContent = `${state.height} cm`;
       document.getElementById("inseam-val").textContent = `${state.inseam} cm`;
       document.getElementById("profile-summary").textContent =
-        `${(state.height / 100).toFixed(2).replace(".", ",")} m · 82 kg · CM-1008 + Azuqueca + Alcalá + Zaragoza`;
+        `Piloto de referencia: ${(state.height / 100).toFixed(2).replace(".", ",")} m · Diario · Carretera · Autovía`;
       renderSimulator();
       if (state.view === "comparar") renderCompare();
       if (state.view === "uso") renderRanking();
@@ -564,7 +564,7 @@
     speedBtn.addEventListener("click", () => {
       state.highwayMode = !state.highwayMode;
       speedBtn.setAttribute("aria-pressed", String(state.highwayMode));
-      document.getElementById("speed-mode-label").textContent = state.highwayMode ? "A-2 / 120 km/h" : "Ciudad / 50 km/h";
+      document.getElementById("speed-mode-label").textContent = state.highwayMode ? "Autovía / 120 km/h" : "Ciudad / 50 km/h";
       renderSimulator();
       if (state.view === "comparar") renderCompare();
       if (state.view === "ficha") renderTable();
@@ -581,7 +581,7 @@
     });
 
     // Usage Weight Sliders & Presets
-    const weightKeys = ["estetica", "cuello", "cm1008", "ciudad", "zaragoza"];
+    const weightKeys = ["estetica", "cuello", "carretera", "ciudad", "autovia"];
     const applyWeights = (obj) => {
       weightKeys.forEach((k) => {
         state.weights[k] = obj[k];
@@ -599,9 +599,9 @@
       });
     });
     const presets = {
-      equilibrado: { estetica: 85, cuello: 90, cm1008: 75, ciudad: 70, zaragoza: 65 },
-      estetica:    { estetica: 100, cuello: 45, cm1008: 65, ciudad: 50, zaragoza: 50 },
-      confort:     { estetica: 35, cuello: 100, cm1008: 85, ciudad: 90, zaragoza: 85 }
+      equilibrado: { estetica: 85, cuello: 90, carretera: 75, ciudad: 70, autovia: 65 },
+      estetica:    { estetica: 100, cuello: 45, carretera: 65, ciudad: 50, autovia: 50 },
+      confort:     { estetica: 35, cuello: 100, carretera: 85, ciudad: 90, autovia: 85 }
     };
     document.querySelectorAll("[data-preset]").forEach((btn) => {
       btn.addEventListener("click", () => applyWeights(presets[btn.dataset.preset]));

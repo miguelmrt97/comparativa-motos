@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <title>Comparativa Postura A2 — 1,80 m · 82 kg | Azuqueca · Fontanar · Zaragoza</title>
+  <title>Comparativa Postura A2 — Simulador Ergonómico de Motos</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="app-shell">
-    <!-- Adaptive Navigation: Bottom Dock on Cover/Portrait (<700px), Left Rail on Fold Unfolded/Desktop (>=700px) -->
+    <!-- Adaptive Navigation: Bottom Dock on Portrait (<700px), Left Rail on Tablet/Desktop (>=700px) -->
     <nav class="app-nav" aria-label="Secciones principales">
       <div class="nav-brand" aria-hidden="true">
         <span class="brand-badge">A2</span>
@@ -43,14 +43,14 @@
 
     <!-- Main Workspace -->
     <div class="app-main">
-      <!-- Compact Top Context Bar (protects vertical space on Fold 8 passport screen) -->
+      <!-- Compact Top Context Bar -->
       <header class="top-bar">
         <div class="top-title-group">
           <h1>Comparativa Postura A2</h1>
-          <p class="profile-pill" id="profile-summary">1,80 m · 82 kg · CM-1008 + Azuqueca + Alcalá + Zaragoza</p>
+          <p class="profile-pill" id="profile-summary">Piloto de referencia: 1,80 m · Diario · Carretera · Autovía</p>
         </div>
         <div class="top-actions">
-          <button type="button" class="chip-btn" id="btn-speed-mode" aria-pressed="false" title="Simular apoyo del viento en autovía A-2 a 120 km/h">
+          <button type="button" class="chip-btn" id="btn-speed-mode" aria-pressed="false" title="Simular apoyo del viento en autovía a 120 km/h">
             <span class="dot"></span>
             <span id="speed-mode-label">Ciudad / 50 km/h</span>
           </button>
@@ -176,7 +176,7 @@
             <div class="pane-controls">
               <div class="card compact-card">
                 <h2>Prioriza tus escenarios</h2>
-                <p class="muted-copy">Ajusta cuánto te importa cada aspecto y el ranking se recalcula al instante para tu perfil (1,80 m · 82 kg · A2).</p>
+                <p class="muted-copy">Ajusta cuánto te importa cada aspecto y el ranking se recalcula al instante según tu estatura y uso.</p>
 
                 <div class="slider-group">
                   <label for="w-estetica"><span>Estética R (carenado deportivo)</span><strong id="wv-estetica">85%</strong></label>
@@ -187,20 +187,20 @@
                   <input type="range" id="w-cuello" min="0" max="100" value="90" step="5">
                 </div>
                 <div class="slider-group">
-                  <label for="w-cm1008"><span>CM-1008 Azuqueca ↔ Fontanar</span><strong id="wv-cm1008">75%</strong></label>
-                  <input type="range" id="w-cm1008" min="0" max="100" value="75" step="5">
+                  <label for="w-carretera"><span>Carretera secundaria / interurbana</span><strong id="wv-carretera">75%</strong></label>
+                  <input type="range" id="w-carretera" min="0" max="100" value="75" step="5">
                 </div>
                 <div class="slider-group">
-                  <label for="w-ciudad"><span>Gym Azuqueca + Ocio Alcalá/Guada</span><strong id="wv-ciudad">70%</strong></label>
+                  <label for="w-ciudad"><span>Ciudad y trayectos cortos diarios</span><strong id="wv-ciudad">70%</strong></label>
                   <input type="range" id="w-ciudad" min="0" max="100" value="70" step="5">
                 </div>
                 <div class="slider-group">
-                  <label for="w-zaragoza"><span>2 viajes/año A-2 a Zaragoza (260 km)</span><strong id="wv-zaragoza">65%</strong></label>
-                  <input type="range" id="w-zaragoza" min="0" max="100" value="65" step="5">
+                  <label for="w-autovia"><span>Viajes largos por autovía (250+ km)</span><strong id="wv-autovia">65%</strong></label>
+                  <input type="range" id="w-autovia" min="0" max="100" value="65" step="5">
                 </div>
 
                 <div class="preset-row">
-                  <button type="button" class="pill-btn" data-preset="equilibrado">Mi perfil real</button>
+                  <button type="button" class="pill-btn" data-preset="equilibrado">Equilibrado</button>
                   <button type="button" class="pill-btn" data-preset="estetica">Prioridad Estética R</button>
                   <button type="button" class="pill-btn" data-preset="confort">Máxima comodidad</button>
                 </div>
@@ -261,19 +261,19 @@
               <div class="takeaway-grid">
                 <article class="takeaway-item">
                   <h3>🥇 La trampa de la estética R resuelta</h3>
-                  <p>No todas las R te obligan a ir encorvado. <strong>Honda CBR500R</strong> (20°) y <strong>Kawasaki Ninja 650</strong> (19°) llevan semimanillares altos sobre la tija: parecen deportivas puras, pero vas casi tan cómodo como en una naked y en la CM-1008 o camino a Zaragoza el carenado te quita el aire.</p>
+                  <p>No todas las R te obligan a ir encorvado. <strong>Honda CBR500R</strong> (20°), <strong>Kawasaki Ninja 650</strong> (19°) y <strong>Suzuki GSX-8R</strong> (22°) llevan semimanillares altos sobre la tija: parecen deportivas puras, pero vas casi tan cómodo como en una naked y el carenado te quita el aire en carretera y autovía.</p>
                 </article>
                 <article class="takeaway-item">
-                  <h3>🔥 El punto dulce pasional: Zontes 703RR roja</h3>
-                  <p>Si buscas estética superbike roja y motor tricilíndrico de 95 CV (limitable A2) por 7.688 €, la <strong>703RR</strong> (27°) es sorprendentemente «civilizada» gracias a sus semimanillares elevados y puños calefactables. Más cargada que CBR500R/Ninja 650, pero mucho más llevadera que una R7.</p>
+                  <h3>🔥 El punto dulce pasional: Zontes 703RR / CFMoto 450SR</h3>
+                  <p>Si buscas estética superbike más marcada sin llegar a una R extrema, la <strong>703RR</strong> (27°) y la <strong>450SR</strong> (28°) ofrecen un compromiso deportivo muy asumible en carretera abierta y uso frecuente.</p>
                 </article>
                 <article class="takeaway-item">
                   <h3>⚠️ Donde sí sufrirás cuello y muñecas</h3>
-                  <p>La <strong>Yamaha R7</strong> (40° de torso, 835 mm de asiento) y en menor medida la <strong>CBR500R Four</strong> (32°, semimanillares bajo tija) son R de verdad. Con 1,80 m en el día a día a Fontanar, el gym de Azuqueca o los 260 km a Zaragoza, acabarás cargando cervicales y antebrazos.</p>
+                  <p>La <strong>Yamaha R7</strong> (40° de torso, 835 mm de asiento) y, en menor medida, la <strong>CBR500R Four</strong> (32°) o la <strong>KTM RC 390</strong> (31°) son deportivas más exigentes: en tráfico urbano y viajes largos por autovía acaban cargando cervicales y antebrazos.</p>
                 </article>
                 <article class="takeaway-item">
-                  <h3>💨 Si eliges Naked (MT-07 / Zontes 703R roja)</h3>
-                  <p>Son las reinas en postura relajada (13°–16°) para Azuqueca, Alcalá y Guadalajara. Su único peaje son los tramos abiertos de la CM-1008 con viento y los 2 viajes anuales a Zaragoza por la A-2, donde una cúpula pequeña aftermarket ayuda mucho.</p>
+                  <h3>💨 Si eliges Naked (MT-07, 703R, 790 Duke, GSX-8S, Z400)</h3>
+                  <p>Son las reinas en postura relajada (13°–16°) para ciudad y carreteras reviradas. Su único peaje es la exposición al viento en tramos rápidos y viajes largos de autovía, donde una pequeña cúpula aftermarket ayuda mucho.</p>
                 </article>
               </div>
             </div>
