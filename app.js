@@ -2,14 +2,14 @@
    ErgoMoto A2 — Interactive Biomechanical Simulator & Comparator
    ========================================================= */
 (() => {
-  const BIKES = window.BIKES;
+  const BIKES = [...window.BIKES].sort((a, b) => a.name.localeCompare(b.name, "es", { sensitivity: "base" }));
 
   const state = {
     view: "simulador",
     selectedId: "zontes-703rr",
-    ghostId: "cbr500r",
+    ghostId: "z400",
     compareA: "zontes-703rr",
-    compareB: "cbr500r",
+    compareB: "z400",
     height: 180,
     inseam: 83,
     highwayMode: false, // false = ciudad 50km/h, true = autovía 120km/h
@@ -21,7 +21,7 @@
       autovia: 65
     },
     tableFilter: "all",
-    tableSort: { key: "lean", dir: "asc" },
+    tableSort: { key: "name", dir: "asc" },
     kmRoad: 3500,
     kmCity: 2500,
     fuelPrice: 1.60,
@@ -539,6 +539,7 @@
     const { key, dir } = state.tableSort;
     const mult = dir === "asc" ? 1 : -1;
     rows.sort((a, b) => {
+      if (key === "name") return a.bike.name.localeCompare(b.bike.name, "es", { sensitivity: "base" }) * mult;
       const val = (r) => {
         if (key === "lean") return r.ergo.lean;
         if (key === "neck") return r.ergo.neck;
