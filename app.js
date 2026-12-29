@@ -491,9 +491,19 @@
       return a.eco.tco2y - b.eco.tco2y;
     });
 
+    const minTco = Math.min(...items.map((x) => x.eco.tco2y));
+    const maxTco = Math.max(...items.map((x) => x.eco.tco2y));
+    const tcoSpan = Math.max(1, maxTco - minTco);
+
     document.getElementById("cost-cards-list").innerHTML = items.map(({ bike, eco, ecoNew, ecoUsed }) => {
       const rpmColor = bike.rpm120 <= 5300 ? "var(--good)" : bike.rpm120 <= 6200 ? "var(--warn)" : "var(--bad)";
       const rpmLabel = bike.rpm120 <= 5300 ? "Muy desahogada" : bike.rpm120 <= 6200 ? "Régimen medio" : "Revolucionada";
+      const tcoRatio = (eco.tco2y - minTco) / tcoSpan;
+      const tcoBarPct = Math.round(18 + tcoRatio * 82);
+      const tcoColor = tcoRatio <= 0.35 ? "var(--good)" : tcoRatio <= 0.70 ? "var(--warn)" : "var(--bad)";
+      const tcoLabel = tcoRatio <= 0.35 ? "Coste bajo" : tcoRatio <= 0.70 ? "Coste medio" : "Coste alto";
+      const diffFromMin = eco.tco2y - minTco;
+      const tcoDiffTxt = diffFromMin === 0 ? "La más económica" : `+${diffFromMin.toLocaleString("es-ES")} € vs mínima`;
       const savingsUsed = ecoNew.tco2y - ecoUsed.tco2y;
       const feeText = eco.isUsed
         ? `${bike.usedNote} · Transf. ~${eco.extraFee} €`
@@ -517,7 +527,7 @@
               <p class="rank-desc">${compareLine}</p>
             </div>
             <div class="cost-tco-box">
-              <span class="cost-tco-val">${eco.tco2y.toLocaleString("es-ES")} €</span>
+              <span class="cost-tco-val" style="color:${tcoColor}">${eco.tco2y.toLocaleString("es-ES")} €</span>
               <span class="cost-tco-sub">TCO 2 años (~${eco.perMonth} €/mes)</span>
             </div>
           </div>
@@ -528,6 +538,14 @@
               <span class="hint-text">${eco.rpmPct}% de ${bike.redline.toLocaleString("es-ES")} rpm</span>
             </div>
             <div class="rpm-track"><div class="rpm-fill" style="width:${Math.min(100, eco.rpmPct)}%;background:${rpmColor}"></div></div>
+          </div>
+
+          <div class="rpm-meter">
+            <div class="rpm-meter-head">
+              <span>Coste total 2 años: <strong style="color:${tcoColor}">${eco.tco2y.toLocaleString("es-ES")} €</strong> (${tcoLabel})</span>
+              <span class="hint-text">${tcoDiffTxt}</span>
+            </div>
+            <div class="rpm-track"><div class="rpm-fill" style="width:${tcoBarPct}%;background:${tcoColor}"></div></div>
           </div>
 
           <div class="cost-grid">
