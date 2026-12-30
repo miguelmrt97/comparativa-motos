@@ -996,7 +996,7 @@ window.BIKES = [
     a2Type: "Limitable A2 (73 CV → 47 CV)",
     engine: "689 cc · 2 cilindros CP2",
     price: 10499,
-    priceNote: "PVP orientativo España (la más cara y radical de la comparativa)",
+    priceNote: "PVP orientativo España (la más radical de la comparativa)",
     weight: 189,
     wheelbase: 1395,
     barType: "bajo",
@@ -1044,7 +1044,7 @@ window.BIKES = [
     ],
     cons: [
       "Postura extrema (40° torso, 85% muñecas): dura en ciudad y autovía",
-      "Precio elevado (10.499 €), el más alto de la comparativa"
+      "Precio elevado (10.499 €), de los más altos de la comparativa"
     ],
     scores: {
       estetica: 10.0,
@@ -1053,7 +1053,7 @@ window.BIKES = [
       ciudad: 4.3,
       autovia: 4.5
     },
-    summary: "Estética de competición pura (hermana pequeña de la R1) con chasis muy afinado. Es la más radical y cara de la lista: postura de circuito sin concesiones.",
+    summary: "Estética de competición pura (hermana pequeña de la R1) con chasis muy afinado. Es la más radical de la lista: postura de circuito sin concesiones.",
     neckNote: "Postura racing pura: 40° de inclinación, mucho peso en muñecas y cuello levantado constantemente. En ciudad y tráfico diario resulta cansada, y los viajes largos de autovía pasan factura."
   },
   {
@@ -1621,5 +1621,86 @@ window.BIKES = [
     },
     summary: "Deportiva carenada de 730 cc con 79 CV limitables al A2, chasis de aluminio, basculante monobrazo y frenos Brembo por 6.995 € en oferta.",
     neckNote: "Postura deportiva pero no extrema (30° estimados): los semimanillares cargan las muñecas en ciudad y la cúpula protege de forma correcta en carretera."
+  },
+  {
+    id: "cbr650r",
+    name: "Honda CBR650R",
+    shortName: "CBR650R",
+    brand: "Honda",
+    category: "Sport R 4 Cilindros",
+    isRStyle: true,
+    color: "#dc2626",
+    colorName: "Grand Prix Red",
+    image: "assets/bikes/cbr650r-cut.png",
+    gallery: [
+      { src: "assets/gallery/cbr650r/photo-1.jpg", caption: "Detalles y vista 3/4 (estudio)", fit: "contain" },
+      { src: "assets/gallery/cbr650r/photo-2.jpg", caption: "Vista 3/4 en carretera", fit: "cover" },
+      { src: "assets/gallery/cbr650r/photo-3.jpg", caption: "En marcha", fit: "cover" },
+      { src: "assets/bikes/cbr650r-cut.png", caption: "Perfil lateral oficial", fit: "contain" }
+    ],
+    imgW: 960,
+    imgH: 531,
+    a2Type: "Limitable A2 (95 CV → 47 CV)",
+    engine: "649 cc · 4 cilindros (E-Clutch)",
+    price: 10650,
+    priceNote: "PVP oficial Honda España (E-Clutch)",
+    weight: 211,
+    wheelbase: 1450,
+    barType: "bajo",
+    steerLock: null,
+    turnRadius: 3.0,
+    tank: 15.4,
+    seatHeight: 810,
+    rpm120: 5750,
+    redline: 12000,
+    consumption: 5.0,
+    insuranceYear: 540,
+    maintYear: 370,
+    a2KitCost: 350,
+    depreciation2yPct: 16,
+    usedPrice: 7290,
+    usedPriceRange: [6990, 7890],
+    usedDep2yPct: 10,
+    usedNote: "Anuncios 2019–2023 · 3 a menos de 50 km · dic 2026",
+    usedTips: "Los anuncios locales son de la generación anterior (sin E-Clutch). Comprueba si la limitación A2 está hecha y homologada.",
+    handlebarType: "Semimanillares deportivos",
+    baseLean: 28,
+    baseNeck: 25,
+    baseKnee: 72,
+    wristLoad: 48,
+    windProtection: 7.6,
+    comfortScore: 7.3,
+    geo: {
+      seatX: 259, seatY: 182,
+      pegX: 273, pegY: 249,
+      barX: 378, barY: 148,
+      screenTopX: 418, screenTopY: 116
+    },
+    specs: {
+      power: "95 CV @ 12.000 rpm (47 CV A2)",
+      torque: "63 Nm @ 9.500 rpm",
+      transmission: "6 vel. · Embrague antirrebote (E-Clutch)",
+      suspension: "Showa SFF-BP 41 mm invertida",
+      brakes: "Doble disco 310 mm · Pinzas radiales Nissin",
+      electronics: "Control tracción HSTC, TFT 5\" RoadSync, E-Clutch"
+    },
+    pros: [
+      "Motor 4 cilindros en línea de 95 CV, recuperable a potencia completa con el carnet A",
+      "Estética deportiva carenada con mejor protección del viento que la CB650R",
+      "Honda E-Clutch: permite cambiar sin tocar la maneta"
+    ],
+    cons: [
+      "La más cara de la comparativa nueva (10.650 €)",
+      "Poco ágil en maniobras: 3,0 m de radio de giro y 211 kg"
+    ],
+    scores: {
+      estetica: 9.3,
+      cuello: 6.8,
+      carretera: 8.8,
+      ciudad: 6.8,
+      autovia: 7.8
+    },
+    summary: "Deportiva carenada de 4 cilindros y 95 CV limitables al A2, con horquilla Showa SFF-BP y E-Clutch por 10.650 €.",
+    neckNote: "Postura deportiva moderada (28° estimados) con semimanillares: algo de carga en muñecas en ciudad y mejor resguardo que la CB650R en autovía."
   }
 ];
