@@ -1464,5 +1464,82 @@ window.BIKES = [
     },
     summary: "La deportiva tricilíndrica de CFMoto (675 cc, 90 CV limitable A2, 189 kg): rival directa de la Zontes 703RR con suspensiones KYB regulables, quickshifter y estética racing espectacular.",
     neckNote: "Postura deportiva intermedia-alta (29° de torso), algo más cargada que la 703RR pero menos radical que la Yamaha R7. En carretera abierta se disfruta muchísimo; en tráfico urbano lento carga algo las muñecas."
+  },
+  {
+    id: "mitt-775r",
+    name: "MITT 775R",
+    shortName: "775R",
+    brand: "MITT",
+    category: "Sport R Bicilíndrica",
+    isRStyle: true,
+    color: "#eab308",
+    colorName: "Amarillo / Negro",
+    image: "assets/bikes/mitt-775r-cut.png",
+    gallery: [
+      { src: "assets/gallery/mitt-775r/photo-1.jpg", caption: "Vista 3/4 frontal (estudio)", fit: "contain" },
+      { src: "assets/gallery/mitt-775r/photo-2.jpg", caption: "Vista 3/4 trasera (estudio)", fit: "contain" },
+      { src: "assets/gallery/mitt-775r/photo-3.jpg", caption: "En acción en circuito", fit: "cover" },
+      { src: "assets/bikes/mitt-775r-cut.png", caption: "Perfil lateral oficial", fit: "contain" }
+    ],
+    imgW: 960,
+    imgH: 531,
+    a2Type: "Limitable A2 (79 CV → 47 CV)",
+    engine: "730 cc · 2 cilindros",
+    price: 6995,
+    priceNote: "Oferta oficial España (tarifa 7.495 €)",
+    weight: 218,
+    tank: 14,
+    seatHeight: 790,
+    rpm120: 5000,
+    redline: 10000,
+    consumption: 5.0,
+    insuranceYear: 470,
+    maintYear: 360,
+    a2KitCost: 350,
+    depreciation2yPct: 28,
+    usedPrice: 6250,
+    usedPriceRange: [5990, 6495],
+    usedDep2yPct: 17,
+    usedNote: "Solo 2 anuncios en España · dic 2026 · precio no verificado",
+    usedTips: "Apenas hay oferta de ocasión: compara con la nueva en promoción (6.995 €) antes de comprar.",
+    handlebarType: "Semimanillares deportivos",
+    baseLean: 30,
+    baseNeck: 27,
+    baseKnee: 68,
+    wristLoad: 56,
+    windProtection: 8.0,
+    comfortScore: 6.8,
+    geo: {
+      seatX: 255, seatY: 179,
+      pegX: 271, pegY: 251,
+      barX: 381, barY: 153,
+      screenTopX: 420, screenTopY: 120
+    },
+    specs: {
+      power: "79 CV @ 8.000 rpm (47 CV A2)",
+      torque: "72 Nm @ 6.900 rpm",
+      transmission: "6 vel. · Embrague multidisco",
+      suspension: "KYB invertida regulable · Monobrazo de aluminio",
+      brakes: "Doble disco 320 mm · Pinzas radiales Brembo monobloque",
+      electronics: "ABS Bosch, control de tracción, TFT 5\", TPMS, arranque sin llave"
+    },
+    pros: [
+      "Parte ciclo muy completa por precio: chasis de aluminio, monobrazo, KYB y Brembo",
+      "Estética superbike de diseño italiano (estudio Marabese)",
+      "Limitable A2 y recuperable a potencia completa con el carnet A"
+    ],
+    cons: [
+      "La más pesada de la comparativa (unos 218 kg estimados en orden de marcha)",
+      "Marca con poca presencia todavía en el mercado de segunda mano"
+    ],
+    scores: {
+      estetica: 9.4,
+      cuello: 6.3,
+      carretera: 8.0,
+      ciudad: 6.3,
+      autovia: 7.4
+    },
+    summary: "Deportiva carenada de 730 cc con 79 CV limitables al A2, chasis de aluminio, basculante monobrazo y frenos Brembo por 6.995 € en oferta.",
+    neckNote: "Postura deportiva pero no extrema (30° estimados): los semimanillares cargan las muñecas en ciudad y la cúpula protege de forma correcta en carretera."
   }
 ];
