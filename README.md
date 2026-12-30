@@ -2,9 +2,9 @@
 
 Web comparativa dinámica e interactiva de **postura de conducción y ergonomía** para motos aptas para el **carnet A2** (nativas y limitables a 35 kW), con estatura y entrepierna ajustables en tiempo real.
 
-## Motos incluidas (13 candidatas)
-- **Estética R (8):** Zontes 703RR Roja, Honda CBR500R, Kawasaki Ninja 650, Suzuki GSX-8R, CFMoto 450SR, KTM RC 390 (2023), Honda CBR500R Four, Yamaha YZF-R7.
-- **Naked (5):** Zontes 703R Roja, Yamaha MT-07, KTM 790 Duke (2024), Suzuki GSX-8S (2023+), Kawasaki Z400.
+## Motos incluidas (19 candidatas)
+- **Estética R (10):** Zontes 703RR Roja, Honda CBR500R, Kawasaki Ninja 650, Suzuki GSX-8R, CFMoto 450SR, KTM RC 390 (2023), Honda CBR500R Four, Yamaha YZF-R7, Kawasaki Ninja 500, CFMoto 675SR-R.
+- **Naked (9):** Zontes 703R Roja, Yamaha MT-07, KTM 790 Duke (2024), Suzuki GSX-8S (2023+), Kawasaki Z400, Honda CB650R, KTM 390 Duke, CFMoto 650NK, CFMoto 450NK.
 
 ## Funcionalidades
 - **Simulador biomecánico SVG sobre fotos laterales reales:** calcula en tiempo real la inclinación del torso (°), extensión cervical/cuello (°), carga en muñecas (%), ángulo de rodilla (°) y apoyo en suelo según estatura y entrepierna, con superposición de moto de referencia y modo autovía `120 km/h`.

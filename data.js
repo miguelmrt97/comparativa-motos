@@ -58,7 +58,7 @@ window.BIKES = [
       torque: "74,5 Nm @ 8.500 rpm",
       transmission: "6 vel. · Quickshifter bidireccional",
       suspension: "Marzocchi invertida multirregulable",
-      brakes: "Doble disco 300 mm · Radiales Nissin",
+      brakes: "Doble disco 300 mm · Radiales J.Juan",
       electronics: "IMU 6 ejes, ABS curva, TC, TFT 6,75\", puños calefactables"
     },
     pros: [
@@ -98,11 +98,11 @@ window.BIKES = [
     ],
     imgW: 462,
     imgH: 265,
-    a2Type: "Nativa A2 (47,5 CV de serie)",
+    a2Type: "Nativa A2 (47 CV de serie)",
     engine: "471 cc · 2 cilindros (E-Clutch)",
-    price: 7475,
-    priceNote: "PVP orientativo España (versión estándar / opción E-Clutch)",
-    weight: 188,
+    price: 7250,
+    priceNote: "PVP orientativo España (E-Clutch de serie)",
+    weight: 194,
     tank: 17.1,
     seatHeight: 785,
     rpm120: 5700,
@@ -131,9 +131,9 @@ window.BIKES = [
       screenTopX: 408, screenTopY: 120
     },
     specs: {
-      power: "47,5 CV @ 8.600 rpm (nativa A2)",
+      power: "47 CV @ 8.500 rpm (nativa A2)",
       torque: "43 Nm @ 6.500 rpm",
-      transmission: "6 vel. · Embrague antirrebote (opc. E-Clutch)",
+      transmission: "6 vel. · Embrague antirrebote (E-Clutch de serie)",
       suspension: "Showa SFF-BP 41 mm invertida",
       brakes: "Doble disco 296 mm · Pinzas radiales Nissin",
       electronics: "Control de tracción HSTC, TFT 5\" con Honda RoadSync"
@@ -144,8 +144,8 @@ window.BIKES = [
       "Valor de reventa excelente y mantenimiento muy económico"
     ],
     cons: [
-      "No es deslimitable al pasar al carnet A (se queda en 47,5 CV)",
-      "Peso algo contenido pero no es la más ligera del segmento"
+      "No es deslimitable al pasar al carnet A (se queda en 47 CV)",
+      "Algo pesada para su cilindrada (194 kg en orden de marcha)"
     ],
     scores: {
       estetica: 8.6,
@@ -154,7 +154,7 @@ window.BIKES = [
       ciudad: 9.0,
       autovia: 9.1
     },
-    summary: "La deportiva «engañosa» por excelencia: parece una Fireblade pero te sientas casi erguido. Depósito gigante de 17,1 L (~450 km) y opción de E-Clutch para olvidar el embrague en ciudad.",
+    summary: "La deportiva «engañosa» por excelencia: parece una Fireblade pero te sientas casi erguido. Depósito gigante de 17,1 L (~450 km) y E-Clutch de serie para olvidar el embrague en ciudad.",
     neckNote: "Con 1,80 m vas con apenas 20° de inclinación. Cero dolor de cuello mirando al frente y casi sin peso en muñecas. Para trayectos interurbanos diarios, ciudad y viajes largos de autovía es una apuesta segurísima."
   },
   {
@@ -182,7 +182,7 @@ window.BIKES = [
     weight: 193,
     tank: 15,
     seatHeight: 790,
-    rpm120: 5150,
+    rpm120: 5700,
     redline: 10000,
     consumption: 4.5,
     insuranceYear: 440,
@@ -376,7 +376,7 @@ window.BIKES = [
     ],
     cons: [
       "No deslimitable al carnet A y mayor depreciación nueva",
-      "Postura algo más cargada en muñecas (28°) que CBR500R o Ninja 650"
+      "Postura algo más cargada en muñecas (torso a 28°, 52% de carga) que CBR500R o Ninja 650"
     ],
     scores: {
       estetica: 9.6,
@@ -410,7 +410,7 @@ window.BIKES = [
     engine: "373 cc · 1 cilindro (WP Apex)",
     price: 7199,
     priceNote: "PVP orientativo España (frecuentes descuentos de stock en concesionario)",
-    weight: 164,
+    weight: 168,
     tank: 13.7,
     seatHeight: 824,
     rpm120: 6750,
@@ -447,7 +447,7 @@ window.BIKES = [
       electronics: "ABS en curva, Supermoto ABS, MTC en curva, TFT"
     },
     pros: [
-      "La deportiva más ligera de todas (164 kg llena): bisturí en curvas",
+      "La deportiva más ligera de todas (168 kg llena): bisturí en curvas",
       "Electrónica de categoría superior (ABS y TC en curva) y WP Apex regulables",
       "Semimanillares regulables en altura (±10 mm)"
     ],
@@ -462,8 +462,8 @@ window.BIKES = [
       ciudad: 7.0,
       autovia: 5.6
     },
-    summary: "La deportiva A2 más ligera y ágil (164 kg llena), con estética MotoGP, suspensiones WP Apex, ABS en curva y semimanillares ajustables en 10 mm. Motor monocilíndrico de 44 CV muy vivo en curvas.",
-    neckNote: "Postura claramente deportiva (31° torso, 60% carga en muñecas), menos extrema que la R7 pero bastante más exigente que CBR500R, Ninja 650 o GSX-8R. Además, al ser monocilíndrica de 373 cc y 164 kg, los viajes largos por autovía resultan más cansados por vibraciones y viento lateral."
+    summary: "La deportiva A2 más ligera y ágil (168 kg llena), con estética MotoGP, suspensiones WP Apex, ABS en curva y semimanillares ajustables en 10 mm. Motor monocilíndrico de 44 CV muy vivo en curvas.",
+    neckNote: "Postura claramente deportiva (31° torso, 60% carga en muñecas), menos extrema que la R7 pero bastante más exigente que CBR500R, Ninja 650 o GSX-8R. Además, al ser monocilíndrica de 373 cc y 168 kg, los viajes largos por autovía resultan más cansados por vibraciones y viento lateral."
   },
   {
     id: "cbr500r-four",
@@ -516,10 +516,10 @@ window.BIKES = [
       screenTopX: 416, screenTopY: 126
     },
     specs: {
-      power: "72 CV full / 47,5 CV versión A2",
-      torque: "46 Nm (estirada hasta 12.500 rpm)",
+      power: "72 CV @ 11.000 rpm (47 CV A2)",
+      torque: "47,4 Nm @ 9.750 rpm",
       transmission: "6 vel. · Honda E-Clutch de serie",
-      suspension: "Horquilla invertida Showa · Pro-Link",
+      suspension: "Horquilla invertida KYB · Pro-Link",
       brakes: "Doble disco delantero · Pinzas radiales",
       electronics: "E-Clutch, modos de conducción, HSTC, TFT 5\""
     },
@@ -564,9 +564,9 @@ window.BIKES = [
     engine: "699 cc · 3 cilindros",
     price: 6488,
     priceNote: "Tarifa oficial España (precio derribo con alta dotación electrónica)",
-    weight: 190,
+    weight: 198,
     tank: 16,
-    seatHeight: 795,
+    seatHeight: 820,
     rpm120: 4850,
     redline: 11500,
     consumption: 5.1,
@@ -655,7 +655,7 @@ window.BIKES = [
     usedPriceRange: [5300, 6900],
     usedDep2yPct: 9,
     usedNote: "Ocasión 2022–2025 (A2)",
-    usedTips: "Es la moto que menos dinero pierde al revender en España. Cuidado con unidades con escapes no homologados.",
+    usedTips: "Mantiene muy bien su valor al revender. Cuidado con unidades con escapes no homologados.",
     handlebarType: "Manillar ancho alto",
     baseLean: 13,
     baseNeck: 10,
@@ -671,7 +671,7 @@ window.BIKES = [
     },
     specs: {
       power: "73,4 CV @ 8.750 rpm (47 CV A2)",
-      torque: "67 Nm @ 6.500 rpm",
+      torque: "68 Nm @ 6.500 rpm",
       transmission: "6 vel. · Embrague asistido (opc. Y-AMT)",
       suspension: "Horquilla invertida 41 mm (2025+)",
       brakes: "Doble disco 298 mm · Pinzas radiales",
@@ -679,7 +679,7 @@ window.BIKES = [
     },
     pros: [
       "La postura más erguida y natural (13°), rey absoluto en ciudad",
-      "Depreciación mínima (-15% nueva / -9% 2.ª mano) y fiabilidad contrastada",
+      "Depreciación muy baja (-15% nueva / -9% 2.ª mano) y fiabilidad contrastada",
       "Muy ligera (183 kg) y motor CP2 lleno desde bajas vueltas"
     ],
     cons: [
@@ -875,7 +875,7 @@ window.BIKES = [
     weight: 167,
     tank: 14,
     seatHeight: 785,
-    rpm120: 6700,
+    rpm120: 7200,
     redline: 12000,
     consumption: 3.9,
     insuranceYear: 360,
@@ -914,7 +914,7 @@ window.BIKES = [
       "Reventa rapidísima al completar los 2 años de carnet A2"
     ],
     cons: [
-      "En autovía gira alta (~6.700 rpm a 120 km/h) y sin protección de aire",
+      "En autovía gira alta (~7.200 rpm a 120 km/h) y sin protección de aire",
       "Instrumentación y electrónica más básicas que rivales recientes"
     ],
     scores: {
@@ -924,7 +924,7 @@ window.BIKES = [
       ciudad: 9.8,
       autovia: 5.4
     },
-    summary: "La más ligera y ratonera de toda la lista (167 kg llena), nativa A2 con 45 CV, embrague asistido/antirrebote suavísimo y consumo de mechero (~3,9 L/100 km). Ideal para ciudad y bolsillo.",
+    summary: "Una de las más ligeras y ratoneras de la lista (167 kg llena), nativa A2 con 45 CV, embrague asistido/antirrebote suavísimo y consumo de mechero (~3,9 L/100 km). Ideal para ciudad y bolsillo.",
     neckNote: "Postura muy erguida (14°) y sin carga en muñecas (16%). Con 1,80 m y asiento bajo (785 mm) irás algo más recogido de rodillas que en una MT-07 o 790 Duke, y por peso/ausencia de cúpula es la que más nota el aire en viajes largos de autovía."
   },
   {
@@ -951,7 +951,7 @@ window.BIKES = [
     priceNote: "PVP orientativo España (la más cara y radical de la comparativa)",
     weight: 189,
     tank: 14,
-    seatHeight: 835,
+    seatHeight: 830,
     rpm120: 5000,
     redline: 10000,
     consumption: 4.5,
@@ -963,7 +963,7 @@ window.BIKES = [
     usedPriceRange: [7500, 9100],
     usedDep2yPct: 11,
     usedNote: "Ocasión 2022–2025 (A2)",
-    usedTips: "Mantiene precios altos de ocasión. Verifica siempre que no tenga historial de caídas en circuito y que el kit A2 esté en ficha.",
+    usedTips: "Mantiene precios altos de ocasión. Las 2022–2025 no llevan IMU y tienen el asiento a 835 mm. Verifica siempre que no tenga historial de caídas en circuito y que el kit A2 esté en ficha.",
     handlebarType: "Semimanillares muy bajos (racing)",
     baseLean: 40,
     baseNeck: 37,
@@ -979,20 +979,20 @@ window.BIKES = [
     },
     specs: {
       power: "73,4 CV @ 8.750 rpm (47 CV A2)",
-      torque: "67 Nm @ 6.500 rpm",
-      transmission: "6 vel. · Embrague A&S (Quickshifter opc.)",
+      torque: "68 Nm @ 6.500 rpm",
+      transmission: "6 vel. · Embrague A&S · Quickshifter de serie",
       suspension: "KYB invertida 41 mm totalmente regulable",
-      brakes: "Doble disco 298 mm · Bomba radial Brembo",
-      electronics: "ABS, cuadro LCD negativo (electrónica minimalista)"
+      brakes: "Doble disco 298 mm · Pinzas radiales",
+      electronics: "IMU 6 ejes, TC y ABS en curva, modos YRC, crucero, TFT 5\""
     },
     pros: [
-      "Estética R-Series 10/10 y parte ciclo afilada de circuito (bomba Brembo)",
+      "Estética R-Series 10/10 y parte ciclo afilada de circuito (KYB totalmente regulable)",
       "Motor CP2 muy fiable con baja depreciación en segunda mano",
       "Sensaciones puras de conducción deportiva en puertos de montaña"
     ],
     cons: [
       "Postura extrema (40° torso, 85% muñecas): dura en ciudad y autovía",
-      "Precio elevado (10.499 €) con menos electrónica que rivales más baratas"
+      "Precio elevado (10.499 €), el más alto de la comparativa"
     ],
     scores: {
       estetica: 10.0,
@@ -1024,9 +1024,9 @@ window.BIKES = [
     imgH: 570,
     a2Type: "Limitable A2 (95 CV → 47 CV)",
     engine: "649 cc · 4 cilindros (E-Clutch)",
-    price: 9275,
-    priceNote: "PVP orientativo España (versión estándar; E-Clutch ~+300 €)",
-    weight: 205,
+    price: 9500,
+    priceNote: "PVP orientativo España (E-Clutch de serie)",
+    weight: 207,
     tank: 15.4,
     seatHeight: 810,
     rpm120: 5750,
@@ -1057,18 +1057,18 @@ window.BIKES = [
     specs: {
       power: "95 CV @ 12.000 rpm (47 CV A2)",
       torque: "63 Nm @ 9.500 rpm",
-      transmission: "6 vel. · Embrague antirrebote (opc. E-Clutch)",
+      transmission: "6 vel. · Embrague antirrebote (E-Clutch de serie)",
       suspension: "Showa SFF-BP 41 mm invertida",
       brakes: "Doble disco 310 mm · Pinzas radiales Nissin",
-      electronics: "Control tracción HSTC, TFT 5\" RoadSync, opc. E-Clutch"
+      electronics: "Control tracción HSTC, TFT 5\" RoadSync, E-Clutch"
     },
     pros: [
       "Motor 4 cilindros en línea de 95 CV: finura, sonido único y deslimitable al A",
       "Depreciación bajísima (-14% nueva / -9% ocasión) y acabados prémium",
-      "Opción de Honda E-Clutch para olvidar la maneta en ciudad"
+      "Honda E-Clutch de serie para olvidar la maneta en ciudad"
     ],
     cons: [
-      "Precio nueva elevado (~9.275 €) y peso de 205 kg en orden de marcha",
+      "Precio nueva elevado (~9.500 €) y peso de 207 kg en orden de marcha",
       "Sin protección aerodinámica en autovía por ser naked"
     ],
     scores: {
@@ -1078,7 +1078,7 @@ window.BIKES = [
       ciudad: 8.9,
       autovia: 6.6
     },
-    summary: "La naked tetracilíndrica de referencia con estética Neo Sports Café, 95 CV limitables al A2, horquilla Showa SFF-BP y opción de embrague automático E-Clutch.",
+    summary: "La naked tetracilíndrica de referencia con estética Neo Sports Café, 95 CV limitables al A2, horquilla Showa SFF-BP y embrague electrónico E-Clutch de serie.",
     neckNote: "Postura naked con un ligero punto deportivo (17° torso) que sigue siendo muy cómoda en ciudad y curvas. Con 1,80 m y asiento de 810 mm las piernas van holgadas (77°); en autovía se nota el aire al pecho."
   },
   {
@@ -1106,7 +1106,7 @@ window.BIKES = [
     weight: 171,
     tank: 14,
     seatHeight: 785,
-    rpm120: 6150,
+    rpm120: 6900,
     redline: 11000,
     consumption: 3.8,
     insuranceYear: 380,
@@ -1180,9 +1180,9 @@ window.BIKES = [
     engine: "399 cc · 1 cilindro LC4c",
     price: 6399,
     priceNote: "PVP orientativo España (nueva generación 399 cc con chasis nuevo)",
-    weight: 165,
+    weight: 176,
     tank: 15,
-    seatHeight: 800,
+    seatHeight: 820,
     rpm120: 6400,
     redline: 10000,
     consumption: 3.6,
@@ -1194,7 +1194,7 @@ window.BIKES = [
     usedPriceRange: [4100, 5600],
     usedDep2yPct: 13,
     usedNote: "Ocasión 2022–2025",
-    usedTips: "Las unidades 2024+ estrenan motor de 399 cc, chasis nuevo, asiento a 800 mm y WP Apex regulables. Las 2022–2023 (373 cc) bajan a ~4.100–4.600 €.",
+    usedTips: "Las unidades 2024+ estrenan motor de 399 cc, chasis nuevo, asiento a 820 mm (800 mm en posición baja) y WP Apex regulables. Las 2022–2023 (373 cc) bajan a ~4.100–4.600 €.",
     handlebarType: "Manillar ancho streetfighter",
     baseLean: 14,
     baseNeck: 11,
@@ -1218,7 +1218,7 @@ window.BIKES = [
     },
     pros: [
       "La naked A2 más divertida y equipada en electrónica (ABS/TC en curva, Launch Control)",
-      "Peso pluma (165 kg llena) y consumo de mechero (~3,6 L/100 km)",
+      "Ligera (176 kg llena) y consumo de mechero (~3,6 L/100 km)",
       "Suspensiones WP Apex regulables de serie"
     ],
     cons: [
@@ -1232,8 +1232,8 @@ window.BIKES = [
       ciudad: 9.8,
       autovia: 5.5
     },
-    summary: "Referente absoluta entre las naked A2 ligeras: 165 kg llena, motor 399 cc muy vivo, suspensiones WP Apex regulables y electrónica de moto grande (ABS en curva, modos y TFT 5\").",
-    neckNote: "Postura súper natural (14° torso) y muy ágil entre coches. Con 1,80 m y asiento de 800 mm vas cómodo de piernas, aunque en autovía el viento y el carácter monocilíndrico cansan antes que en una bicilíndrica."
+    summary: "Referente absoluta entre las naked A2 ligeras: 176 kg llena, motor 399 cc muy vivo, suspensiones WP Apex regulables y electrónica de moto grande (ABS en curva, modos y TFT 5\").",
+    neckNote: "Postura súper natural (14° torso) y muy ágil entre coches. Con 1,80 m y asiento de 820 mm vas cómodo de piernas, aunque en autovía el viento y el carácter monocilíndrico cansan antes que en una bicilíndrica."
   },
   {
     id: "cfmoto-650nk",
@@ -1286,7 +1286,7 @@ window.BIKES = [
       screenTopX: 400, screenTopY: 138
     },
     specs: {
-      power: "60 CV @ 8.750 rpm (47 CV A2)",
+      power: "60 CV @ 9.000 rpm (47 CV A2)",
       torque: "56 Nm @ 7.000 rpm",
       transmission: "6 vel. · Embrague convencional",
       suspension: "Horquilla KYB telescópica · Monoamortiguador KYB",
@@ -1294,7 +1294,7 @@ window.BIKES = [
       electronics: "2 modos (Sport/Eco), TFT 5\" con conectividad, LED"
     },
     pros: [
-      "Precio imbatible tanto nueva como en segunda mano (~4.100 €)",
+      "La más barata de la lista en segunda mano (~4.100 €) y muy asequible nueva",
       "Depósito amplio de 17 L y postura muy amable y accesible (780 mm)",
       "Motor 649 cc robusto con suspensiones KYB y frenos J.Juan"
     ],
@@ -1363,8 +1363,8 @@ window.BIKES = [
       screenTopX: 402, screenTopY: 136
     },
     specs: {
-      power: "47 CV @ 9.500 rpm (nativa A2)",
-      torque: "39,3 Nm @ 7.600 rpm",
+      power: "47 CV @ 10.000 rpm (nativa A2)",
+      torque: "39,3 Nm @ 7.750 rpm",
       transmission: "6 vel. · Embrague antirrebote CF-SC",
       suspension: "Horquilla invertida 37 mm · Monoamortiguador",
       brakes: "Disco 320 mm · Pinza radial J.Juan 4 pistones",
