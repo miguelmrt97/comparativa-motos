@@ -19,3 +19,24 @@ Aplicación web estática (HTML + CSS + Vanilla JS, sin bundler ni dependencias)
 - Mantener la sincronización Git (`git pull --rebase` antes de modificar; `git add && git commit && git push` al terminar).
 - Respetar el diseño responsivo dual-screen (dock inferior en móvil `< 700px` → rail lateral izquierdo en panorámico/escritorio `>= 700px`).
 - No commitear archivos temporales, `.env` ni imágenes originales sin recortar.
+
+## Criterios para verificar datos (`data.js`)
+
+### Revisión de erratas
+- Comprobar primero la coherencia interna: los textos (`pros`, `cons`, `summary`, `neckNote`, `usedTips`) no pueden contradecir las cifras. Revisar en especial los superlativos ("la más ligera", "la más barata") frente a todas las motos del catálogo.
+- Al cambiar una cifra, buscar dónde se repite en textos, `index.html` y `README.md` (incluidos los contadores).
+- Contrastar en este orden: ficha oficial del fabricante en España → Motofichas u otra base técnica → prensa especializada. No fiarse solo del resumen de un buscador.
+- Comprobar año y versión: no mezclar datos de generaciones distintas.
+- `weight` es el peso en orden de marcha. Muchas fuentes dan peso en seco o sin gasolina; si hay que estimarlo, decirlo.
+- `consumption` es consumo real, no el homologado.
+- `rpm120` puede calcularse con las relaciones de cambio y el neumático trasero.
+- Si las fuentes discrepan y no hay una oficial, no cambiar el dato y avisar.
+- Al informar, separar lo comprobado, lo estimado y lo no verificado.
+
+### Precios de segunda mano (`usedPrice`, `usedPriceRange`)
+- Usar anuncios actuales en un radio aproximado de 50 km de Azuqueca de Henares (40.5646, -3.2683).
+- Contrastar modelo, año y generación de cada anuncio. Descartar accidentadas, para piezas, precios solo financiados y duplicados.
+- `usedPrice` es la mediana y `usedPriceRange` el mínimo y máximo de los anuncios válidos. Son precios de anuncio, no de venta.
+- Con menos de 3 anuncios locales, ampliar la zona (Madrid y Guadalajara, y después España) e indicarlo. Sin anuncios suficientes, mantener el valor y marcarlo como no verificado.
+- Anotar en `usedNote` los años cubiertos, el número de anuncios, la zona y el mes de la consulta.
+- Respetar los portales que rechazan el acceso automatizado; no intentar saltarse el bloqueo.
