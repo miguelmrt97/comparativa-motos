@@ -39,4 +39,7 @@ Aplicación web estática (HTML + CSS + Vanilla JS, sin bundler ni dependencias)
 - `usedPrice` es la mediana y `usedPriceRange` el mínimo y máximo de los anuncios válidos. Son precios de anuncio, no de venta.
 - Con menos de 3 anuncios locales, ampliar la zona (Madrid y Guadalajara, y después España) e indicarlo. Sin anuncios suficientes, mantener el valor y marcarlo como no verificado.
 - Anotar en `usedNote` los años cubiertos, el número de anuncios, la zona y el mes de la consulta.
+- Excluir unidades nuevas de stock (< 100 km), reparadas tras caída y usadas en circuito.
+- Usar el precio al contado: la tarjeta del anuncio puede mostrar el financiado, así que revisar la descripción.
+- Fuente que funcionó (dic 2026): `motos.coches.net/segunda-mano/<marca>/<modelo>/<provincia>/`; los concesionarios publican coordenadas, los particulares solo la provincia (no cuentan para los 50 km). Milanuncios, Segundamano y la API de Wallapop rechazaron el acceso.
 - Respetar los portales que rechazan el acceso automatizado; no intentar saltarse el bloqueo.
