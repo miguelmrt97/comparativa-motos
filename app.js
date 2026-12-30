@@ -546,7 +546,7 @@
     // Header
     document.getElementById("detail-bike-name").textContent = bike.name;
     document.getElementById("detail-bike-sub").textContent =
-      `${bike.category} · ${bike.engine} · ${bike.weight} kg · ${bike.colorName}`;
+      `${bike.category} · ${bike.engine} · ${bike.weight} kg`;
     document.getElementById("detail-badges").innerHTML = `
       <span class="badge ${bike.isRStyle ? "r-style" : ""}">${bike.isRStyle ? "Estética R" : "Naked"}</span>
       <span class="badge">${bike.a2Type}</span>

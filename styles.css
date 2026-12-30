@@ -407,6 +407,14 @@ button, select, input {
   .bike-selector-grid {
     grid-template-columns: 1fr;
   }
+
+  #detail-bike-list {
+    max-height: calc(100dvh - 210px);
+  }
+
+  #sim-bike-list {
+    max-height: min(420px, 46dvh);
+  }
 }
 
 .bike-chip {
@@ -1253,6 +1261,15 @@ select {
   margin-bottom: 10px;
 }
 
+#detail-bike-list,
+#sim-bike-list {
+  max-height: min(260px, 34dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 4px;
+  scrollbar-gutter: stable;
+}
+
 .detail-stage-stack {
   display: flex;
   flex-direction: column;
@@ -1977,6 +1994,14 @@ select {
 
   .bike-selector-grid {
     grid-template-columns: 1fr;
+  }
+
+  #detail-bike-list {
+    max-height: calc(100dvh - 210px);
+  }
+
+  #sim-bike-list {
+    max-height: min(420px, 46dvh);
   }
 
   .compare-layout {

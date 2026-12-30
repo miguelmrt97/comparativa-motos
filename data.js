@@ -5,8 +5,8 @@
 window.BIKES = [
   {
     id: "zontes-703rr",
-    name: "Zontes 703RR Roja",
-    shortName: "703RR Roja",
+    name: "Zontes 703RR",
+    shortName: "703RR",
     brand: "Zontes",
     category: "Sport R Civilizada",
     isRStyle: true,
@@ -544,8 +544,8 @@ window.BIKES = [
   },
   {
     id: "zontes-703r",
-    name: "Zontes 703R Roja",
-    shortName: "703R Roja",
+    name: "Zontes 703R",
+    shortName: "703R",
     brand: "Zontes",
     category: "Naked Tricilíndrica",
     isRStyle: false,
