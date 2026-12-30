@@ -43,3 +43,7 @@ Aplicación web estática (HTML + CSS + Vanilla JS, sin bundler ni dependencias)
 - Usar el precio al contado: la tarjeta del anuncio puede mostrar el financiado, así que revisar la descripción.
 - Fuente que funcionó (dic 2026): `motos.coches.net/segunda-mano/<marca>/<modelo>/<provincia>/`; los concesionarios publican coordenadas, los particulares solo la provincia (no cuentan para los 50 km). Milanuncios, Segundamano y la API de Wallapop rechazaron el acceso.
 - Respetar los portales que rechazan el acceso automatizado; no intentar saltarse el bloqueo.
+
+## Móvil Android (barra del navegador)
+- No usar `dvh` ni `@media (max-height: …)` para dimensionar contenido: cambian al ocultarse la barra y provocan saltos. Usar `svh`; `dvh` solo en el rail lateral.
+- El dock usa `env(safe-area-max-inset-bottom)` para mantener una altura fija.

@@ -99,6 +99,8 @@
   --radius-lg: 22px;
   --dock-height: 62px;
   --rail-width: 82px;
+  /* Valor máximo del área segura: no cambia al ocultarse la barra del navegador */
+  --safe-bottom-max: env(safe-area-max-inset-bottom, env(safe-area-inset-bottom, 0px));
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -119,7 +121,7 @@
 html, body {
   margin: 0;
   padding: 0;
-  min-height: 100dvh;
+  min-height: 100svh;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
@@ -142,7 +144,7 @@ button, select, input {
 .app-shell {
   display: flex;
   flex-direction: column;
-  min-height: 100dvh;
+  min-height: 100svh;
 }
 
 .app-main {
@@ -150,17 +152,18 @@ button, select, input {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding-bottom: calc(var(--dock-height) + env(safe-area-inset-bottom, 0px) + 12px);
+  padding-bottom: calc(var(--dock-height) + var(--safe-bottom-max) + 12px);
 }
 
 /* Bottom Dock by default (Cover Screen Passport < 700px) */
 .app-nav {
   position: fixed;
-  inset-block-end: 0;
+  /* Altura fija; solo se desplaza cuando cambia el área segura (Chrome Android edge-to-edge) */
+  inset-block-end: calc(env(safe-area-inset-bottom, 0px) - var(--safe-bottom-max));
   inset-inline: 0;
   z-index: 40;
-  height: calc(var(--dock-height) + env(safe-area-inset-bottom, 0px));
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+  height: calc(var(--dock-height) + var(--safe-bottom-max));
+  padding-bottom: var(--safe-bottom-max);
   background: var(--surface);
   border-top: 1px solid var(--border);
   display: flex;
@@ -409,11 +412,11 @@ button, select, input {
   }
 
   #detail-bike-list {
-    max-height: calc(100dvh - 210px);
+    max-height: calc(100svh - 210px);
   }
 
   #sim-bike-list {
-    max-height: min(420px, 46dvh);
+    max-height: min(420px, 46svh);
   }
 }
 
@@ -1110,7 +1113,7 @@ select {
 .table-wrapper {
   overflow: auto;
   max-inline-size: 100%;
-  max-block-size: min(560px, 72dvh);
+  max-block-size: min(560px, 72svh);
   container-type: inline-size;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -1263,7 +1266,7 @@ select {
 
 #detail-bike-list,
 #sim-bike-list {
-  max-height: min(260px, 34dvh);
+  max-height: min(260px, 34svh);
   overflow-y: auto;
   overscroll-behavior: contain;
   padding-right: 4px;
@@ -1871,13 +1874,6 @@ select {
 /* =========================================================
    Compact height protection (Fold 8 Cover Screen ~650px tall)
    ========================================================= */
-@media (max-height: 740px) and (max-width: 699px) {
-  .top-bar { padding: 7px 12px; }
-  .view-inner { padding: 10px 12px; gap: 10px; }
-  .card { padding: 11px 12px; }
-  :root { --dock-height: 56px; }
-}
-
 /* =========================================================
    FOLD 8 WIDE UNFOLDED (~700-960px, 4:3) & DESKTOP
    Dock moves automatically from Bottom to Left Navigation Rail!
@@ -1997,11 +1993,11 @@ select {
   }
 
   #detail-bike-list {
-    max-height: calc(100dvh - 210px);
+    max-height: calc(100svh - 210px);
   }
 
   #sim-bike-list {
-    max-height: min(420px, 46dvh);
+    max-height: min(420px, 46svh);
   }
 
   .compare-layout {
