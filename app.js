@@ -5,7 +5,7 @@
   const BIKES = [...window.BIKES].sort((a, b) => a.name.localeCompare(b.name, "es", { sensitivity: "base" }));
 
   const state = {
-    view: "simulador",
+    view: "detalle",
     selectedId: "zontes-703rr",
     detailId: "zontes-703rr",
     detailFilter: "all",
