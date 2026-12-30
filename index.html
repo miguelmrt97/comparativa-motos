@@ -20,6 +20,10 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="15" cy="5" r="2.2"/><path d="M12.5 9.5 16 12.5l3.5-1M8 17.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm10 0a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM12.5 9.5 9 13l3 2.5"/></svg>
           <span>Postura</span>
         </button>
+        <button type="button" class="nav-btn" role="tab" id="tab-detalle" aria-selected="false" data-view="detalle">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.7"/><path d="m21 15-4.5-4.5L9 18"/></svg>
+          <span>Ficha</span>
+        </button>
         <button type="button" class="nav-btn" role="tab" id="tab-comparar" aria-selected="false" data-view="comparar">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4m6-16h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M12 2v20"/></svg>
           <span>Cara a cara</span>
@@ -116,9 +120,12 @@
                     <h2 id="sim-bike-name" class="stage-title">Zontes 703RR Roja</h2>
                     <p id="sim-bike-sub" class="stage-sub"></p>
                   </div>
-                  <div class="comfort-score-ring" id="sim-score-ring" aria-label="Puntuación de confort postural">
-                    <span class="score-num" id="sim-comfort-num">7.6</span>
-                    <span class="score-lbl">Confort</span>
+                  <div class="stage-header-right">
+                    <button type="button" class="pill-btn" id="sim-open-detail">Ver ficha y fotos →</button>
+                    <div class="comfort-score-ring" id="sim-score-ring" aria-label="Puntuación de confort postural">
+                      <span class="score-num" id="sim-comfort-num">7.6</span>
+                      <span class="score-lbl">Confort</span>
+                    </div>
                   </div>
                 </div>
 
@@ -136,6 +143,102 @@
 
                 <!-- Ergonomic Analysis for User's Concerns -->
                 <div class="analysis-box" id="sim-analysis"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 1B: FICHA DETALLADA DE MOTO + CARRUSEL + COMPARADOR MULTIMOTO -->
+        <section id="view-detalle" class="view-panel" role="tabpanel" aria-labelledby="tab-detalle" hidden="until-found">
+          <div class="view-inner master-detail">
+            <!-- Left Pane: Bike Picker & Quick Filter -->
+            <div class="pane-controls">
+              <div class="card compact-card">
+                <div class="card-header-row">
+                  <h2>Explorar modelos</h2>
+                  <span class="hint-text" id="detail-count-hint">13 motos A2</span>
+                </div>
+                <div class="filter-pills detail-filter-row" role="group" aria-label="Filtrar catálogo">
+                  <button type="button" class="pill-btn active" data-detail-filter="all">Todas</button>
+                  <button type="button" class="pill-btn" data-detail-filter="r">Estética R</button>
+                  <button type="button" class="pill-btn" data-detail-filter="naked">Naked</button>
+                </div>
+                <div class="bike-selector-grid" id="detail-bike-list" role="radiogroup" aria-label="Seleccionar ficha de motocicleta"></div>
+              </div>
+            </div>
+
+            <!-- Right Pane: Photo Carousel, Pricing, Key Specs & Multi-Bike Comparison -->
+            <div class="pane-stage detail-stage-stack">
+              <!-- Hero + Photo Carousel -->
+              <div class="card detail-hero-card">
+                <div class="stage-header detail-header">
+                  <div>
+                    <div class="bike-badges" id="detail-badges"></div>
+                    <h2 id="detail-bike-name" class="stage-title">Zontes 703RR Roja</h2>
+                    <p id="detail-bike-sub" class="stage-sub"></p>
+                  </div>
+                  <div class="detail-quick-actions">
+                    <button type="button" class="pill-btn" id="detail-go-posture">Ver postura</button>
+                    <button type="button" class="pill-btn" id="detail-go-compare">Cara a cara</button>
+                  </div>
+                </div>
+
+                <!-- Interactive Photo Carousel -->
+                <div class="carousel-shell" id="detail-carousel" aria-roledescription="carrusel" aria-label="Galería de fotos de la motocicleta">
+                  <div class="carousel-viewport" id="carousel-viewport">
+                    <img id="carousel-img" class="carousel-img" src="" alt="">
+                    <button type="button" class="carousel-nav prev" id="carousel-prev" aria-label="Foto anterior">‹</button>
+                    <button type="button" class="carousel-nav next" id="carousel-next" aria-label="Foto siguiente">›</button>
+                    <span class="carousel-counter" id="carousel-counter">1 / 4</span>
+                  </div>
+                  <div class="carousel-caption-bar">
+                    <span id="carousel-caption">Vista 3/4 frontal</span>
+                    <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Seleccionar foto"></div>
+                  </div>
+                  <div class="carousel-thumbs" id="carousel-thumbs"></div>
+                </div>
+
+                <p class="detail-summary" id="detail-summary"></p>
+              </div>
+
+              <!-- Pricing: New vs Second-hand Market -->
+              <div class="card">
+                <div class="card-header-row">
+                  <h2>Precios: nueva y segunda mano (España)</h2>
+                  <span class="hint-text">Valores orientativos 2026</span>
+                </div>
+                <div class="price-cards-grid" id="detail-prices"></div>
+              </div>
+
+              <!-- Key Characteristics & Full Technical Sheet -->
+              <div class="card">
+                <div class="card-header-row">
+                  <h2>Características clave y ficha técnica</h2>
+                  <span class="hint-text" id="detail-ergo-hint">Postura para 1,80 m</span>
+                </div>
+                <div class="detail-kpi-grid" id="detail-kpis"></div>
+                <dl class="spec-grid" id="detail-specs"></dl>
+                <div class="pros-cons-grid" id="detail-pros-cons"></div>
+              </div>
+
+              <!-- Multi-Bike Comparison Drawer -->
+              <div class="card">
+                <div class="detail-cmp-header">
+                  <div>
+                    <h2>Comparar con más motos</h2>
+                    <p class="muted-copy" style="margin-bottom:0">Añade hasta 3 rivales para comparar precios, prestaciones, postura y costes lado a lado.</p>
+                  </div>
+                  <div class="detail-cmp-controls">
+                    <select id="detail-cmp-add" aria-label="Añadir moto para comparar">
+                      <option value="">+ Añadir moto...</option>
+                    </select>
+                    <button type="button" class="pill-btn" id="detail-cmp-rivals">Rivales directas</button>
+                    <button type="button" class="text-btn" id="detail-cmp-clear">Limpiar</button>
+                  </div>
+                </div>
+
+                <div class="detail-cmp-chips" id="detail-cmp-chips"></div>
+                <div class="detail-cmp-table-wrap" id="detail-cmp-wrap"></div>
               </div>
             </div>
           </div>

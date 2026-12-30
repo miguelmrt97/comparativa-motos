@@ -1,6 +1,6 @@
 /* Datos ergonómicos y técnicos reales (2026, mercado España)
    Calibrados para piloto de referencia: 180 cm, 83 cm de entrepierna (ajustable en la UI)
-   Fotos laterales oficiales obtenidas de los fabricantes */
+   Fotos laterales oficiales y galerías de prensa */
 
 window.BIKES = [
   {
@@ -13,11 +13,18 @@ window.BIKES = [
     color: "#dc2626",
     colorName: "Rojo Racing",
     image: "assets/bikes/zontes-703rr-cut.png",
+    gallery: [
+      { src: "assets/gallery/zontes-703rr/photo-1.jpg", caption: "Vista 3/4 frontal (estudio)", fit: "contain" },
+      { src: "assets/gallery/zontes-703rr/photo-2.jpg", caption: "Vista 3/4 trasera y colín", fit: "contain" },
+      { src: "assets/gallery/zontes-703rr/photo-3.jpg", caption: "En acción en carretera", fit: "cover" },
+      { src: "assets/bikes/zontes-703rr-cut.png", caption: "Perfil lateral oficial", fit: "contain" }
+    ],
     imgW: 960,
     imgH: 558,
     a2Type: "Limitable A2 (95 CV → 47 CV)",
     engine: "699 cc · 3 cilindros",
     price: 7688,
+    priceNote: "Tarifa oficial España (suele incluir promoción con seguro/garantía)",
     weight: 196,
     tank: 16,
     seatHeight: 795,
@@ -29,8 +36,10 @@ window.BIKES = [
     a2KitCost: 350,
     depreciation2yPct: 28,
     usedPrice: 6400,
+    usedPriceRange: [5900, 6900],
     usedDep2yPct: 17,
-    usedNote: "Seminueva / km 0",
+    usedNote: "Seminueva / km 0 (2025–2026)",
+    usedTips: "Modelo muy reciente: la mayoría de unidades de ocasión son km 0 o de gerencia con menos de 5.000 km.",
     handlebarType: "Semimanillares elevados (sobre tija)",
     baseLean: 27,
     baseNeck: 24,
@@ -44,6 +53,23 @@ window.BIKES = [
       barX: 378, barY: 156,
       screenTopX: 416, screenTopY: 118
     },
+    specs: {
+      power: "95 CV @ 11.200 rpm (47 CV A2)",
+      torque: "74,5 Nm @ 8.500 rpm",
+      transmission: "6 vel. · Quickshifter bidireccional",
+      suspension: "Marzocchi invertida multirregulable",
+      brakes: "Doble disco 300 mm · Radiales Nissin",
+      electronics: "IMU 6 ejes, ABS curva, TC, TFT 6,75\", puños calefactables"
+    },
+    pros: [
+      "Equipamiento de serie imbatible por precio (IMU, quickshifter, puños, cámaras)",
+      "Motor tricilíndrico de 95 CV deslimitable al pasar al carnet A",
+      "Estética superbike pura con semimanillares elevados sobre tija"
+    ],
+    cons: [
+      "Depreciación a 2 años mayor que marcas japonesas",
+      "Consumo algo superior a las bicilíndricas A2 puras"
+    ],
     scores: {
       estetica: 9.8,
       cuello: 7.0,
@@ -64,11 +90,18 @@ window.BIKES = [
     color: "#ef4444",
     colorName: "Grand Prix Red",
     image: "assets/bikes/cbr500r-cut.png",
+    gallery: [
+      { src: "assets/gallery/cbr500r/photo-1.jpg", caption: "Vista 3/4 frontal Grand Prix Red", fit: "contain" },
+      { src: "assets/gallery/cbr500r/photo-2.jpg", caption: "Vista 3/4 trasera (estudio)", fit: "contain" },
+      { src: "assets/gallery/cbr500r/photo-3.jpg", caption: "En acción por carretera de curvas", fit: "cover" },
+      { src: "assets/bikes/cbr500r-cut.png", caption: "Perfil lateral oficial", fit: "contain" }
+    ],
     imgW: 462,
     imgH: 265,
     a2Type: "Nativa A2 (47,5 CV de serie)",
     engine: "471 cc · 2 cilindros (E-Clutch)",
     price: 7475,
+    priceNote: "PVP orientativo España (versión estándar / opción E-Clutch)",
     weight: 188,
     tank: 17.1,
     seatHeight: 785,
@@ -80,8 +113,10 @@ window.BIKES = [
     a2KitCost: 0,
     depreciation2yPct: 16,
     usedPrice: 5800,
+    usedPriceRange: [4900, 6600],
     usedDep2yPct: 10,
     usedNote: "Ocasión 2022–2025",
+    usedTips: "Mercado muy líquido y fiable. Busca unidades 2022+ (ya llevan doble disco delantero y horquilla Showa SFF-BP).",
     handlebarType: "Semimanillares altos (sobre tija)",
     baseLean: 20,
     baseNeck: 17,
@@ -95,6 +130,23 @@ window.BIKES = [
       barX: 366, barY: 151,
       screenTopX: 408, screenTopY: 120
     },
+    specs: {
+      power: "47,5 CV @ 8.600 rpm (nativa A2)",
+      torque: "43 Nm @ 6.500 rpm",
+      transmission: "6 vel. · Embrague antirrebote (opc. E-Clutch)",
+      suspension: "Showa SFF-BP 41 mm invertida",
+      brakes: "Doble disco 296 mm · Pinzas radiales Nissin",
+      electronics: "Control de tracción HSTC, TFT 5\" con Honda RoadSync"
+    },
+    pros: [
+      "Consumo ridículo (~3,6 L/100 km) y autonomía de ~450 km con 17,1 L",
+      "Postura súper amable (20°) con estética deportiva Fireblade",
+      "Valor de reventa excelente y mantenimiento muy económico"
+    ],
+    cons: [
+      "No es deslimitable al pasar al carnet A (se queda en 47,5 CV)",
+      "Peso algo contenido pero no es la más ligera del segmento"
+    ],
     scores: {
       estetica: 8.6,
       cuello: 9.0,
@@ -115,11 +167,18 @@ window.BIKES = [
     color: "#16a34a",
     colorName: "Lime Green",
     image: "assets/bikes/ninja-650-cut.png",
+    gallery: [
+      { src: "assets/gallery/ninja-650/photo-1.jpg", caption: "Vista 3/4 Lime Green (estudio)", fit: "contain" },
+      { src: "assets/gallery/ninja-650/photo-2.jpg", caption: "En acción en carretera", fit: "cover" },
+      { src: "assets/gallery/ninja-650/photo-3.jpg", caption: "Decoración alternativa (estudio)", fit: "contain" },
+      { src: "assets/bikes/ninja-650-cut.png", caption: "Perfil lateral oficial", fit: "contain" }
+    ],
     imgW: 960,
     imgH: 542,
     a2Type: "Limitable A2 (68 CV → 47 CV)",
     engine: "649 cc · 2 cilindros",
     price: 8350,
+    priceNote: "PVP orientativo España (suele incluir seguro Kawa-Go primer año)",
     weight: 193,
     tank: 15,
     seatHeight: 790,
@@ -131,8 +190,10 @@ window.BIKES = [
     a2KitCost: 350,
     depreciation2yPct: 18,
     usedPrice: 6300,
+    usedPriceRange: [5400, 7200],
     usedDep2yPct: 11,
     usedNote: "Ocasión 2022–2025 (A2)",
+    usedTips: "Abundante oferta en España ya limitada en papeles para A2. Las 2023+ incorporan control de tracción KTRC.",
     handlebarType: "Semimanillares turismo elevados",
     baseLean: 19,
     baseNeck: 16,
@@ -146,6 +207,23 @@ window.BIKES = [
       barX: 366, barY: 146,
       screenTopX: 412, screenTopY: 118
     },
+    specs: {
+      power: "68 CV @ 8.000 rpm (47 CV A2)",
+      torque: "64 Nm @ 6.700 rpm",
+      transmission: "6 vel. · Embrague asistido/antirrebote",
+      suspension: "Horquilla telescópica 41 mm · Back-link",
+      brakes: "Doble disco lobulado 300 mm · Pinzas Nissin",
+      electronics: "Control de tracción KTRC (2 modos), TFT 4,3\" Rideology"
+    },
+    pros: [
+      "La carenada con postura más relajada de la comparativa (19°)",
+      "Excelente protección aerodinámica y comodidad en autovía",
+      "Deslimitable a 68 CV y muy alta demanda en segunda mano"
+    ],
+    cons: [
+      "Horquilla telescópica convencional frente a invertidas de rivales",
+      "Sonido bicilíndrico a 180° menos pasional que un 270° o tricilíndrico"
+    ],
     scores: {
       estetica: 8.5,
       cuello: 9.2,
@@ -166,11 +244,18 @@ window.BIKES = [
     color: "#0284c7",
     colorName: "Triton Blue",
     image: "assets/bikes/gsx-8r-cut.png",
+    gallery: [
+      { src: "assets/gallery/gsx-8r/photo-1.jpg", caption: "Vista 3/4 Triton Blue (estudio)", fit: "contain" },
+      { src: "assets/gallery/gsx-8r/photo-2.jpg", caption: "Vista 3/4 trasera (estudio)", fit: "contain" },
+      { src: "assets/gallery/gsx-8r/photo-3.jpg", caption: "En acción en carretera", fit: "cover" },
+      { src: "assets/bikes/gsx-8r-cut.png", caption: "Perfil lateral oficial", fit: "contain" }
+    ],
     imgW: 960,
     imgH: 538,
     a2Type: "Limitable A2 (83 CV → 47 CV)",
     engine: "776 cc · 2 cilindros (Quickshifter)",
     price: 8999,
+    priceNote: "Tarifa ~9.999 €, en promoción habitual en concesionarios ~7.999–8.999 €",
     weight: 205,
     tank: 14,
     seatHeight: 810,
@@ -182,8 +267,10 @@ window.BIKES = [
     a2KitCost: 350,
     depreciation2yPct: 19,
     usedPrice: 7300,
+    usedPriceRange: [6700, 7900],
     usedDep2yPct: 12,
     usedNote: "Ocasión / km 0 2024–2025",
+    usedTips: "Revisa promos de Suzuki España: a veces la nueva con descuento se acerca mucho al precio de km 0.",
     handlebarType: "Semimanillares forjados elevados (sobre tija)",
     baseLean: 22,
     baseNeck: 19,
@@ -197,6 +284,23 @@ window.BIKES = [
       barX: 370, barY: 147,
       screenTopX: 416, screenTopY: 118
     },
+    specs: {
+      power: "83 CV @ 8.500 rpm (47 CV A2)",
+      torque: "78 Nm @ 6.800 rpm",
+      transmission: "6 vel. · Quickshifter bidireccional de serie",
+      suspension: "Showa SFF-BP invertida · Monoamortiguador Showa",
+      brakes: "Doble disco 310 mm · Pinzas radiales Nissin",
+      electronics: "SIRS: 3 modos, TC 3 niveles, TFT 5\", Easy Start"
+    },
+    pros: [
+      "Equilibrio soberbio: 22° de torso, 810 mm de asiento y gran par motor",
+      "Quickshifter bidireccional y suspensiones Showa SFF-BP de serie",
+      "Motor 776 cc muy desahogado a 120 km/h (4.900 rpm) y deslimitable a 83 CV"
+    ],
+    cons: [
+      "Algo más pesada en parado (205 kg llena)",
+      "Depósito de 14 L algo justo para su enfoque rutero"
+    ],
     scores: {
       estetica: 9.0,
       cuello: 8.8,
@@ -217,11 +321,18 @@ window.BIKES = [
     color: "#06b6d4",
     colorName: "Nebula White / Cyan",
     image: "assets/bikes/cfmoto-450sr-cut.png",
+    gallery: [
+      { src: "assets/gallery/cfmoto-450sr/photo-1.jpg", caption: "Vista 3/4 frontal (estudio)", fit: "contain" },
+      { src: "assets/gallery/cfmoto-450sr/photo-2.jpg", caption: "Vista 3/4 trasera y alerones", fit: "contain" },
+      { src: "assets/gallery/cfmoto-450sr/photo-3.jpg", caption: "En acción en pista", fit: "cover" },
+      { src: "assets/bikes/cfmoto-450sr-cut.png", caption: "Perfil lateral oficial", fit: "contain" }
+    ],
     imgW: 885,
     imgH: 550,
     a2Type: "Nativa A2 (47 CV de serie)",
     engine: "449 cc · 2 cilindros 270° (Brembo)",
     price: 6499,
+    priceNote: "PVP orientativo España (versión 450SR; 450SR S monobrazo algo superior)",
     weight: 179,
     tank: 14,
     seatHeight: 795,
@@ -233,8 +344,10 @@ window.BIKES = [
     a2KitCost: 0,
     depreciation2yPct: 27,
     usedPrice: 4900,
+    usedPriceRange: [4300, 5500],
     usedDep2yPct: 15,
     usedNote: "Ocasión 2023–2025",
+    usedTips: "Muy buena compra de ocasión sobre los 4.700–5.100 €: te ahorras la depreciación inicial del primer año.",
     handlebarType: "Semimanillares deportivos (bajo tija)",
     baseLean: 28,
     baseNeck: 25,
@@ -248,6 +361,23 @@ window.BIKES = [
       barX: 378, barY: 134,
       screenTopX: 416, screenTopY: 98
     },
+    specs: {
+      power: "47 CV @ 10.000 rpm (nativa A2)",
+      torque: "39,3 Nm @ 7.750 rpm",
+      transmission: "6 vel. · Embrague antirrebote (cambio invertido opc.)",
+      suspension: "Horquilla invertida 37 mm · Monoamortiguador",
+      brakes: "Disco 320 mm · Pinza radial Brembo M40",
+      electronics: "TFT 5\" curvo con conectividad, ABS doble canal"
+    },
+    pros: [
+      "Precio nueva muy competitivo (~6.499 €) con frenos Brembo y alerones",
+      "Ligera (179 kg) y sonido bicilíndrico a 270° muy logrado",
+      "Nativa A2: sin sobrecoste de kit de limitación"
+    ],
+    cons: [
+      "No deslimitable al carnet A y mayor depreciación nueva",
+      "Postura algo más cargada en muñecas (28°) que CBR500R o Ninja 650"
+    ],
     scores: {
       estetica: 9.6,
       cuello: 6.7,
@@ -268,11 +398,18 @@ window.BIKES = [
     color: "#ff6600",
     colorName: "KTM Factory Orange",
     image: "assets/bikes/ktm-rc390-cut.png",
+    gallery: [
+      { src: "assets/gallery/ktm-rc390/photo-1.jpg", caption: "Vista 3/4 KTM Factory Orange", fit: "contain" },
+      { src: "assets/gallery/ktm-rc390/photo-2.jpg", caption: "Vista 3/4 trasera (estudio)", fit: "contain" },
+      { src: "assets/gallery/ktm-rc390/photo-3.jpg", caption: "En acción en circuito", fit: "cover" },
+      { src: "assets/bikes/ktm-rc390-cut.png", caption: "Perfil lateral oficial", fit: "contain" }
+    ],
     imgW: 873,
     imgH: 551,
     a2Type: "Nativa A2 (44 CV de serie)",
     engine: "373 cc · 1 cilindro (WP Apex)",
     price: 7199,
+    priceNote: "PVP orientativo España (frecuentes descuentos de stock en concesionario)",
     weight: 164,
     tank: 13.7,
     seatHeight: 824,
@@ -284,8 +421,10 @@ window.BIKES = [
     a2KitCost: 0,
     depreciation2yPct: 24,
     usedPrice: 5100,
+    usedPriceRange: [4400, 5800],
     usedDep2yPct: 14,
     usedNote: "Ocasión 2022–2024",
+    usedTips: "Las unidades 2022+ (nueva generación) mejoran mucho en ergonomía, depósito (13,7 L) y electrónica con ABS en curva.",
     handlebarType: "Semimanillares bajos (regulables ±10 mm)",
     baseLean: 31,
     baseNeck: 28,
@@ -299,6 +438,23 @@ window.BIKES = [
       barX: 378, barY: 137,
       screenTopX: 418, screenTopY: 100
     },
+    specs: {
+      power: "44 CV @ 9.000 rpm (nativa A2)",
+      torque: "37 Nm @ 7.000 rpm",
+      transmission: "6 vel. · Embrague PASC (Quickshifter+ opc.)",
+      suspension: "WP Apex 43 mm regulable compresión/extensión",
+      brakes: "Disco 320 mm · Pinza radial ByBre",
+      electronics: "ABS en curva, Supermoto ABS, MTC en curva, TFT"
+    },
+    pros: [
+      "La deportiva más ligera de todas (164 kg llena): bisturí en curvas",
+      "Electrónica de categoría superior (ABS y TC en curva) y WP Apex regulables",
+      "Semimanillares regulables en altura (±10 mm)"
+    ],
+    cons: [
+      "Monocilíndrica a 6.750 rpm a 120 km/h: más vibraciones en autovía",
+      "Postura exigente (31°) y asiento alto (824 mm)"
+    ],
     scores: {
       estetica: 9.2,
       cuello: 5.8,
@@ -319,11 +475,18 @@ window.BIKES = [
     color: "#f97316",
     colorName: "Ignition Red",
     image: "assets/bikes/cbr500r-four-cut.png",
+    gallery: [
+      { src: "assets/gallery/cbr500r-four/photo-1.jpg", caption: "Vista 3/4 Ignition Red (estudio)", fit: "contain" },
+      { src: "assets/gallery/cbr500r-four/photo-2.jpg", caption: "Vista 3/4 trasera (estudio)", fit: "contain" },
+      { src: "assets/gallery/cbr500r-four/photo-3.jpg", caption: "En acción", fit: "cover" },
+      { src: "assets/bikes/cbr500r-four-cut.png", caption: "Perfil lateral oficial", fit: "contain" }
+    ],
     imgW: 477,
     imgH: 268,
     a2Type: "Versión A2 35 kW (72 CV full)",
     engine: "502 cc · 4 cilindros (E-Clutch)",
     price: 8600,
+    priceNote: "PVP estimado lanzamiento España (versión A2 35 kW con E-Clutch)",
     weight: 189,
     tank: 14,
     seatHeight: 780,
@@ -335,8 +498,10 @@ window.BIKES = [
     a2KitCost: 0,
     depreciation2yPct: 17,
     usedPrice: 7900,
+    usedPriceRange: [7500, 8300],
     usedDep2yPct: 12,
     usedNote: "Recién lanzada / km 0",
+    usedTips: "Al ser novedad reciente apenas existe mercado de segunda mano; el ahorro frente a nueva será mínimo.",
     handlebarType: "Semimanillares bajos (bajo tija)",
     baseLean: 32,
     baseNeck: 29,
@@ -350,6 +515,23 @@ window.BIKES = [
       barX: 374, barY: 164,
       screenTopX: 416, screenTopY: 126
     },
+    specs: {
+      power: "72 CV full / 47,5 CV versión A2",
+      torque: "46 Nm (estirada hasta 12.500 rpm)",
+      transmission: "6 vel. · Honda E-Clutch de serie",
+      suspension: "Horquilla invertida Showa · Pro-Link",
+      brakes: "Doble disco delantero · Pinzas radiales",
+      electronics: "E-Clutch, modos de conducción, HSTC, TFT 5\""
+    },
+    pros: [
+      "Única 4 cilindros en línea del segmento: sonido y finura de superbike",
+      "Sistema Honda E-Clutch de serie para cambiar sin embrague",
+      "Alta exclusividad y retención de valor Honda"
+    ],
+    cons: [
+      "Postura deportiva baja (32° torso, 66° rodilla) que fatiga en ciudad y viajes",
+      "Motor gira alto en autovía (~6.900 rpm a 120 km/h)"
+    ],
     scores: {
       estetica: 9.4,
       cuello: 5.5,
@@ -370,11 +552,18 @@ window.BIKES = [
     color: "#e11d48",
     colorName: "Rojo Streetfighter",
     image: "assets/bikes/zontes-703r-cut.png",
+    gallery: [
+      { src: "assets/gallery/zontes-703r/photo-1.jpg", caption: "Vista 3/4 frontal (estudio)", fit: "contain" },
+      { src: "assets/gallery/zontes-703r/photo-2.jpg", caption: "Vista 3/4 trasera (estudio)", fit: "contain" },
+      { src: "assets/gallery/zontes-703r/photo-3.jpg", caption: "En acción en carretera", fit: "cover" },
+      { src: "assets/bikes/zontes-703r-cut.png", caption: "Perfil lateral oficial", fit: "contain" }
+    ],
     imgW: 960,
     imgH: 599,
     a2Type: "Limitable A2 (95 CV → 47 CV)",
     engine: "699 cc · 3 cilindros",
     price: 6488,
+    priceNote: "Tarifa oficial España (precio derribo con alta dotación electrónica)",
     weight: 190,
     tank: 16,
     seatHeight: 795,
@@ -386,8 +575,10 @@ window.BIKES = [
     a2KitCost: 350,
     depreciation2yPct: 28,
     usedPrice: 5500,
+    usedPriceRange: [5000, 5900],
     usedDep2yPct: 17,
-    usedNote: "Seminueva / km 0",
+    usedNote: "Seminueva / km 0 (2025–2026)",
+    usedTips: "Al costar solo ~6.488 € nueva, comprueba que las unidades km 0 incluyan ya el kit A2 o rebaja suficiente.",
     handlebarType: "Manillar ancho streetfighter",
     baseLean: 16,
     baseNeck: 13,
@@ -401,6 +592,23 @@ window.BIKES = [
       barX: 366, barY: 145,
       screenTopX: 396, screenTopY: 144
     },
+    specs: {
+      power: "95 CV @ 11.200 rpm (47 CV A2)",
+      torque: "74,5 Nm @ 8.500 rpm",
+      transmission: "6 vel. · Quickshifter bidireccional",
+      suspension: "Marzocchi invertida regulable",
+      brakes: "Doble disco 300 mm · Radiales Nissin",
+      electronics: "IMU 6 ejes, ABS curva, control crucero, TFT 6,75\""
+    },
+    pros: [
+      "1.200 € más barata que la 703RR con la misma mecánica tricilíndrica",
+      "Postura muy cómoda (16°) y control de crucero de serie",
+      "Motor desahogado en autovía (~4.850 rpm a 120 km/h)"
+    ],
+    cons: [
+      "Sin carenado: el viento en autovía castiga pecho y cuello",
+      "Mayor depreciación porcentual frente a MT-07 o GSX-8S"
+    ],
     scores: {
       estetica: 5.8,
       cuello: 9.2,
@@ -421,11 +629,18 @@ window.BIKES = [
     color: "#0891b2",
     colorName: "Ice Storm",
     image: "assets/bikes/mt07-cut.png",
+    gallery: [
+      { src: "assets/gallery/mt07/photo-1.jpg", caption: "En acción en carretera", fit: "cover" },
+      { src: "assets/gallery/mt07/photo-2.jpg", caption: "Detalle frontal y puesto de mando", fit: "cover" },
+      { src: "assets/gallery/mt07/photo-3.jpg", caption: "Vista 3/4 estudio", fit: "contain" },
+      { src: "assets/bikes/mt07-cut.png", caption: "Perfil lateral oficial", fit: "contain" }
+    ],
     imgW: 960,
     imgH: 616,
     a2Type: "Limitable A2 (73 CV → 47 CV)",
     engine: "689 cc · 2 cilindros CP2",
     price: 7799,
+    priceNote: "PVP orientativo España (versión estándar 2025/2026; Y-AMT aparte)",
     weight: 183,
     tank: 14,
     seatHeight: 805,
@@ -437,8 +652,10 @@ window.BIKES = [
     a2KitCost: 350,
     depreciation2yPct: 15,
     usedPrice: 6200,
+    usedPriceRange: [5300, 6900],
     usedDep2yPct: 9,
     usedNote: "Ocasión 2022–2025 (A2)",
+    usedTips: "Es la moto que menos dinero pierde al revender en España. Cuidado con unidades con escapes no homologados.",
     handlebarType: "Manillar ancho alto",
     baseLean: 13,
     baseNeck: 10,
@@ -452,6 +669,23 @@ window.BIKES = [
       barX: 359, barY: 134,
       screenTopX: 392, screenTopY: 136
     },
+    specs: {
+      power: "73,4 CV @ 8.750 rpm (47 CV A2)",
+      torque: "67 Nm @ 6.500 rpm",
+      transmission: "6 vel. · Embrague asistido (opc. Y-AMT)",
+      suspension: "Horquilla invertida 41 mm (2025+)",
+      brakes: "Doble disco 298 mm · Pinzas radiales",
+      electronics: "Modos YRC, control de tracción, TFT 5\" con navegación"
+    },
+    pros: [
+      "La postura más erguida y natural (13°), rey absoluto en ciudad",
+      "Depreciación mínima (-15% nueva / -9% 2.ª mano) y fiabilidad contrastada",
+      "Muy ligera (183 kg) y motor CP2 lleno desde bajas vueltas"
+    ],
+    cons: [
+      "Cero protección aerodinámica de serie para viajes largos por autovía",
+      "Estética naked si lo que realmente te enamora es una R carenada"
+    ],
     scores: {
       estetica: 5.2,
       cuello: 9.6,
@@ -472,11 +706,18 @@ window.BIKES = [
     color: "#ea580c",
     colorName: "KTM Orange",
     image: "assets/bikes/ktm-790-duke-cut.png",
+    gallery: [
+      { src: "assets/gallery/ktm-790-duke/photo-1.jpg", caption: "Vista 3/4 KTM Orange (estudio)", fit: "contain" },
+      { src: "assets/gallery/ktm-790-duke/photo-2.jpg", caption: "Vista 3/4 trasera (estudio)", fit: "contain" },
+      { src: "assets/gallery/ktm-790-duke/photo-3.jpg", caption: "En acción en carretera", fit: "cover" },
+      { src: "assets/bikes/ktm-790-duke-cut.png", caption: "Perfil lateral oficial", fit: "contain" }
+    ],
     imgW: 823,
     imgH: 519,
     a2Type: "Limitable A2 (95 CV → 47 CV)",
     engine: "799 cc · 2 cilindros LC8c",
     price: 9549,
+    priceNote: "PVP tarifa España (habituales ofertas de stock en torno a 8.500–9.000 €)",
     weight: 188,
     tank: 14,
     seatHeight: 825,
@@ -488,8 +729,10 @@ window.BIKES = [
     a2KitCost: 350,
     depreciation2yPct: 23,
     usedPrice: 7200,
+    usedPriceRange: [6200, 7900],
     usedDep2yPct: 14,
     usedNote: "Ocasión 2023–2024 (A2)",
+    usedTips: "Comprueba si incluye el Tech Pack desbloqueado (Quickshifter+, modo Track y MSR): suma mucho valor.",
     handlebarType: "Manillar ancho de aluminio",
     baseLean: 15,
     baseNeck: 12,
@@ -503,6 +746,23 @@ window.BIKES = [
       barX: 374, barY: 132,
       screenTopX: 404, screenTopY: 132
     },
+    specs: {
+      power: "95 CV @ 8.000 rpm (47 CV A2)",
+      torque: "87 Nm @ 8.000 rpm",
+      transmission: "6 vel. · Embrague PASC (Quickshifter+ opc.)",
+      suspension: "WP Apex 43 mm invertida · Amortiguador WP",
+      brakes: "Doble disco 300 mm · Pinzas radiales 4 pistones",
+      electronics: "ABS curva, MTC curva, 3 modos (Track/QS en Tech Pack)"
+    },
+    pros: [
+      "La más holgada para pilotos de 1,80 m+ (asiento 825 mm, rodilla 80°)",
+      "Motor 799 cc más desahogado en autovía (4.650 rpm a 120 km/h) y 95 CV full",
+      "Muy ligera (188 kg) y electrónica de primer nivel"
+    ],
+    cons: [
+      "Precio nueva y mantenimiento anual más elevados",
+      "Sin protección frente al viento y extras de software de pago"
+    ],
     scores: {
       estetica: 5.9,
       cuello: 9.4,
@@ -523,11 +783,18 @@ window.BIKES = [
     color: "#4f46e5",
     colorName: "Negro Mate / 8S",
     image: "assets/bikes/gsx-8s-cut.png",
+    gallery: [
+      { src: "assets/gallery/gsx-8s/photo-1.jpg", caption: "Vista 3/4 Negro Mate (estudio)", fit: "contain" },
+      { src: "assets/gallery/gsx-8s/photo-2.jpg", caption: "En acción en carretera", fit: "cover" },
+      { src: "assets/gallery/gsx-8s/photo-3.jpg", caption: "Decoración alternativa (estudio)", fit: "contain" },
+      { src: "assets/bikes/gsx-8s-cut.png", caption: "Perfil lateral oficial", fit: "contain" }
+    ],
     imgW: 960,
     imgH: 595,
     a2Type: "Limitable A2 (83 CV → 47 CV)",
     engine: "776 cc · 2 cilindros (Quickshifter)",
     price: 7999,
+    priceNote: "PVP promocional habitual en España (~8.899 € tarifa)",
     weight: 202,
     tank: 14,
     seatHeight: 810,
@@ -539,8 +806,10 @@ window.BIKES = [
     a2KitCost: 350,
     depreciation2yPct: 19,
     usedPrice: 6400,
+    usedPriceRange: [5800, 7100],
     usedDep2yPct: 12,
     usedNote: "Ocasión 2023–2025 (A2)",
+    usedTips: "Gran relación calidad-precio de segunda mano sobre 6.200–6.600 € ya con quickshifter de serie.",
     handlebarType: "Manillar ancho y plano",
     baseLean: 15,
     baseNeck: 12,
@@ -554,6 +823,23 @@ window.BIKES = [
       barX: 366, barY: 138,
       screenTopX: 398, screenTopY: 138
     },
+    specs: {
+      power: "83 CV @ 8.500 rpm (47 CV A2)",
+      torque: "78 Nm @ 6.800 rpm",
+      transmission: "6 vel. · Quickshifter bidireccional de serie",
+      suspension: "KYB invertida · Monoamortiguador KYB",
+      brakes: "Doble disco 310 mm · Pinzas radiales Nissin",
+      electronics: "SIRS: 3 modos, TC 3 niveles, TFT 5\", Easy Start"
+    },
+    pros: [
+      "Triángulo ergonómico súper cómodo (15° torso, 78° rodilla) y 810 mm de asiento",
+      "Quickshifter bidireccional de serie y 83 CV deslimitable",
+      "1.000 € más barata que la GSX-8R manteniendo motor y electrónica"
+    ],
+    cons: [
+      "202 kg en orden de marcha (algo más pesada que MT-07 o 790 Duke)",
+      "Exposición al viento en autovía por ser naked"
+    ],
     scores: {
       estetica: 5.7,
       cuello: 9.5,
@@ -574,11 +860,18 @@ window.BIKES = [
     color: "#65a30d",
     colorName: "Metallic Spark Black",
     image: "assets/bikes/z400-cut.png",
+    gallery: [
+      { src: "assets/gallery/z400/photo-1.jpg", caption: "En acción en carretera", fit: "cover" },
+      { src: "assets/gallery/z400/photo-2.jpg", caption: "Vista 3/4 frontal (estudio)", fit: "contain" },
+      { src: "assets/gallery/z400/photo-3.jpg", caption: "Vista 3/4 trasera (estudio)", fit: "contain" },
+      { src: "assets/bikes/z400-cut.png", caption: "Perfil lateral oficial", fit: "contain" }
+    ],
     imgW: 919,
     imgH: 579,
     a2Type: "Nativa A2 (45 CV de serie)",
     engine: "399 cc · 2 cilindros",
     price: 6650,
+    priceNote: "Referencia última tarifa (reemplazada en concesionarios por Z500)",
     weight: 167,
     tank: 14,
     seatHeight: 785,
@@ -590,8 +883,10 @@ window.BIKES = [
     a2KitCost: 0,
     depreciation2yPct: 18,
     usedPrice: 4700,
+    usedPriceRange: [3900, 5400],
     usedDep2yPct: 10,
     usedNote: "Ocasión 2021–2024",
+    usedTips: "La reina de la economía en segunda mano: muy fácil encontrar unidades cuidadas por 4.300–4.900 € y se vende rápido al saltar al A.",
     handlebarType: "Manillar ancho, alto y plano",
     baseLean: 14,
     baseNeck: 11,
@@ -605,6 +900,23 @@ window.BIKES = [
       barX: 370, barY: 134,
       screenTopX: 400, screenTopY: 134
     },
+    specs: {
+      power: "45 CV @ 10.000 rpm (nativa A2)",
+      torque: "37 Nm @ 8.000 rpm",
+      transmission: "6 vel. · Embrague asistido/antirrebote",
+      suspension: "Horquilla telescópica 41 mm · Uni-Trak",
+      brakes: "Disco lobulado 310 mm · Pinza Nissin",
+      electronics: "ABS, cuadro LCD con indicador de marcha"
+    },
+    pros: [
+      "El coste total (TCO) más bajo en seguro, mantenimiento y gasolina",
+      "Súper ligera (167 kg) y facilísima en ciudad y atascos",
+      "Reventa rapidísima al completar los 2 años de carnet A2"
+    ],
+    cons: [
+      "En autovía gira alta (~6.700 rpm a 120 km/h) y sin protección de aire",
+      "Instrumentación y electrónica más básicas que rivales recientes"
+    ],
     scores: {
       estetica: 5.4,
       cuello: 9.4,
@@ -625,11 +937,18 @@ window.BIKES = [
     color: "#2563eb",
     colorName: "Icon Blue",
     image: "assets/bikes/r7-cut.png",
+    gallery: [
+      { src: "assets/gallery/r7/photo-1.jpg", caption: "Vista 3/4 Icon Blue (estudio)", fit: "contain" },
+      { src: "assets/gallery/r7/photo-2.jpg", caption: "Vista 3/4 trasera (estudio)", fit: "contain" },
+      { src: "assets/gallery/r7/photo-3.jpg", caption: "En acción en circuito", fit: "cover" },
+      { src: "assets/bikes/r7-cut.png", caption: "Perfil lateral oficial", fit: "contain" }
+    ],
     imgW: 960,
     imgH: 552,
     a2Type: "Limitable A2 (73 CV → 47 CV)",
     engine: "689 cc · 2 cilindros CP2",
     price: 10499,
+    priceNote: "PVP orientativo España (la más cara y radical de la comparativa)",
     weight: 189,
     tank: 14,
     seatHeight: 835,
@@ -641,8 +960,10 @@ window.BIKES = [
     a2KitCost: 350,
     depreciation2yPct: 17,
     usedPrice: 8300,
+    usedPriceRange: [7500, 9100],
     usedDep2yPct: 11,
     usedNote: "Ocasión 2022–2025 (A2)",
+    usedTips: "Mantiene precios altos de ocasión. Verifica siempre que no tenga historial de caídas en circuito y que el kit A2 esté en ficha.",
     handlebarType: "Semimanillares muy bajos (racing)",
     baseLean: 40,
     baseNeck: 37,
@@ -656,6 +977,23 @@ window.BIKES = [
       barX: 374, barY: 166,
       screenTopX: 412, screenTopY: 120
     },
+    specs: {
+      power: "73,4 CV @ 8.750 rpm (47 CV A2)",
+      torque: "67 Nm @ 6.500 rpm",
+      transmission: "6 vel. · Embrague A&S (Quickshifter opc.)",
+      suspension: "KYB invertida 41 mm totalmente regulable",
+      brakes: "Doble disco 298 mm · Bomba radial Brembo",
+      electronics: "ABS, cuadro LCD negativo (electrónica minimalista)"
+    },
+    pros: [
+      "Estética R-Series 10/10 y parte ciclo afilada de circuito (bomba Brembo)",
+      "Motor CP2 muy fiable con baja depreciación en segunda mano",
+      "Sensaciones puras de conducción deportiva en puertos de montaña"
+    ],
+    cons: [
+      "Postura extrema (40° torso, 85% muñecas): dura en ciudad y autovía",
+      "Precio elevado (10.499 €) con menos electrónica que rivales más baratas"
+    ],
     scores: {
       estetica: 10.0,
       cuello: 3.2,

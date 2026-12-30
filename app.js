@@ -7,6 +7,10 @@
   const state = {
     view: "simulador",
     selectedId: "zontes-703rr",
+    detailId: "zontes-703rr",
+    detailFilter: "all",
+    carouselIndex: 0,
+    detailCompareIds: ["cbr500r", "gsx-8r"],
     ghostId: "z400",
     compareA: "zontes-703rr",
     compareB: "z400",
@@ -319,6 +323,373 @@
   }
 
   /* -------------------------------------------------------
+     Render View 1B: Ficha Detallada + Carrusel + Comparador Multimoto
+     ------------------------------------------------------- */
+  function getDefaultRivals(bike, count = 2) {
+    return BIKES
+      .filter((b) => b.id !== bike.id)
+      .sort((a, b) => {
+        const sameA = a.isRStyle === bike.isRStyle ? 0 : 1;
+        const sameB = b.isRStyle === bike.isRStyle ? 0 : 1;
+        if (sameA !== sameB) return sameA - sameB;
+        return Math.abs(a.price - bike.price) - Math.abs(b.price - bike.price);
+      })
+      .slice(0, count)
+      .map((b) => b.id);
+  }
+
+  function openBikeDetail(bikeId) {
+    state.detailId = bikeId;
+    state.carouselIndex = 0;
+    state.detailCompareIds = state.detailCompareIds.filter((id) => id !== bikeId);
+    if (state.detailCompareIds.length === 0) {
+      state.detailCompareIds = getDefaultRivals(getBike(bikeId), 2);
+    }
+    switchView("detalle");
+    renderDetail();
+  }
+
+  function renderDetailList() {
+    const filtered = BIKES.filter((b) => {
+      if (state.detailFilter === "r") return b.isRStyle;
+      if (state.detailFilter === "naked") return !b.isRStyle;
+      return true;
+    });
+    document.getElementById("detail-count-hint").textContent = `${filtered.length} motos A2`;
+    const listEl = document.getElementById("detail-bike-list");
+    listEl.innerHTML = filtered.map((b) => `
+      <button type="button" class="bike-chip" role="radio" aria-checked="${b.id === state.detailId}" data-id="${b.id}" style="--bike-color:${b.color}">
+        <img class="bike-thumb" src="${b.image}" alt="${b.name}" loading="lazy">
+        <span class="bike-chip-info">
+          <span class="bike-chip-name">${b.name}</span>
+          <span class="bike-chip-meta">${b.price.toLocaleString("es-ES")} € · 2.ª mano ~${b.usedPrice.toLocaleString("es-ES")} €</span>
+        </span>
+      </button>
+    `).join("");
+  }
+
+  function renderCarousel(bike) {
+    const photos = bike.gallery && bike.gallery.length
+      ? bike.gallery
+      : [{ src: bike.image, caption: "Perfil lateral oficial", fit: "contain" }];
+    if (state.carouselIndex >= photos.length) state.carouselIndex = 0;
+    if (state.carouselIndex < 0) state.carouselIndex = photos.length - 1;
+
+    const current = photos[state.carouselIndex];
+    const viewport = document.getElementById("carousel-viewport");
+    const imgEl = document.getElementById("carousel-img");
+    viewport.classList.toggle("is-cover", current.fit === "cover");
+    imgEl.src = current.src;
+    imgEl.alt = `${bike.name} — ${current.caption}`;
+
+    document.getElementById("carousel-counter").textContent = `${state.carouselIndex + 1} / ${photos.length}`;
+    document.getElementById("carousel-caption").textContent = current.caption;
+
+    document.getElementById("carousel-dots").innerHTML = photos.map((p, idx) => `
+      <button type="button" class="carousel-dot" role="tab" aria-selected="${idx === state.carouselIndex}" aria-label="Foto ${idx + 1}: ${p.caption}" data-slide="${idx}"></button>
+    `).join("");
+
+    document.getElementById("carousel-thumbs").innerHTML = photos.map((p, idx) => `
+      <button type="button" class="carousel-thumb-btn ${idx === state.carouselIndex ? "active" : ""} ${p.fit === "contain" ? "is-contain" : ""}" data-slide="${idx}" aria-label="Ver ${p.caption}">
+        <img src="${p.src}" alt="${p.caption}" loading="lazy">
+      </button>
+    `).join("");
+  }
+
+  function renderDetailCompare(mainBike) {
+    // Ensure mainBike is never duplicated in rivals list
+    state.detailCompareIds = state.detailCompareIds.filter((id) => id !== mainBike.id).slice(0, 3);
+    const compareBikes = [mainBike, ...state.detailCompareIds.map(getBike)];
+
+    // Populate add dropdown
+    const addSel = document.getElementById("detail-cmp-add");
+    const activeIds = new Set(compareBikes.map((b) => b.id));
+    addSel.innerHTML = `<option value="">${compareBikes.length >= 4 ? "Máximo 4 motos" : "+ Añadir moto..."}</option>` +
+      BIKES.filter((b) => !activeIds.has(b.id))
+        .map((b) => `<option value="${b.id}">${b.name} (${b.price.toLocaleString("es-ES")} €)</option>`)
+        .join("");
+    addSel.disabled = compareBikes.length >= 4;
+
+    // Render pills
+    document.getElementById("detail-cmp-chips").innerHTML = compareBikes.map((b, idx) => `
+      <span class="cmp-bike-pill" style="--bike-color:${b.color}">
+        <span class="bike-dot" style="--bike-color:${b.color}"></span>
+        ${b.shortName}${idx === 0 ? " (actual)" : ""}
+        ${idx > 0 ? `<button type="button" data-remove-cmp="${b.id}" aria-label="Quitar ${b.name}">×</button>` : ""}
+      </span>
+    `).join("");
+
+    const wrap = document.getElementById("detail-cmp-wrap");
+    if (compareBikes.length < 2) {
+      wrap.innerHTML = `<div class="multi-cmp-empty">Añade al menos otra moto arriba o pulsa <strong>Rivales directas</strong> para compararlas lado a lado.</div>`;
+      return;
+    }
+
+    const enriched = compareBikes.map((b) => ({
+      bike: b,
+      ergo: computeErgo(b),
+      ecoNew: computeEconomics(b, "new"),
+      ecoUsed: computeEconomics(b, "used")
+    }));
+
+    const minPrice = Math.min(...enriched.map((x) => x.bike.price));
+    const minUsed = Math.min(...enriched.map((x) => x.bike.usedPrice));
+    const minWeight = Math.min(...enriched.map((x) => x.bike.weight));
+    const minLean = Math.min(...enriched.map((x) => x.ergo.lean));
+    const maxComfort = Math.max(...enriched.map((x) => x.bike.comfortScore));
+    const minCons = Math.min(...enriched.map((x) => x.bike.consumption));
+    const minRpm = Math.min(...enriched.map((x) => x.bike.rpm120));
+    const minTcoNew = Math.min(...enriched.map((x) => x.ecoNew.tco2y));
+    const minTcoUsed = Math.min(...enriched.map((x) => x.ecoUsed.tco2y));
+
+    wrap.innerHTML = `
+      <table class="multi-cmp-table">
+        <thead>
+          <tr>
+            <th>Característica</th>
+            ${enriched.map(({ bike }, idx) => `
+              <th>
+                <div class="multi-cmp-col-head">
+                  <img class="multi-cmp-thumb" src="${bike.image}" alt="${bike.name}" loading="lazy">
+                  <div class="multi-cmp-col-title">
+                    <span class="bike-dot" style="--bike-color:${bike.color}"></span>
+                    <span>${bike.name}</span>
+                  </div>
+                  <div class="multi-cmp-col-actions">
+                    ${idx > 0 ? `<button type="button" data-open-detail="${bike.id}">Ver ficha</button>` : `<span class="badge">Actual</span>`}
+                    ${idx > 0 ? `<button type="button" data-pair-compare="${bike.id}">Cara a cara</button>` : ""}
+                  </div>
+                </div>
+              </th>
+            `).join("")}
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Precio nueva</th>
+            ${enriched.map(({ bike }) => `<td class="${bike.price === minPrice ? "multi-cmp-best" : ""}">${bike.price.toLocaleString("es-ES")} €</td>`).join("")}
+          </tr>
+          <tr>
+            <th scope="row">2.ª mano (horquilla)</th>
+            ${enriched.map(({ bike }) => {
+              const range = bike.usedPriceRange
+                ? `${bike.usedPriceRange[0].toLocaleString("es-ES")}–${bike.usedPriceRange[1].toLocaleString("es-ES")} €`
+                : `~${bike.usedPrice.toLocaleString("es-ES")} €`;
+              return `<td class="${bike.usedPrice === minUsed ? "multi-cmp-best" : ""}">~${bike.usedPrice.toLocaleString("es-ES")} €<br><span class="hint-text">${range}</span></td>`;
+            }).join("")}
+          </tr>
+          <tr>
+            <th scope="row">Carnet A2 / Potencia</th>
+            ${enriched.map(({ bike }) => `<td>${bike.specs ? bike.specs.power : bike.a2Type}</td>`).join("")}
+          </tr>
+          <tr>
+            <th scope="row">Motor</th>
+            ${enriched.map(({ bike }) => `<td>${bike.engine}</td>`).join("")}
+          </tr>
+          <tr>
+            <th scope="row">Peso / Asiento</th>
+            ${enriched.map(({ bike }) => `<td class="${bike.weight === minWeight ? "multi-cmp-best" : ""}">${bike.weight} kg · ${bike.seatHeight} mm</td>`).join("")}
+          </tr>
+          <tr>
+            <th scope="row">Postura (${state.height} cm)</th>
+            ${enriched.map(({ bike, ergo }) => `
+              <td class="${ergo.lean === minLean ? "multi-cmp-best" : ""}">
+                Torso ${ergo.lean}° · Cuello ${ergo.neck}°<br>
+                <span class="hint-text">Muñecas ${ergo.wrists}% · Rodilla ${ergo.knee}°</span>
+              </td>
+            `).join("")}
+          </tr>
+          <tr>
+            <th scope="row">Confort postural</th>
+            ${enriched.map(({ bike }) => `<td class="${bike.comfortScore === maxComfort ? "multi-cmp-best" : ""}">${bike.comfortScore.toFixed(1)} / 10</td>`).join("")}
+          </tr>
+          <tr>
+            <th scope="row">Consumo / Depósito</th>
+            ${enriched.map(({ bike }) => {
+              const rangeKm = Math.round((bike.tank / bike.consumption) * 100);
+              return `<td class="${bike.consumption === minCons ? "multi-cmp-best" : ""}">${bike.consumption.toFixed(1).replace(".", ",")} L/100 · ${bike.tank} L (~${rangeKm} km)</td>`;
+            }).join("")}
+          </tr>
+          <tr>
+            <th scope="row">120 km/h (6.ª)</th>
+            ${enriched.map(({ bike }) => `<td class="${bike.rpm120 === minRpm ? "multi-cmp-best" : ""}">~${bike.rpm120.toLocaleString("es-ES")} rpm</td>`).join("")}
+          </tr>
+          <tr>
+            <th scope="row">TCO 2 años (nueva)</th>
+            ${enriched.map(({ ecoNew }) => `<td class="${ecoNew.tco2y === minTcoNew ? "multi-cmp-best" : ""}">${ecoNew.tco2y.toLocaleString("es-ES")} € <span class="hint-text">(-${ecoNew.depPct}%)</span></td>`).join("")}
+          </tr>
+          <tr>
+            <th scope="row">TCO 2 años (2.ª mano)</th>
+            ${enriched.map(({ ecoUsed }) => `<td class="${ecoUsed.tco2y === minTcoUsed ? "multi-cmp-best" : ""}">${ecoUsed.tco2y.toLocaleString("es-ES")} € <span class="hint-text">(-${ecoUsed.depPct}%)</span></td>`).join("")}
+          </tr>
+          <tr>
+            <th scope="row">Electrónica</th>
+            ${enriched.map(({ bike }) => `<td>${bike.specs ? bike.specs.electronics : "—"}</td>`).join("")}
+          </tr>
+          <tr>
+            <th scope="row">Frenos / Suspensión</th>
+            ${enriched.map(({ bike }) => `<td>${bike.specs ? `${bike.specs.brakes}<br><span class="hint-text">${bike.specs.suspension}</span>` : "—"}</td>`).join("")}
+          </tr>
+        </tbody>
+      </table>
+    `;
+  }
+
+  function renderDetail() {
+    const bike = getBike(state.detailId);
+    const ergo = computeErgo(bike);
+    const ecoNew = computeEconomics(bike, "new");
+    const ecoUsed = computeEconomics(bike, "used");
+
+    renderDetailList();
+
+    // Header
+    document.getElementById("detail-bike-name").textContent = bike.name;
+    document.getElementById("detail-bike-sub").textContent =
+      `${bike.category} · ${bike.engine} · ${bike.weight} kg · ${bike.colorName}`;
+    document.getElementById("detail-badges").innerHTML = `
+      <span class="badge ${bike.isRStyle ? "r-style" : ""}">${bike.isRStyle ? "Estética R" : "Naked"}</span>
+      <span class="badge">${bike.a2Type}</span>
+      <span class="badge">Asiento ${bike.seatHeight} mm</span>
+    `;
+
+    // Carousel
+    renderCarousel(bike);
+
+    // Summary
+    document.getElementById("detail-summary").textContent = bike.summary;
+
+    // Prices (New vs Second-Hand)
+    const [uMin, uMax] = bike.usedPriceRange || [Math.round(bike.usedPrice * 0.9), Math.round(bike.usedPrice * 1.1)];
+    const markerPct = Math.max(15, Math.min(85, Math.round(((bike.usedPrice - uMin) / Math.max(1, uMax - uMin)) * 76 + 12)));
+    const buySavings = bike.price - bike.usedPrice;
+    const tcoSavings = ecoNew.tco2y - ecoUsed.tco2y;
+
+    document.getElementById("detail-prices").innerHTML = `
+      <article class="price-card">
+        <div class="price-card-top">
+          <span class="price-card-label">Precio nueva (PVP)</span>
+          <span class="badge">${bike.a2KitCost > 0 ? `+${bike.a2KitCost} € kit A2` : "Nativa A2 · 0 € kit"}</span>
+        </div>
+        <div class="price-big">${bike.price.toLocaleString("es-ES")} €</div>
+        <p class="price-tip">${bike.priceNote || "PVP orientativo en concesionarios de España."}</p>
+        <div class="price-meta-list">
+          <div class="price-meta-item">
+            <span>Reventa est. 2 años</span>
+            <strong>${ecoNew.resale2y.toLocaleString("es-ES")} € (-${bike.depreciation2yPct}%)</strong>
+          </div>
+          <div class="price-meta-item">
+            <span>TCO real 2 años</span>
+            <strong>${ecoNew.tco2y.toLocaleString("es-ES")} € (~${ecoNew.perMonth} €/mes)</strong>
+          </div>
+          <div class="price-meta-item">
+            <span>Seguro A2 estimado</span>
+            <strong>~${bike.insuranceYear} €/año</strong>
+          </div>
+          <div class="price-meta-item">
+            <span>Mantenimiento medio</span>
+            <strong>~${bike.maintYear} €/año</strong>
+          </div>
+        </div>
+      </article>
+
+      <article class="price-card">
+        <div class="price-card-top">
+          <span class="price-card-label">Segunda mano (${bike.usedNote})</span>
+          <span class="badge tone-good">-${buySavings.toLocaleString("es-ES")} € compra</span>
+        </div>
+        <div class="price-big tone-good">~${bike.usedPrice.toLocaleString("es-ES")} €</div>
+        <div>
+          <div class="price-range-bar" aria-label="Horquilla de precios de segunda mano">
+            <div class="price-range-fill"></div>
+            <div class="price-range-marker" style="left:${markerPct}%"></div>
+          </div>
+          <div class="price-range-labels">
+            <span>Mín. ${uMin.toLocaleString("es-ES")} €</span>
+            <span>Media mercado</span>
+            <span>Máx. ${uMax.toLocaleString("es-ES")} €</span>
+          </div>
+        </div>
+        <p class="price-tip">${bike.usedTips || "Valores orientativos del mercado de ocasión en España."}</p>
+        <div class="price-meta-list">
+          <div class="price-meta-item">
+            <span>Reventa est. 2 años</span>
+            <strong>${ecoUsed.resale2y.toLocaleString("es-ES")} € (-${bike.usedDep2yPct}%)</strong>
+          </div>
+          <div class="price-meta-item">
+            <span>TCO real 2 años</span>
+            <strong class="tone-good">${ecoUsed.tco2y.toLocaleString("es-ES")} € (-${tcoSavings.toLocaleString("es-ES")} €)</strong>
+          </div>
+        </div>
+      </article>
+    `;
+
+    // KPIs & Full Specs
+    document.getElementById("detail-ergo-hint").textContent =
+      `Postura para ${(state.height / 100).toFixed(2).replace(".", ",")} m · ${ergo.footing}`;
+    const rangeKm = Math.round((bike.tank / bike.consumption) * 100);
+    const rpmPct = Math.round((bike.rpm120 / bike.redline) * 100);
+
+    document.getElementById("detail-kpis").innerHTML = `
+      <div class="metric-tile">
+        <span class="metric-label">Potencia / A2</span>
+        <strong class="metric-value" style="font-size:0.98rem">${bike.specs ? bike.specs.power.split(" (")[0] : bike.a2Type}</strong>
+        <span class="metric-note">${bike.a2Type}</span>
+      </div>
+      <div class="metric-tile">
+        <span class="metric-label">Peso en orden de marcha</span>
+        <strong class="metric-value">${bike.weight} kg</strong>
+        <span class="metric-note">Asiento ${bike.seatHeight} mm</span>
+      </div>
+      <div class="metric-tile">
+        <span class="metric-label">Consumo y autonomía</span>
+        <strong class="metric-value">${bike.consumption.toFixed(1).replace(".", ",")} L</strong>
+        <span class="metric-note">~${rangeKm} km (${bike.tank} L)</span>
+      </div>
+      <div class="metric-tile">
+        <span class="metric-label">Autovía 120 km/h (6.ª)</span>
+        <strong class="metric-value">~${bike.rpm120.toLocaleString("es-ES")} rpm</strong>
+        <span class="metric-note">${rpmPct}% de línea roja</span>
+      </div>
+      <div class="metric-tile">
+        <span class="metric-label">Inclinación / Cuello</span>
+        <strong class="metric-value">${ergo.lean}° / ${ergo.neck}°</strong>
+        <span class="metric-note">Muñecas ${ergo.wrists}% · Rodilla ${ergo.knee}°</span>
+      </div>
+      <div class="metric-tile">
+        <span class="metric-label">Confort / Aire</span>
+        <strong class="metric-value">${bike.comfortScore.toFixed(1)} / 10</strong>
+        <span class="metric-note">Protección viento ${bike.windProtection}/10</span>
+      </div>
+    `;
+
+    const s = bike.specs || {};
+    document.getElementById("detail-specs").innerHTML = `
+      <div class="spec-row"><dt>Motor</dt><dd>${bike.engine}</dd></div>
+      <div class="spec-row"><dt>Par motor</dt><dd>${s.torque || "—"}</dd></div>
+      <div class="spec-row"><dt>Transmisión</dt><dd>${s.transmission || "6 velocidades"}</dd></div>
+      <div class="spec-row"><dt>Manillar y ergonomía</dt><dd>${bike.handlebarType}</dd></div>
+      <div class="spec-row"><dt>Suspensiones</dt><dd>${s.suspension || "—"}</dd></div>
+      <div class="spec-row"><dt>Frenos</dt><dd>${s.brakes || "—"}</dd></div>
+      <div class="spec-row" style="grid-column:1 / -1"><dt>Electrónica y equipamiento</dt><dd>${s.electronics || "—"}</dd></div>
+    `;
+
+    document.getElementById("detail-pros-cons").innerHTML = `
+      <div class="pros-box">
+        <h3>Puntos fuertes</h3>
+        <ul>${(bike.pros || []).map((p) => `<li>${p}</li>`).join("")}</ul>
+      </div>
+      <div class="cons-box">
+        <h3>A tener en cuenta</h3>
+        <ul>${(bike.cons || []).map((c) => `<li>${c}</li>`).join("")}</ul>
+      </div>
+    `;
+
+    // Multi-bike comparison
+    renderDetailCompare(bike);
+  }
+
+  /* -------------------------------------------------------
      Render View 2: Cara a Cara
      ------------------------------------------------------- */
   function renderCompare() {
@@ -609,10 +980,10 @@
       return `
         <tr>
           <th scope="row">
-            <span class="table-bike-cell">
+            <button type="button" class="table-bike-link" data-table-detail="${bike.id}" title="Abrir ficha completa de ${bike.name}">
               <img class="table-thumb" src="${bike.image}" alt="${bike.name}" loading="lazy">
               <span>${bike.name}</span>
-            </span>
+            </button>
           </th>
           <td class="${leanCls}"><strong>${ergo.lean}°</strong></td>
           <td>${ergo.neck}°</td>
@@ -645,6 +1016,7 @@
         panel.setAttribute("hidden", "until-found");
       }
     });
+    if (viewName === "detalle") renderDetail();
     if (viewName === "comparar") renderCompare();
     if (viewName === "uso") renderRanking();
     if (viewName === "costes") renderCosts();
@@ -672,6 +1044,135 @@
       if (!btn) return;
       state.selectedId = btn.dataset.id;
       renderSimulator();
+    });
+
+    // Quick jump from Simulator to Detail Ficha
+    document.getElementById("sim-open-detail").addEventListener("click", () => {
+      openBikeDetail(state.selectedId);
+    });
+
+    // Detail View: Filter, Bike List, Carousel, Quick Actions & Multi-Bike Compare
+    document.querySelectorAll("[data-detail-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.detailFilter = btn.dataset.detailFilter;
+        document.querySelectorAll("[data-detail-filter]").forEach((b) => b.classList.toggle("active", b === btn));
+        renderDetailList();
+      });
+    });
+
+    document.getElementById("detail-bike-list").addEventListener("click", (e) => {
+      const btn = e.target.closest(".bike-chip");
+      if (!btn) return;
+      state.detailId = btn.dataset.id;
+      state.carouselIndex = 0;
+      state.detailCompareIds = state.detailCompareIds.filter((id) => id !== state.detailId);
+      renderDetail();
+    });
+
+    document.getElementById("detail-go-posture").addEventListener("click", () => {
+      state.selectedId = state.detailId;
+      switchView("simulador");
+      renderSimulator();
+    });
+
+    document.getElementById("detail-go-compare").addEventListener("click", () => {
+      state.compareA = state.detailId;
+      if (state.compareB === state.detailId) {
+        const rival = getDefaultRivals(getBike(state.detailId), 1)[0];
+        if (rival) state.compareB = rival;
+      }
+      document.getElementById("compare-a").value = state.compareA;
+      document.getElementById("compare-b").value = state.compareB;
+      switchView("comparar");
+      renderCompare();
+    });
+
+    const stepCarousel = (delta) => {
+      state.carouselIndex += delta;
+      renderCarousel(getBike(state.detailId));
+    };
+    document.getElementById("carousel-prev").addEventListener("click", () => stepCarousel(-1));
+    document.getElementById("carousel-next").addEventListener("click", () => stepCarousel(1));
+    document.getElementById("carousel-dots").addEventListener("click", (e) => {
+      const dot = e.target.closest("[data-slide]");
+      if (!dot) return;
+      state.carouselIndex = Number(dot.dataset.slide);
+      renderCarousel(getBike(state.detailId));
+    });
+    document.getElementById("carousel-thumbs").addEventListener("click", (e) => {
+      const thumb = e.target.closest("[data-slide]");
+      if (!thumb) return;
+      state.carouselIndex = Number(thumb.dataset.slide);
+      renderCarousel(getBike(state.detailId));
+    });
+
+    // Touch swipe on carousel
+    let touchStartX = null;
+    const viewportEl = document.getElementById("carousel-viewport");
+    viewportEl.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    viewportEl.addEventListener("touchend", (e) => {
+      if (touchStartX === null) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      touchStartX = null;
+      if (Math.abs(dx) > 40) stepCarousel(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    // Keyboard navigation for carousel when Detail view is active
+    document.addEventListener("keydown", (e) => {
+      if (state.view !== "detalle") return;
+      if (e.target.matches("input, select, textarea")) return;
+      if (e.key === "ArrowLeft") stepCarousel(-1);
+      if (e.key === "ArrowRight") stepCarousel(1);
+    });
+
+    // Multi-bike comparison controls
+    document.getElementById("detail-cmp-add").addEventListener("change", (e) => {
+      const id = e.target.value;
+      if (!id) return;
+      if (!state.detailCompareIds.includes(id) && id !== state.detailId && state.detailCompareIds.length < 3) {
+        state.detailCompareIds.push(id);
+        renderDetailCompare(getBike(state.detailId));
+      }
+      e.target.value = "";
+    });
+    document.getElementById("detail-cmp-rivals").addEventListener("click", () => {
+      state.detailCompareIds = getDefaultRivals(getBike(state.detailId), 3);
+      renderDetailCompare(getBike(state.detailId));
+    });
+    document.getElementById("detail-cmp-clear").addEventListener("click", () => {
+      state.detailCompareIds = [];
+      renderDetailCompare(getBike(state.detailId));
+    });
+    document.getElementById("detail-cmp-chips").addEventListener("click", (e) => {
+      const rm = e.target.closest("[data-remove-cmp]");
+      if (!rm) return;
+      state.detailCompareIds = state.detailCompareIds.filter((id) => id !== rm.dataset.removeCmp);
+      renderDetailCompare(getBike(state.detailId));
+    });
+    document.getElementById("detail-cmp-wrap").addEventListener("click", (e) => {
+      const openBtn = e.target.closest("[data-open-detail]");
+      if (openBtn) {
+        openBikeDetail(openBtn.dataset.openDetail);
+        return;
+      }
+      const pairBtn = e.target.closest("[data-pair-compare]");
+      if (pairBtn) {
+        state.compareA = state.detailId;
+        state.compareB = pairBtn.dataset.pairCompare;
+        document.getElementById("compare-a").value = state.compareA;
+        document.getElementById("compare-b").value = state.compareB;
+        switchView("comparar");
+        renderCompare();
+      }
+    });
+
+    // Clicking a bike in Table opens its Detail Ficha
+    document.getElementById("bikes-tbody").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-table-detail]");
+      if (!btn) return;
+      openBikeDetail(btn.dataset.tableDetail);
     });
 
     // Populate Selects (Ghost + Compare A/B)
@@ -708,6 +1209,7 @@
       document.getElementById("profile-summary").textContent =
         `Piloto de referencia: ${(state.height / 100).toFixed(2).replace(".", ",")} m · Diario · Carretera · Autovía`;
       renderSimulator();
+      if (state.view === "detalle") renderDetail();
       if (state.view === "comparar") renderCompare();
       if (state.view === "uso") renderRanking();
       if (state.view === "ficha") renderTable();
@@ -731,6 +1233,7 @@
       speedBtn.setAttribute("aria-pressed", String(state.highwayMode));
       document.getElementById("speed-mode-label").textContent = state.highwayMode ? "Autovía / 120 km/h" : "Ciudad / 50 km/h";
       renderSimulator();
+      if (state.view === "detalle") renderDetail();
       if (state.view === "comparar") renderCompare();
       if (state.view === "ficha") renderTable();
     });
@@ -830,6 +1333,7 @@
 
     // Initial render
     renderSimulator();
+    renderDetail();
     renderCompare();
     renderRanking();
     renderCosts();
