@@ -47,3 +47,8 @@ Aplicación web estática (HTML + CSS + Vanilla JS, sin bundler ni dependencias)
 ## Móvil Android (barra del navegador)
 - No usar `dvh` ni `@media (max-height: …)` para dimensionar contenido: cambian al ocultarse la barra y provocan saltos. Usar `svh`; `dvh` solo en el rail lateral.
 - El dock usa `env(safe-area-max-inset-bottom)` para mantener una altura fija.
+
+## Maniobrabilidad (`wheelbase`, `barType`, `steerLock`, `turnRadius`)
+- Toda moto nueva lleva `wheelbase` (mm) y `barType` (`ancho`, `elevado` o `bajo`).
+- `steerLock` (grados a cada lado) y `turnRadius` (m) solo con dato publicado; si no, `null`. No estimarlos.
+- El índice se calcula en `computeManeuver` (`app.js`) y es orientativo.

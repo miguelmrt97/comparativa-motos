@@ -22,7 +22,8 @@
       cuello: 90,
       carretera: 75,
       ciudad: 70,
-      autovia: 65
+      autovia: 65,
+      maniobra: 60
     },
     tableFilter: "all",
     tableSort: { key: "name", dir: "asc" },
@@ -34,6 +35,25 @@
   };
 
   const getBike = (id) => BIKES.find((b) => b.id === id) || BIKES[0];
+
+  /* Índice de maniobrabilidad 0-10: peso 40 %, giro 25 %, batalla 20 %, palanca del manillar 15 %.
+     El giro usa el radio publicado; si no, el ángulo; si no, un valor estimado según el manillar. */
+  function computeManeuver(bike) {
+    const clamp = (v) => Math.max(3, Math.min(10, v));
+    const weight = clamp(10 - ((bike.weight - 165) / 55) * 6);
+    const base = clamp(10 - ((bike.wheelbase - 1320) / 150) * 6);
+    const lever = { ancho: 10, elevado: 7, bajo: 4 }[bike.barType];
+    let turn = { ancho: 7.5, elevado: 6.5, bajo: 4.5 }[bike.barType];
+    if (bike.turnRadius) turn = clamp(10 - ((bike.turnRadius - 2.5) / 0.7) * 6);
+    else if (bike.steerLock) turn = clamp(4 + ((bike.steerLock - 28) / 7) * 5.5);
+    const score = +(weight * 0.4 + turn * 0.25 + base * 0.2 + lever * 0.15).toFixed(1);
+    const data = [
+      bike.turnRadius ? `radio ${String(bike.turnRadius).replace(".", ",")} m` : "",
+      bike.steerLock ? `giro ${bike.steerLock}°` : ""
+    ].filter(Boolean).join(" · ");
+    const turnTxt = data || "giro sin dato publicado";
+    return { score, text: score.toFixed(1).replace(".", ","), turnTxt };
+  }
 
   /* -------------------------------------------------------
      Biomechanics calculation adjusted for rider height/inseam & speed
@@ -294,7 +314,13 @@
     const rpmTone = bike.rpm120 <= 5300 ? "tone-good" : bike.rpm120 <= 6200 ? "tone-warn" : "tone-bad";
     const rangeKm = Math.round((bike.tank / bike.consumption) * 100);
     const depEur = Math.round(bike.price * (bike.depreciation2yPct / 100));
+    const man = computeManeuver(bike);
     document.getElementById("sim-cruise").innerHTML = `
+      <div class="cruise-pill">
+        <span>Maniobrabilidad</span>
+        <strong>${man.text} / 10</strong>
+        <span>${man.turnTxt}</span>
+      </div>
       <div class="cruise-pill">
         <span>Autovía 120 km/h (6.ª)</span>
         <strong class="${rpmTone}">~${bike.rpm120.toLocaleString("es-ES")} rpm (${rpmPct}%)</strong>
@@ -500,6 +526,14 @@
             `).join("")}
           </tr>
           <tr>
+            <th scope="row">Maniobrabilidad</th>
+            ${enriched.map(({ bike }) => {
+              const best = Math.max(...enriched.map((x) => computeManeuver(x.bike).score));
+              const m = computeManeuver(bike);
+              return `<td class="${m.score === best ? "multi-cmp-best" : ""}">${m.text} / 10<br><span class="hint-text">${m.turnTxt} · batalla ${bike.wheelbase} mm</span></td>`;
+            }).join("")}
+          </tr>
+          <tr>
             <th scope="row">Confort postural</th>
             ${enriched.map(({ bike }) => `<td class="${bike.comfortScore === maxComfort ? "multi-cmp-best" : ""}">${bike.comfortScore.toFixed(1)} / 10</td>`).join("")}
           </tr>
@@ -661,6 +695,11 @@
         <strong class="metric-value">${bike.comfortScore.toFixed(1)} / 10</strong>
         <span class="metric-note">Protección viento ${bike.windProtection}/10</span>
       </div>
+      <div class="metric-tile">
+        <span class="metric-label">Maniobrabilidad</span>
+        <strong class="metric-value">${computeManeuver(bike).text} / 10</strong>
+        <span class="metric-note">${computeManeuver(bike).turnTxt} · batalla ${bike.wheelbase} mm</span>
+      </div>
     `;
 
     const s = bike.specs || {};
@@ -733,6 +772,7 @@
 
     const metrics = [
       { label: "Comodidad postural (más es mejor)", va: a.comfortScore * 10, vb: b.comfortScore * 10, txta: `${a.comfortScore}/10`, txtb: `${b.comfortScore}/10` },
+      { label: "Maniobrabilidad (más es mejor)", va: computeManeuver(a).score * 10, vb: computeManeuver(b).score * 10, txta: `${computeManeuver(a).text}/10 (${computeManeuver(a).turnTxt})`, txtb: `${computeManeuver(b).text}/10 (${computeManeuver(b).turnTxt})` },
       { label: "Altura del asiento (mm)", va: ((a.seatHeight - 740) / 110) * 100, vb: ((b.seatHeight - 740) / 110) * 100, txta: `${a.seatHeight} mm`, txtb: `${b.seatHeight} mm` },
       { label: "Protección viento (Carretera / Autovía)", va: a.windProtection * 10, vb: b.windProtection * 10, txta: `${a.windProtection}/10`, txtb: `${b.windProtection}/10` },
       { label: "Carga en muñecas (menos es mejor)", va: ea.wrists, vb: eb.wrists, txta: `${ea.wrists}%`, txtb: `${eb.wrists}%` },
@@ -764,7 +804,7 @@
      ------------------------------------------------------- */
   function renderRanking() {
     const w = state.weights;
-    const totalW = Math.max(1, w.estetica + w.cuello + w.carretera + w.ciudad + w.autovia);
+    const totalW = Math.max(1, w.estetica + w.cuello + w.carretera + w.ciudad + w.autovia + w.maniobra);
 
     const ranked = BIKES.map((b) => {
       const score = (
@@ -772,7 +812,8 @@
         b.scores.cuello * w.cuello +
         b.scores.carretera * w.carretera +
         b.scores.ciudad * w.ciudad +
-        b.scores.autovia * w.autovia
+        b.scores.autovia * w.autovia +
+        computeManeuver(b).score * w.maniobra
       ) / totalW;
       return { bike: b, score };
     }).sort((x, y) => y.score - x.score);
@@ -797,6 +838,7 @@
               <span class="mini-tag">Cuello ${ergo.neck}°</span>
               <span class="mini-tag">Carretera: ${bike.scores.carretera}/10</span>
               <span class="mini-tag">Autovía: ${bike.scores.autovia}/10</span>
+              <span class="mini-tag">Maniobra: ${computeManeuver(bike).text}/10</span>
             </div>
           </div>
           <div class="rank-score" style="color:${idx === 0 ? "var(--good)" : "var(--text)"}">
@@ -965,6 +1007,7 @@
         if (key === "consumption") return r.bike.consumption;
         if (key === "tank") return r.bike.tank;
         if (key === "price") return r.bike.price;
+        if (key === "maneuver") return computeManeuver(r.bike).score;
         return 0;
       };
       return (val(a) - val(b)) * mult;
@@ -995,6 +1038,7 @@
           <td>${bike.a2Type}</td>
           <td>${bike.tank} L</td>
           <td>${bike.price.toLocaleString("es-ES")} €</td>
+          <td title="${computeManeuver(bike).turnTxt}">${computeManeuver(bike).text}</td>
         </tr>
       `;
     }).join("");
@@ -1249,7 +1293,7 @@
     });
 
     // Usage Weight Sliders & Presets
-    const weightKeys = ["estetica", "cuello", "carretera", "ciudad", "autovia"];
+    const weightKeys = ["estetica", "cuello", "carretera", "ciudad", "autovia", "maniobra"];
     const applyWeights = (obj) => {
       weightKeys.forEach((k) => {
         state.weights[k] = obj[k];
@@ -1267,9 +1311,9 @@
       });
     });
     const presets = {
-      equilibrado: { estetica: 85, cuello: 90, carretera: 75, ciudad: 70, autovia: 65 },
-      estetica:    { estetica: 100, cuello: 45, carretera: 65, ciudad: 50, autovia: 50 },
-      confort:     { estetica: 35, cuello: 100, carretera: 85, ciudad: 90, autovia: 85 }
+      equilibrado: { estetica: 85, cuello: 90, carretera: 75, ciudad: 70, autovia: 65, maniobra: 60 },
+      estetica:    { estetica: 100, cuello: 45, carretera: 65, ciudad: 50, autovia: 50, maniobra: 40 },
+      confort:     { estetica: 35, cuello: 100, carretera: 85, ciudad: 90, autovia: 85, maniobra: 85 }
     };
     document.querySelectorAll("[data-preset]").forEach((btn) => {
       btn.addEventListener("click", () => applyWeights(presets[btn.dataset.preset]));

@@ -1142,6 +1142,7 @@ select {
   --label-9: "A2 / Motor";
   --label-10: "Depósito";
   --label-11: "Precio est.";
+  --label-12: "Maniobrabilidad";
 }
 
 #bikes-table thead {
@@ -1255,6 +1256,7 @@ select {
   #bikes-table tbody td:nth-child(9)::before { content: var(--label-9); }
   #bikes-table tbody td:nth-child(10)::before { content: var(--label-10); }
   #bikes-table tbody td:nth-child(11)::before { content: var(--label-11); }
+  #bikes-table tbody td:nth-child(12)::before { content: var(--label-12); }
 }
 
 /* =========================================================

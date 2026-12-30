@@ -309,6 +309,11 @@
                   <input type="range" id="w-autovia" min="0" max="100" value="65" step="5">
                 </div>
 
+                <div class="slider-group">
+                  <label for="w-maniobra"><span>Maniobrabilidad (giro, peso, parado)</span><strong id="wv-maniobra">60%</strong></label>
+                  <input type="range" id="w-maniobra" min="0" max="100" value="60" step="5">
+                </div>
+
                 <div class="preset-row">
                   <button type="button" class="pill-btn" data-preset="equilibrado">Equilibrado</button>
                   <button type="button" class="pill-btn" data-preset="estetica">Prioridad Estética R</button>
@@ -415,6 +420,7 @@
                       <th>A2 / Motor</th>
                       <th><button type="button" class="sort-btn" data-sort="tank">Depósito</button></th>
                       <th><button type="button" class="sort-btn" data-sort="price">Precio est.</button></th>
+                      <th><button type="button" class="sort-btn" data-sort="maneuver">Maniobra</button></th>
                     </tr>
                   </thead>
                   <tbody id="bikes-tbody"></tbody>
