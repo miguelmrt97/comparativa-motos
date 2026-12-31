@@ -36,6 +36,9 @@
 
   const getBike = (id) => BIKES.find((b) => b.id === id) || BIKES[0];
 
+  // Las descatalogadas (usedOnly) solo tienen precio de segunda mano
+  const priceText = (b) => `${b.price.toLocaleString("es-ES")} €${b.usedOnly ? " (2.ª mano)" : ""}`;
+
   /* Índice de maniobrabilidad 0-10: peso 40 %, giro 25 %, batalla 20 %, palanca del manillar 15 %.
      El giro usa el radio publicado; si no, el ángulo; si no, un valor estimado según el manillar. */
   function computeManeuver(bike) {
@@ -246,7 +249,7 @@
 
     // Header info
     document.getElementById("sim-bike-name").textContent = bike.name;
-    document.getElementById("sim-bike-sub").textContent = `${bike.engine} · ${bike.handlebarType} · ${bike.price.toLocaleString("es-ES")} €`;
+    document.getElementById("sim-bike-sub").textContent = `${bike.engine} · ${bike.handlebarType} · ${priceText(bike)}`;
 
     const badgesEl = document.getElementById("sim-badges");
     badgesEl.innerHTML = `
@@ -335,7 +338,7 @@
       </div>
       <div class="cruise-pill">
         <span>Depreciación 2 años</span>
-        <strong>-${bike.depreciation2yPct}% nueva · -${bike.usedDep2yPct}% 2.ª mano</strong>
+        <strong>${bike.usedOnly ? "" : `-${bike.depreciation2yPct}% nueva · `}-${bike.usedDep2yPct}% 2.ª mano</strong>
       </div>
     `;
 
@@ -388,7 +391,7 @@
         <img class="bike-thumb" src="${b.image}" alt="${b.name}" loading="lazy">
         <span class="bike-chip-info">
           <span class="bike-chip-name">${b.name}</span>
-          <span class="bike-chip-meta">${b.price.toLocaleString("es-ES")} € · 2.ª mano ~${b.usedPrice.toLocaleString("es-ES")} €</span>
+          <span class="bike-chip-meta">${b.usedOnly ? "Solo" : `${priceText(b)} ·`} 2.ª mano ~${b.usedPrice.toLocaleString("es-ES")} €</span>
         </span>
       </button>
     `).join("");
@@ -432,7 +435,7 @@
     const activeIds = new Set(compareBikes.map((b) => b.id));
     addSel.innerHTML = `<option value="">${compareBikes.length >= 4 ? "Máximo 4 motos" : "+ Añadir moto..."}</option>` +
       BIKES.filter((b) => !activeIds.has(b.id))
-        .map((b) => `<option value="${b.id}">${b.name} (${b.price.toLocaleString("es-ES")} €)</option>`)
+        .map((b) => `<option value="${b.id}">${b.name} (${priceText(b)})</option>`)
         .join("");
     addSel.disabled = compareBikes.length >= 4;
 
@@ -493,7 +496,7 @@
         <tbody>
           <tr>
             <th scope="row">Precio nueva</th>
-            ${enriched.map(({ bike }) => `<td class="${bike.price === minPrice ? "multi-cmp-best" : ""}">${bike.price.toLocaleString("es-ES")} €</td>`).join("")}
+            ${enriched.map(({ bike }) => `<td class="${bike.price === minPrice ? "multi-cmp-best" : ""}">${priceText(bike)}</td>`).join("")}
           </tr>
           <tr>
             <th scope="row">2.ª mano (horquilla)</th>
@@ -600,7 +603,7 @@
     const tcoSavings = ecoNew.tco2y - ecoUsed.tco2y;
 
     document.getElementById("detail-prices").innerHTML = `
-      <article class="price-card">
+      ${bike.usedOnly ? "" : `<article class="price-card">
         <div class="price-card-top">
           <span class="price-card-label">Precio nueva (PVP)</span>
           <span class="badge">${bike.a2KitCost > 0 ? `+${bike.a2KitCost} € kit A2` : "Nativa A2 · 0 € kit"}</span>
@@ -625,12 +628,12 @@
             <strong>~${bike.maintYear} €/año</strong>
           </div>
         </div>
-      </article>
+      </article>`}
 
       <article class="price-card">
         <div class="price-card-top">
           <span class="price-card-label">Segunda mano (${bike.usedNote})</span>
-          <span class="badge tone-good">-${buySavings.toLocaleString("es-ES")} € compra</span>
+          <span class="badge tone-good">${bike.usedOnly ? "Descatalogada" : `-${buySavings.toLocaleString("es-ES")} € compra`}</span>
         </div>
         <div class="price-big tone-good">~${bike.usedPrice.toLocaleString("es-ES")} €</div>
         <div>
@@ -652,7 +655,7 @@
           </div>
           <div class="price-meta-item">
             <span>TCO real 2 años</span>
-            <strong class="tone-good">${ecoUsed.tco2y.toLocaleString("es-ES")} € (-${tcoSavings.toLocaleString("es-ES")} €)</strong>
+            <strong class="tone-good">${ecoUsed.tco2y.toLocaleString("es-ES")} €${bike.usedOnly ? "" : ` (-${tcoSavings.toLocaleString("es-ES")} €)`}</strong>
           </div>
         </div>
       </article>
@@ -831,7 +834,7 @@
               <span class="rank-name">${bike.name}</span>
               <span class="badge ${bike.isRStyle ? "r-style" : ""}">${bike.isRStyle ? "Estética R" : "Naked"}</span>
             </div>
-            <p class="rank-desc">${bike.handlebarType} · ${bike.price.toLocaleString("es-ES")} €</p>
+            <p class="rank-desc">${bike.handlebarType} · ${priceText(bike)}</p>
             <div class="rank-bars">
               <span class="mini-tag">Asiento ${bike.seatHeight} mm</span>
               <span class="mini-tag">Torso ${ergo.lean}°</span>
@@ -872,7 +875,7 @@
     const fuel2y = fuelYear * 2;
     const fixed2y = (bike.insuranceYear + bike.maintYear) * 2;
 
-    const isUsed = mode === "used";
+    const isUsed = mode === "used" || bike.usedOnly;
     const buyPrice = isUsed ? bike.usedPrice : bike.price;
     const depPct = isUsed ? bike.usedDep2yPct : bike.depreciation2yPct;
     // Used A2 bikes are typically already limited; include ~250 EUR transfer/ITP fee
@@ -921,7 +924,9 @@
       const feeText = eco.isUsed
         ? `${bike.usedNote} · Transf. ~${eco.extraFee} €`
         : (bike.a2KitCost > 0 ? `Kit A2 +${bike.a2KitCost} €` : "Nativa A2 (0 € kit)");
-      const compareLine = eco.isUsed
+      const compareLine = bike.usedOnly
+        ? "Descatalogada: solo de segunda mano"
+        : eco.isUsed
         ? `<span class="tone-good">Ahorras ~${savingsUsed.toLocaleString("es-ES")} € en 2 años vs nueva (${bike.price.toLocaleString("es-ES")} €)</span>`
         : `En 2.ª mano (~${bike.usedPrice.toLocaleString("es-ES")} €): TCO ~${ecoUsed.tco2y.toLocaleString("es-ES")} € <span class="tone-good">(-${savingsUsed.toLocaleString("es-ES")} €)</span>`;
       const depTone = eco.depPct <= 14 ? "tone-good" : eco.depPct <= 22 ? "tone-warn" : "tone-bad";
@@ -1037,7 +1042,7 @@
           <td>${bike.handlebarType}</td>
           <td>${bike.a2Type}</td>
           <td>${bike.tank} L</td>
-          <td>${bike.price.toLocaleString("es-ES")} €</td>
+          <td>${priceText(bike)}</td>
           <td title="${computeManeuver(bike).turnTxt}">${computeManeuver(bike).text}</td>
         </tr>
       `;

@@ -1702,5 +1702,86 @@ window.BIKES = [
     },
     summary: "Deportiva carenada de 4 cilindros y 95 CV limitables al A2, con horquilla Showa SFF-BP y E-Clutch por 10.650 €.",
     neckNote: "Postura deportiva moderada (28° estimados) con semimanillares: algo de carga en muñecas en ciudad y mejor resguardo que la CB650R en autovía."
+  },
+  {
+    id: "er6f",
+    name: "Kawasaki ER-6f ABS (2012–2016)",
+    shortName: "ER-6f",
+    brand: "Kawasaki",
+    category: "Sport Turismo Bicilíndrica",
+    isRStyle: true,
+    usedOnly: true,
+    color: "#65a30d",
+    colorName: "Verde Candy Lime",
+    image: "assets/bikes/er6f-cut.png",
+    gallery: [
+      { src: "assets/gallery/er6f/photo-1.jpg", caption: "Vista 3/4 · Foto: SoyMotero.net", fit: "contain" },
+      { src: "assets/gallery/er6f/photo-2.jpg", caption: "Color negro · Foto: SoyMotero.net", fit: "contain" },
+      { src: "assets/bikes/er6f-cut.png", caption: "Perfil lateral · Foto: SoyMotero.net", fit: "contain" }
+    ],
+    imgW: 762,
+    imgH: 441,
+    a2Type: "Limitable A2 (72 CV → 47 CV)",
+    engine: "649 cc · 2 cilindros",
+    price: 4050,
+    priceNote: "Descatalogada: solo de segunda mano",
+    weight: 214,
+    wheelbase: 1410,
+    barType: "elevado",
+    steerLock: 35,
+    turnRadius: null,
+    tank: 16,
+    seatHeight: 805,
+    rpm120: 5700,
+    redline: 10500,
+    consumption: 4.8,
+    insuranceYear: 380,
+    maintYear: 350,
+    a2KitCost: 350,
+    depreciation2yPct: 12,
+    usedPrice: 4050,
+    usedPriceRange: [3500, 4400],
+    usedDep2yPct: 12,
+    usedNote: "Anuncios 2012–2017 · 6 en España, 1 local · dic 2026",
+    usedTips: "Muchas ya están limitadas: comprueba que conste en la ficha técnica. El ABS era opcional, confírmalo en la unidad. Las 2006–2011 rondan 2.150–3.500 €.",
+    handlebarType: "Semimanillares elevados",
+    baseLean: 21,
+    baseNeck: 18,
+    baseKnee: 75,
+    wristLoad: 34,
+    windProtection: 7.2,
+    comfortScore: 8.2,
+    geo: {
+      seatX: 262, seatY: 183,
+      pegX: 275, pegY: 250,
+      barX: 378, barY: 139,
+      screenTopX: 415, screenTopY: 108
+    },
+    specs: {
+      power: "72 CV @ 8.500 rpm (47 CV A2)",
+      torque: "64 Nm @ 7.000 rpm",
+      transmission: "6 vel. · Embrague multidisco",
+      suspension: "Horquilla 41 mm · Monoamortiguador lateral",
+      brakes: "Doble disco delantero · Pinzas Tokico · ABS",
+      electronics: "ABS, cuadro digital"
+    },
+    pros: [
+      "Precio de compra muy bajo para una bicilíndrica carenada de 650",
+      "Postura relajada y pantalla regulable, buena para viajar",
+      "Motor conocido, lleno en medios y limitable al A2"
+    ],
+    cons: [
+      "Diseño y equipamiento veteranos (sin control de tracción)",
+      "Pesada para su potencia (214 kg) y solo disponible usada"
+    ],
+    scores: {
+      estetica: 7.2,
+      cuello: 8.4,
+      carretera: 7.8,
+      ciudad: 7.6,
+      autovia: 8.2
+    },
+    summary: "Carenada de 649 cc y 72 CV limitables al A2, antecesora de la Ninja 650: cómoda, práctica y disponible solo de segunda mano.",
+    neckNote: "Postura turística (21° estimados) con manillar elevado: poca carga en cuello y muñecas, y la cúpula resguarda bien en autovía."
   }
 ];

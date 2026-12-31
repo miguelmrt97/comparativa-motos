@@ -52,3 +52,6 @@ Aplicación web estática (HTML + CSS + Vanilla JS, sin bundler ni dependencias)
 - Toda moto nueva lleva `wheelbase` (mm) y `barType` (`ancho`, `elevado` o `bajo`).
 - `steerLock` (grados a cada lado) y `turnRadius` (m) solo con dato publicado; si no, `null`. No estimarlos.
 - El índice se calcula en `computeManeuver` (`app.js`) y es orientativo.
+
+## Motos descatalogadas
+- Motos descatalogadas: `usedOnly: true`, con `price` igual a `usedPrice` y `depreciation2yPct` igual a `usedDep2yPct`.

@@ -2,8 +2,8 @@
 
 Web comparativa dinámica e interactiva de **postura de conducción y ergonomía** para motos aptas para el **carnet A2** (nativas y limitables a 35 kW), con estatura y entrepierna ajustables en tiempo real.
 
-## Motos incluidas (21 candidatas)
-- **Estética R (12):** Zontes 703RR Roja, Honda CBR500R, Kawasaki Ninja 650, Suzuki GSX-8R, CFMoto 450SR, KTM RC 390 (2023), Honda CBR500R Four, Yamaha YZF-R7, Kawasaki Ninja 500, CFMoto 675SR-R, MITT 775R, Honda CBR650R.
+## Motos incluidas (22 candidatas)
+- **Estética R (13):** Zontes 703RR Roja, Honda CBR500R, Kawasaki Ninja 650, Suzuki GSX-8R, CFMoto 450SR, KTM RC 390 (2023), Honda CBR500R Four, Yamaha YZF-R7, Kawasaki Ninja 500, CFMoto 675SR-R, MITT 775R, Honda CBR650R, Kawasaki ER-6f ABS.
 - **Naked (9):** Zontes 703R Roja, Yamaha MT-07, KTM 790 Duke (2024), Suzuki GSX-8S (2023+), Kawasaki Z400, Honda CB650R, KTM 390 Duke, CFMoto 650NK, CFMoto 450NK.
 
 ## Funcionalidades
