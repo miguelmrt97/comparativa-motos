@@ -553,7 +553,7 @@
           </tr>
           <tr>
             <th scope="row">TCO 2 años (nueva)</th>
-            ${enriched.map(({ ecoNew }) => `<td class="${ecoNew.tco2y === minTcoNew ? "multi-cmp-best" : ""}">${ecoNew.tco2y.toLocaleString("es-ES")} € <span class="hint-text">(-${ecoNew.depPct}%)</span></td>`).join("")}
+            ${enriched.map(({ ecoNew }) => `<td class="${ecoNew.tco2y === minTcoNew ? "multi-cmp-best" : ""}">${ecoNew.tco2y.toLocaleString("es-ES")} € <span class="hint-text">(-${ecoNew.depPct}%${ecoNew.isUsed ? " · 2.ª mano" : ""})</span></td>`).join("")}
           </tr>
           <tr>
             <th scope="row">TCO 2 años (2.ª mano)</th>

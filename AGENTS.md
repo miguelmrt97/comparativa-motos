@@ -55,3 +55,4 @@ Aplicación web estática (HTML + CSS + Vanilla JS, sin bundler ni dependencias)
 
 ## Motos descatalogadas
 - Motos descatalogadas: `usedOnly: true`, con `price` igual a `usedPrice` y `depreciation2yPct` igual a `usedDep2yPct`.
+- Descatalogada = ya no se vende nueva en España (comprobar la gama del fabricante, no solo el año de una ficha). Revisarlo también en las motos que ya están en el catálogo.
